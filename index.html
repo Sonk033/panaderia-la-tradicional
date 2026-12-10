@@ -910,18 +910,44 @@
       body.con-rail-carrito.rail-oculto,
       body.sin-rail { padding-right: 0; }
 
-      header { padding: 6px 6px; }
-      .header-inner { grid-template-columns: 1fr; text-align: center; gap: 3px; }
+      header { padding: 6px 6px 7px 6px; }
+      .header-inner { grid-template-columns: 1fr; text-align: center; gap: 5px; }
       .header-espaciador { display: none; }
-      .marca { gap: 5px; justify-content: center; }
-      .marca-texto { text-align: center; }
-      .marca-icono { width: 22px; height: 22px; font-size: 0.78rem; border-radius: 6px; }
+      .marca { gap: 6px; justify-content: center; }
+      .marca-texto { text-align: left; }
+      .marca-icono { width: 24px; height: 24px; font-size: 0.85rem; border-radius: 7px; }
       header h1 { font-size: 0.88rem; }
       header p { font-size: 0.64rem; margin-top: 0; }
-      .header-acciones { justify-content: center; gap: 3px; flex-wrap: nowrap; overflow-x: auto; max-width: 100%; }
-      .header-acciones .btn { padding: 3px 5px; font-size: 0.62rem; border-radius: 5px; white-space: nowrap; flex-shrink: 0; }
-      #nombre-cliente-header { font-size: 0.62rem !important; max-width: 78px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-
+      .header-acciones {
+        justify-content: space-between;
+        gap: 4px;
+        flex-wrap: nowrap;
+        width: 100%;
+        background: rgba(0, 0, 0, 0.18);
+        padding: 4px;
+        border-radius: 10px;
+      }
+      #sesion-controles {
+        flex: 1;
+        justify-content: space-between !important;
+        gap: 4px !important;
+      }
+      .header-acciones .btn {
+        flex: 1 1 0;
+        min-width: 0;
+        height: 40px;
+        padding: 3px 2px;
+        border-radius: 8px;
+        display: inline-flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 1px;
+        white-space: nowrap;
+      }
+      .header-acciones .nav-ico { font-size: 0.92rem; line-height: 1; }
+      .header-acciones .nav-lbl { font-size: 0.56rem; font-weight: 700; line-height: 1; opacity: 0.95; }
+      #nombre-cliente-header { display: none !important; }
       .container { margin: 6px auto 10px auto; padding: 0 6px; }
       .card { padding: 7px; border-radius: 9px; margin-bottom: 8px; }
       .card-titulo { font-size: 0.82rem; margin-bottom: 6px; gap: 5px; }
@@ -1190,15 +1216,15 @@
           <p id="subtitulo-header">Solicitud de pan</p>
         </div>
       </div>
-      <div class="header-acciones">
-        <button type="button" id="btn-tema" class="btn btn-tema" onclick="alternarTema()">🌙 Oscuro</button>
-        <button type="button" id="btn-instalar" class="btn btn-instalar" onclick="instalarApp()">📱 Instalar App</button>
+      <<div class="header-acciones">
+        <button type="button" id="btn-tema" class="btn btn-tema" onclick="alternarTema()"><span class="nav-ico">🌙</span><span class="nav-lbl">Oscuro</span></button>
+        <button type="button" id="btn-instalar" class="btn btn-instalar" onclick="instalarApp()"><span class="nav-ico">📱</span><span class="nav-lbl">Instalar</span></button>
         <div id="sesion-controles" class="oculto" style="display:flex; align-items:center; gap:4px; flex-wrap:nowrap;">
-          <button type="button" id="btn-mis-pedidos" class="btn btn-tema" onclick="alternarMisPedidos()">📜 Mis Pedidos</button>
-          <button type="button" id="btn-dashboard" class="btn btn-tema oculto" onclick="alternarDashboard()">📊 Dashboard</button>
-          <button type="button" id="btn-toggle-rail" class="btn btn-tema" onclick="alternarRail()" title="Mostrar u ocultar barra lateral de carrito">🛒 Ocultar</button>
+          <button type="button" id="btn-mis-pedidos" class="btn btn-tema" onclick="alternarMisPedidos()"><span class="nav-ico">📜</span><span class="nav-lbl">Pedidos</span></button>
+          <button type="button" id="btn-dashboard" class="btn btn-tema oculto" onclick="alternarDashboard()"><span class="nav-ico">📊</span><span class="nav-lbl">Admin</span></button>
+          <button type="button" id="btn-toggle-rail" class="btn btn-tema" onclick="alternarRail()" title="Mostrar u ocultar barra lateral de carrito"><span class="nav-ico">🛒</span><span class="nav-lbl">Ocultar</span></button>
           <span id="nombre-cliente-header" style="font-weight:700; font-size:0.78rem; padding:0 2px;"></span>
-          <button type="button" class="btn btn-salir" onclick="cerrarSesion()">Salir</button>
+          <button type="button" class="btn btn-salir" onclick="cerrarSesion()"><span class="nav-ico">🚪</span><span class="nav-lbl">Salir</span></button>
         </div>
       </div>
     </div>
@@ -1627,7 +1653,9 @@
       document.body.classList.toggle("modo-oscuro", Boolean(oscuro));
       const btn = document.getElementById("btn-tema");
       if (btn) {
-        btn.textContent = oscuro ? "☀️ Claro" : "🌙 Oscuro";
+        btn.innerHTML = oscuro
+          ? '<span class="nav-ico">☀️</span><span class="nav-lbl">Claro</span>'
+          : '<span class="nav-ico">🌙</span><span class="nav-lbl">Oscuro</span>';
       }
       localStorage.setItem("panaderia_tema", oscuro ? "oscuro" : "claro");
     }
@@ -1641,7 +1669,9 @@
       const oculto = document.body.classList.toggle("rail-oculto");
       const btn = document.getElementById("btn-toggle-rail");
       if (btn) {
-        btn.textContent = oculto ? "🛒 Carrito" : "🛒 Ocultar";
+        btn.innerHTML = oculto
+          ? '<span class="nav-ico">🛒</span><span class="nav-lbl">Carrito</span>'
+          : '<span class="nav-ico">🛒</span><span class="nav-lbl">Ocultar</span>';
       }
     }
 
@@ -2124,8 +2154,8 @@
     function mostrarVistaPedido() {
       pedidoInspeccionado = null;
       document.getElementById("subtitulo-header").textContent = "Solicitud de pan";
-      document.getElementById("btn-dashboard").textContent = "📊 Dashboard";
-      document.getElementById("btn-mis-pedidos").textContent = "📜 Mis Pedidos";
+      document.getElementById("btn-dashboard").innerHTML = '<span class="nav-ico">📊</span><span class="nav-lbl">Admin</span>';
+      document.getElementById("btn-mis-pedidos").innerHTML = '<span class="nav-ico">📜</span><span class="nav-lbl">Pedidos</span>';
       document.getElementById("vista-dashboard").classList.add("oculto");
       document.getElementById("vista-mis-pedidos").classList.add("oculto");
       document.getElementById("vista-pedido").classList.remove("oculto");
@@ -2142,7 +2172,7 @@
         tituloEl.textContent = "Mis Pedidos y Tickets — " + cliObj.nombre;
       }
       document.getElementById("subtitulo-header").textContent = "Mis Pedidos (" + (cliObj ? cliObj.nombre : "") + ")";
-      document.getElementById("btn-mis-pedidos").textContent = "🥖 Solicitud";
+      document.getElementById("btn-mis-pedidos").innerHTML = '<span class="nav-ico">🥖</span><span class="nav-lbl">Catálogo</span>';
       if (estado.esAdmin) {
         document.getElementById("btn-dashboard").textContent = "📊 Dashboard";
       }
@@ -2309,7 +2339,7 @@
         mostrarVistaPedido();
       } else {
         document.getElementById("subtitulo-header").textContent = "Panel de Administración";
-        document.getElementById("btn-dashboard").textContent = "🥖 Pedidos";
+        document.getElementById("btn-dashboard").innerHTML = '<span class="nav-ico">🥖</span><span class="nav-lbl">Catálogo</span>';
         document.getElementById("btn-mis-pedidos").textContent = "📜 Mis Pedidos";
         document.getElementById("vista-pedido").classList.add("oculto");
         document.getElementById("vista-mis-pedidos").classList.add("oculto");
@@ -2947,8 +2977,8 @@
       document.getElementById("nombre-cliente-header").textContent = estado.cliente.nombre;
       document.getElementById("notas-pedido").value = estado.notas || "";
       document.getElementById("subtitulo-header").textContent = "Solicitud de pan";
-      document.getElementById("btn-dashboard").textContent = "📊 Dashboard";
-      document.getElementById("btn-mis-pedidos").textContent = "📜 Mis Pedidos";
+      document.getElementById("btn-dashboard").innerHTML = '<span class="nav-ico">📊</span><span class="nav-lbl">Admin</span>';
+      document.getElementById("btn-mis-pedidos").innerHTML = '<span class="nav-ico">📜</span><span class="nav-lbl">Pedidos</span>';
 
       const btnDash = document.getElementById("btn-dashboard");
       if (estado.esAdmin) btnDash.classList.remove("oculto");
