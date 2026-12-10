@@ -1001,28 +1001,30 @@
 
     @media screen and (max-width: 760px) {
       body { padding-bottom: 72px; }
-      body.con-rail-carrito { padding-right: var(--rail-movil); }
+      body.con-rail-carrito { padding-right: 0 !important; }
       body.con-rail-carrito.rail-oculto,
-      body.sin-rail { padding-right: 0; }
+      body.sin-rail { padding-right: 0 !important; }
 
       header { padding: 7px 10px; }
-      .header-inner { grid-template-columns: auto 1fr; align-items: center; text-align: left; gap: 8px; }
+      .header-inner { grid-template-columns: minmax(0, 1fr) auto; align-items: center; text-align: left; gap: 8px; }
       .header-espaciador { display: none; }
-      .marca { gap: 8px; justify-content: flex-start; min-width: 0; }
+      .marca { gap: 7px; justify-content: flex-start; min-width: 0; }
       .marca-texto { text-align: left; min-width: 0; }
-      .marca-icono { width: 28px; height: 28px; font-size: 0.95rem; border-radius: 8px; }
-      header h1 { font-size: 0.95rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-      header p { font-size: 0.7rem; margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-      .header-acciones { justify-content: flex-end; gap: 0; flex-wrap: nowrap; }
+      .marca-icono { width: 26px; height: 26px; font-size: 0.9rem; border-radius: 7px; }
+      header h1 { font-size: 0.92rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      header p { font-size: 0.68rem; margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .header-acciones { justify-content: flex-end; gap: 0; flex-wrap: nowrap; flex-shrink: 0; }
       .header-acciones > .btn:not(.btn-menu-movil),
       .header-acciones > #sesion-controles { display: none !important; }
       .btn-menu-movil {
         display: inline-flex !important;
         align-items: center;
-        gap: 5px;
-        padding: 7px 10px;
-        font-size: 0.8rem;
+        gap: 4px;
+        padding: 6px 9px;
+        font-size: 0.76rem;
         border-radius: 8px;
+        white-space: nowrap;
+      }
       }
       .container { margin: 6px auto 10px auto; padding: 0 6px; }
       .card { padding: 7px; border-radius: 9px; margin-bottom: 8px; }
@@ -1074,7 +1076,14 @@
       .qty-btn { width: 20px; height: 20px; font-size: 0.75rem; border-radius: 5px; flex-shrink: 0; }
       .qty-input { width: 100%; min-width: 0; max-width: none; padding: 2px 1px; font-size: 0.68rem; border-radius: 5px; }
 
-      .amazon-rail { width: var(--rail-movil); bottom: 58px; }
+      .amazon-rail {
+        width: min(240px, 72vw);
+        bottom: 58px;
+        transform: translateX(100%);
+      }
+      body:not(.rail-oculto):not(.sin-rail) .amazon-rail.abierto-movil {
+        transform: translateX(0);
+      }
       .amazon-rail-top { min-height: 86px; padding: 7px 3px 6px 3px; }
       .amazon-rail-label { font-size: 0.58rem; }
       .amazon-rail-subtotal { font-size: 0.76rem; }
@@ -1292,7 +1301,7 @@
           <p id="subtitulo-header">Solicitud de pan</p>
         </div>
       </div>
-      <<div class="header-acciones">
+      <div class="header-acciones">
         <button type="button" id="btn-menu-movil" class="btn btn-tema btn-menu-movil" onclick="alternarSideNav()" aria-label="Abrir menú de navegación">☰ Menú</button>
         <button type="button" id="btn-tema" class="btn btn-tema" onclick="alternarTema()">🌙 Oscuro</button>
         <button type="button" id="btn-instalar" class="btn btn-instalar" onclick="instalarApp()">📱 Instalar App</button>
@@ -1855,10 +1864,19 @@
     }
 
     function alternarRail() {
-      const oculto = document.body.classList.toggle("rail-oculto");
+      const rail = document.getElementById("amazon-rail");
+      const esMovil = window.innerWidth <= 760;
+      if (esMovil && rail) {
+        const estaAbierto = rail.classList.toggle("abierto-movil");
+        document.body.classList.toggle("rail-oculto", !estaAbierto);
+      } else {
+        const oculto = document.body.classList.toggle("rail-oculto");
+        if (rail && !oculto) rail.classList.remove("abierto-movil");
+      }
+      const ocultoFinal = document.body.classList.contains("rail-oculto");
       const btn = document.getElementById("btn-toggle-rail");
       if (btn) {
-        btn.textContent = oculto ? "🛒 Carrito" : "🛒 Ocultar";
+        btn.textContent = ocultoFinal ? "🛒 Carrito" : "🛒 Ocultar";
       }
       sincronizarSideNav();
     }
@@ -2360,8 +2378,7 @@
         tituloEl.textContent = "Mis Pedidos y Tickets — " + cliObj.nombre;
       }
       document.getElementById("subtitulo-header").textContent = "Mis Pedidos (" + (cliObj ? cliObj.nombre : "") + ")";
-      document.getElementById("btn-mis-pedidos").innerHTML = '<span class="nav-ico">🥖</span><span class="nav-lbl">Catálogo</span>';
-      if (estado.esAdmin) {
+document.getElementById("btn-mis-pedidos").textContent = "🥖 Solicitud";      if (estado.esAdmin) {
         document.getElementById("btn-dashboard").textContent = "📊 Dashboard";
       }
       document.getElementById("vista-dashboard").classList.add("oculto");
@@ -2527,8 +2544,7 @@
         mostrarVistaPedido();
       } else {
         document.getElementById("subtitulo-header").textContent = "Panel de Administración";
-        document.getElementById("btn-dashboard").innerHTML = '<span class="nav-ico">🥖</span><span class="nav-lbl">Catálogo</span>';
-        document.getElementById("btn-mis-pedidos").textContent = "📜 Mis Pedidos";
+document.getElementById("btn-dashboard").textContent = "🥖 Pedidos";        document.getElementById("btn-mis-pedidos").textContent = "📜 Mis Pedidos";
         document.getElementById("vista-pedido").classList.add("oculto");
         document.getElementById("vista-mis-pedidos").classList.add("oculto");
         document.getElementById("btn-toggle-rail").classList.add("oculto");
@@ -3165,9 +3181,8 @@
       document.getElementById("nombre-cliente-header").textContent = estado.cliente.nombre;
       document.getElementById("notas-pedido").value = estado.notas || "";
       document.getElementById("subtitulo-header").textContent = "Solicitud de pan";
-      document.getElementById("btn-dashboard").innerHTML = '<span class="nav-ico">📊</span><span class="nav-lbl">Admin</span>';
-      document.getElementById("btn-mis-pedidos").innerHTML = '<span class="nav-ico">📜</span><span class="nav-lbl">Pedidos</span>';
-
+     document.getElementById("btn-dashboard").textContent = "📊 Dashboard";
+      document.getElementById("btn-mis-pedidos").textContent = "📜 Mis Pedidos";
       const btnDash = document.getElementById("btn-dashboard");
       if (estado.esAdmin) btnDash.classList.remove("oculto");
       else btnDash.classList.add("oculto");
