@@ -241,12 +241,71 @@
     }
 
     .grid-datos { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
-    .filtros { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; align-items: center; }
+    .filtros { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 10px; align-items: center; }
     .filtros input, .filtros select {
       padding: 8px 12px; border: 1px solid var(--borde); border-radius: 8px; font-size: 0.88rem;
       background: var(--superficie); color: var(--texto);
     }
     .filtros input { flex: 1; min-width: 220px; }
+
+    /* CHIPS RÁPIDOS DE CATEGORÍA Y AGREGADOS */
+    .chips-categorias {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 2px 1px 8px 1px;
+      margin-bottom: 10px;
+      scrollbar-width: thin;
+      -webkit-overflow-scrolling: touch;
+    }
+    .chip-cat {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--borde);
+      background: var(--crema);
+      color: var(--texto);
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+    }
+    .chip-cat:hover {
+      border-color: var(--cafe);
+      background: var(--crema-suave);
+    }
+    .chip-cat.activa {
+      background: var(--cafe);
+      color: #fff;
+      border-color: var(--cafe);
+      box-shadow: 0 2px 6px var(--activo-sombra);
+    }
+    .chip-cat-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 18px;
+      height: 18px;
+      padding: 0 5px;
+      border-radius: 999px;
+      font-size: 0.68rem;
+      font-weight: 800;
+      background: var(--dorado);
+      color: #3a1d0b;
+      font-variant-numeric: tabular-nums;
+    }
+    .chip-cat.activa .chip-cat-badge {
+      background: #fff;
+      color: var(--cafe-oscuro);
+    }
+    body.modo-oscuro .chip-cat.activa .chip-cat-badge {
+      background: var(--dorado);
+      color: #26140a;
+    }
 
     /* DASHBOARD ADMIN & HISTORIAL CLIENTE */
     .admin-sticky-top {
@@ -884,9 +943,27 @@
       max-width: 920px; margin: 0 auto;
       display: flex; align-items: center; justify-content: space-between; gap: 10px;
     }
-    .totales-txt { display: flex; flex-direction: column; align-items: flex-start; gap: 1px; flex-shrink: 0; font-variant-numeric: tabular-nums; }
-    .totales-txt .pzs { font-size: 0.72rem; color: var(--muted); font-weight: 600; line-height: 1.1; }
+    .totales-txt {
+      display: flex; flex-direction: column; align-items: flex-start; gap: 1px;
+      flex-shrink: 0; font-variant-numeric: tabular-nums;
+      cursor: pointer; padding: 3px 7px; border-radius: 8px;
+      border: 1px solid transparent;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+    .totales-txt:hover {
+      background: var(--crema);
+      border-color: var(--borde);
+    }
+    .totales-txt .pzs { font-size: 0.72rem; color: var(--muted); font-weight: 600; line-height: 1.1; display: flex; align-items: center; gap: 4px; }
     .totales-txt .mto { font-size: 1.02rem; font-weight: 800; color: var(--texto); line-height: 1.15; }
+    .totales-rail-hint {
+      font-size: 0.64rem;
+      font-weight: 800;
+      color: var(--cafe);
+      background: var(--crema-suave);
+      padding: 1px 5px;
+      border-radius: 999px;
+    }
     .barra-inferior .btn-verde { flex: 1; max-width: 480px; padding: 9px 14px; font-size: 0.86rem; border-radius: 8px; }
 
     .modal-fondo {
@@ -900,6 +977,15 @@
       padding: 18px; box-shadow: 0 10px 30px rgba(0,0,0,0.35);
     }
     .modal-img { width: 100%; max-height: 280px; object-fit: cover; border-radius: 8px; margin-bottom: 12px; }
+    .ticket-acciones-pie {
+      display: flex;
+      gap: 8px;
+      margin-top: 16px;
+      flex-wrap: wrap;
+    }
+    .ticket-acciones-pie .btn {
+      flex: 1 1 140px;
+    }
 
     #ticket-simple { display: none; }
     .oculto { display: none !important; }
@@ -914,15 +1000,12 @@
       body.sin-rail { padding-right: 0; }
 
       header { padding: 6px 6px; }
-      .header-inner { grid-template-columns: 1fr; text-align: center; gap: 3px; }
       .header-espaciador { display: none; }
-      .marca { gap: 5px; justify-content: center; }
-      .marca-texto { text-align: center; }
       .marca-icono { width: 22px; height: 22px; font-size: 0.78rem; border-radius: 6px; }
       header h1 { font-size: 0.88rem; }
       header p { font-size: 0.64rem; margin-top: 0; }
       .header-inner { grid-template-columns: minmax(0, 1fr) auto; text-align: left; gap: 6px; }
-      .marca { justify-content: flex-start; min-width: 0; }
+      .marca { gap: 5px; justify-content: flex-start; min-width: 0; }
       .marca-texto { text-align: left; min-width: 0; }
       header h1, header p { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
       .header-acciones { justify-content: flex-end; gap: 4px; flex-wrap: nowrap; }
@@ -1014,8 +1097,12 @@
       .admin-form-grid span { font-size: 0.62rem !important; }
       .admin-form-grid input, .admin-form-grid select, .admin-form-grid .btn { padding: 4px 6px; font-size: 0.68rem; }
 
-      .filtros { gap: 5px; margin-bottom: 7px; }
+      .filtros { gap: 5px; margin-bottom: 6px; }
       .filtros input, .filtros select { padding: 5px 7px; font-size: 0.72rem; min-width: 100%; border-radius: 7px; }
+
+      .chips-categorias { gap: 4px; padding-bottom: 6px; margin-bottom: 7px; }
+      .chip-cat { padding: 4px 8px; font-size: 0.66rem; gap: 4px; }
+      .chip-cat-badge { min-width: 15px; height: 15px; font-size: 0.58rem; padding: 0 4px; }
 
       .catalogo-grid {
         display: grid !important;
@@ -1057,8 +1144,10 @@
 
       .barra-inferior { padding: 5px 6px 7px 6px; }
       .barra-inner { max-width: 100%; gap: 6px; }
+      .totales-txt { padding: 2px 5px; }
       .totales-txt .pzs { font-size: 0.62rem; }
       .totales-txt .mto { font-size: 0.82rem; }
+      .totales-rail-hint { font-size: 0.56rem; padding: 1px 4px; }
       .barra-inferior .btn-verde { max-width: none; padding: 6px 8px; font-size: 0.72rem; border-radius: 7px; }
     }
 
@@ -1082,7 +1171,7 @@
         -webkit-print-color-adjust: exact;
         print-color-adjust: exact;
       }
-      header, .amazon-rail, .barra-inferior, .container, .modal-fondo {
+      header, .amazon-rail, .barra-inferior, .container, .modal-fondo, .sidenav-movil, .sidenav-backdrop {
         display: none !important;
       }
       #ticket-simple {
@@ -1278,15 +1367,15 @@
       <button type="button" class="sidenav-btn" onclick="irDesdeSidenav('pedido')">🥖 Solicitud de pan</button>
       <button type="button" class="sidenav-btn" onclick="irDesdeSidenav('pedidos')">📜 Mis Pedidos</button>
       <button type="button" id="sidenav-btn-dash" class="sidenav-btn oculto" onclick="irDesdeSidenav('dashboard')">📊 Dashboard</button>
-      <button type="button" id="sidenav-btn-rail" class="sidenav-btn" onclick="irDesdeSidenav('rail')">🛒 Carrito lateral</button>
+      <button type="button" id="sidenav-btn-rail" class="sidenav-btn" onclick="irDesdeSidenav('rail')">🛒 Mostrar carrito</button>
     </div>
     <div class="sidenav-grupo">
-      <button type="button" class="sidenav-btn" onclick="irDesdeSidenav('tema')">🌓 Cambiar tema</button>
+      <button type="button" id="sidenav-btn-tema" class="sidenav-btn" onclick="irDesdeSidenav('tema')">🌙 Cambiar a modo oscuro</button>
       <button type="button" class="sidenav-btn" onclick="irDesdeSidenav('instalar')">📱 Instalar App</button>
       <button type="button" id="sidenav-btn-salir" class="sidenav-btn sidenav-salir oculto" onclick="irDesdeSidenav('salir')">🚪 Cerrar sesión</button>
     </div>
   </nav>
-   
+
   <aside id="amazon-rail" class="amazon-rail oculto" aria-label="Carrito lateral del pedido">
     <div class="amazon-rail-top">
       <div class="amazon-rail-label">Subtotal</div>
@@ -1607,10 +1696,12 @@
 
         <div class="filtros">
           <input type="search" id="buscar-pan" placeholder="Buscar pan por nombre o código..." oninput="renderCatalogo()" />
-          <select id="filtrar-cat" onchange="renderCatalogo()">
+          <select id="filtrar-cat" onchange="seleccionarCategoriaCatalogo(this.value)">
             <option value="">Todas las categorías</option>
           </select>
         </div>
+
+        <div id="chips-categorias" class="chips-categorias" role="tablist" aria-label="Filtrar por categoría o panes agregados"></div>
 
         <div id="catalogo-grid" class="catalogo-grid"></div>
       </div>
@@ -1619,8 +1710,11 @@
 
   <div id="barra-inferior" class="barra-inferior oculto">
     <div class="barra-inner">
-      <div class="totales-txt">
-        <div class="pzs"><span id="res-piezas">0</span> piezas</div>
+      <div class="totales-txt" onclick="alternarRailDesdeBarra()" title="Toca para mostrar u ocultar el carrito lateral" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();alternarRailDesdeBarra();}">
+        <div class="pzs">
+          <span><span id="res-piezas">0</span> piezas</span>
+          <span id="res-rail-hint" class="totales-rail-hint">🛒 Carrito</span>
+        </div>
         <div class="mto" id="res-monto">$0.00 MXN</div>
       </div>
       <button type="button" id="btn-enviar-wa" class="btn btn-verde" onclick="enviarPedidoWhatsApp()">
@@ -1655,9 +1749,10 @@
         </div>
       </div>
       <div id="ticket-preview-contenido"></div>
-      <div style="display:flex; gap:10px; margin-top:16px;">
-        <button type="button" class="btn btn-primario" style="flex:1;" onclick="imprimirUnaHoja()">Imprimir (1 hoja)</button>
-        <button type="button" class="btn btn-secundario" style="flex:1;" onclick="document.getElementById('modal-ticket').classList.remove('abierto')">Cerrar</button>
+      <div class="ticket-acciones-pie">
+        <button type="button" id="btn-copiar-resumen" class="btn btn-secundario" onclick="copiarResumenTexto()">📋 Copiar resumen</button>
+        <button type="button" class="btn btn-primario" onclick="imprimirUnaHoja()">🖨 Imprimir (1 hoja)</button>
+        <button type="button" class="btn btn-secundario" onclick="document.getElementById('modal-ticket').classList.remove('abierto')">Cerrar</button>
       </div>
     </div>
   </div>
@@ -1669,6 +1764,7 @@
     const WHATSAPP_PHONE = "5215577502721";
     let ultimoFolioTicket = "VISTA PREVIA";
     let pedidoInspeccionado = null;
+    let soloAgregadosActivo = false;
 
     function obtenerUrlDescargaDrive(url) {
       const limpia = String(url || "").trim();
@@ -1706,11 +1802,31 @@
       });
     }
 
+    function actualizarEstadoVisualRail() {
+      const oculto = document.body.classList.contains("rail-oculto");
+      const btn = document.getElementById("btn-toggle-rail");
+      if (btn) {
+        btn.textContent = oculto ? "🛒 Carrito" : "🛒 Ocultar";
+      }
+      const hint = document.getElementById("res-rail-hint");
+      if (hint) {
+        hint.textContent = oculto ? "🛒 Ver carrito" : "🛒 Ocultar";
+      }
+      const btnSideRail = document.getElementById("sidenav-btn-rail");
+      if (btnSideRail) {
+        btnSideRail.textContent = oculto ? "🛒 Mostrar carrito" : "🛒 Ocultar carrito";
+      }
+    }
+
     function aplicarTema(oscuro) {
       document.body.classList.toggle("modo-oscuro", Boolean(oscuro));
       const btn = document.getElementById("btn-tema");
       if (btn) {
         btn.textContent = oscuro ? "☀️ Claro" : "🌙 Oscuro";
+      }
+      const btnSideTema = document.getElementById("sidenav-btn-tema");
+      if (btnSideTema) {
+        btnSideTema.textContent = oscuro ? "☀️ Cambiar a modo claro" : "🌙 Cambiar a modo oscuro";
       }
       localStorage.setItem("panaderia_tema", oscuro ? "oscuro" : "claro");
     }
@@ -1721,11 +1837,13 @@
     }
 
     function alternarRail() {
-      const oculto = document.body.classList.toggle("rail-oculto");
-      const btn = document.getElementById("btn-toggle-rail");
-      if (btn) {
-        btn.textContent = oculto ? "🛒 Carrito" : "🛒 Ocultar";
-      }
+      document.body.classList.toggle("rail-oculto");
+      actualizarEstadoVisualRail();
+    }
+
+    function alternarRailDesdeBarra() {
+      if (document.getElementById("vista-pedido").classList.contains("oculto")) return;
+      alternarRail();
     }
 
     function alternarSidenavMovil() {
@@ -1751,7 +1869,6 @@
       const btnSalir = document.getElementById("sidenav-btn-salir");
       const btnDash = document.getElementById("sidenav-btn-dash");
       const subCli = document.getElementById("sidenav-cliente");
-      const btnRail = document.getElementById("sidenav-btn-rail");
 
       if (grupoSesion) grupoSesion.classList.toggle("oculto", !haySesion);
       if (btnSalir) btnSalir.classList.toggle("oculto", !haySesion);
@@ -1759,10 +1876,7 @@
       if (subCli) {
         subCli.textContent = haySesion ? (estado.cliente.nombre + " (" + estado.cliente.id + ")") : "Acceso general";
       }
-      if (btnRail) {
-        const oculto = document.body.classList.contains("rail-oculto");
-        btnRail.textContent = oculto ? "🛒 Mostrar carrito" : "🛒 Ocultar carrito";
-      }
+      actualizarEstadoVisualRail();
     }
 
     function irDesdeSidenav(accion) {
@@ -1770,7 +1884,15 @@
       if (accion === "pedido") mostrarVistaPedido();
       else if (accion === "pedidos") abrirMisPedidos();
       else if (accion === "dashboard") alternarDashboard();
-      else if (accion === "rail") alternarRail();
+      else if (accion === "rail") {
+        if (document.getElementById("vista-pedido").classList.contains("oculto")) {
+          mostrarVistaPedido();
+          document.body.classList.remove("rail-oculto");
+          actualizarEstadoVisualRail();
+        } else {
+          alternarRail();
+        }
+      }
       else if (accion === "tema") alternarTema();
       else if (accion === "instalar") instalarApp();
       else if (accion === "salir") cerrarSesion();
@@ -2017,6 +2139,7 @@
     function limpiarBorradorCliente(idCliente) {
       estado.cantidades = {};
       estado.notas = "";
+      soloAgregadosActivo = false;
       document.getElementById("notas-pedido").value = "";
       if (idCliente) {
         localStorage.removeItem(claveBorrador(idCliente));
@@ -2241,6 +2364,7 @@
       const borradorCli = cargarBorrador(elegidoObj.id);
       estado.cantidades = borradorCli.cantidades || {};
       estado.notas = borradorCli.notas || "";
+      soloAgregadosActivo = false;
       document.getElementById("notas-pedido").value = estado.notas;
 
       poblarCategorias();
@@ -2264,6 +2388,7 @@
       document.getElementById("barra-inferior").classList.remove("oculto");
       document.body.classList.remove("sin-rail");
       document.body.classList.add("con-rail-carrito");
+      actualizarEstadoVisualRail();
     }
 
     function abrirMisPedidos() {
@@ -2340,6 +2465,100 @@
       }
     }
 
+    function cargarPedidoAlCarrito(folio, desdeAdmin) {
+      const fuente = desdeAdmin
+        ? ((estado.adminData && Array.isArray(estado.adminData.pedidos)) ? estado.adminData.pedidos : [])
+        : obtenerPedidosDeClienteActivo();
+      const pedido = fuente.find(function(p) { return p.folio === folio; });
+      if (!pedido) return;
+
+      const itemsPedido = Array.isArray(pedido.items) ? pedido.items : [];
+      if (itemsPedido.length === 0) {
+        const msg = "Este pedido no tiene partidas detalladas para cargar.";
+        if (desdeAdmin) mostrarAlertaAdmin(msg, "err");
+        else mostrarAlertaClienteHist(msg, "err");
+        return;
+      }
+
+      if (desdeAdmin && estado.esAdmin) {
+        const listaCli = (estado.adminData && Array.isArray(estado.adminData.clientesLista))
+          ? estado.adminData.clientesLista
+          : [];
+        const cliMatch = listaCli.find(function(c) {
+          return String(c.id || "") === String(pedido.clienteId || "") ||
+            String(c.nombre || "").trim().toLowerCase() === String(pedido.cliente || "").trim().toLowerCase();
+        });
+        if (cliMatch && (!estado.clientePedido || estado.clientePedido.id !== cliMatch.id)) {
+          const sel = document.getElementById("select-cliente-pedido");
+          if (sel) {
+            sel.value = cliMatch.id;
+            cambiarClientePedidoAdmin();
+          }
+        }
+      }
+
+      const piezasActuales = Object.keys(estado.cantidades).reduce(function(acc, cod) {
+        return acc + Number(estado.cantidades[cod] || 0);
+      }, 0);
+
+      if (piezasActuales > 0) {
+        if (!confirm("Ya tienes " + piezasActuales + " pieza(s) en tu pedido actual. ¿Quieres reemplazarlas con el pedido " + folio + "?")) {
+          return;
+        }
+      }
+
+      const nuevasCantidades = {};
+      const agotados = [];
+      let cargadas = 0;
+
+      itemsPedido.forEach(function(it) {
+        const cod = String(it.codigo || "").trim();
+        const nom = String(it.nombre || it.pan || "").trim().toLowerCase();
+        const qty = Math.max(0, parseInt(it.qty || it.cantidad || 0, 10) || 0);
+        if (qty <= 0) return;
+
+        let prod = cod ? estado.catalogo.find(function(p) { return p.codigo === cod; }) : null;
+        if (!prod && nom) {
+          prod = estado.catalogo.find(function(p) { return String(p.nombre || "").trim().toLowerCase() === nom; });
+        }
+
+        if (!prod) return;
+        if (String(prod.disponibilidad || "Disponible") === "Agotado" && !estado.esAdmin) {
+          agotados.push(prod.nombre);
+          return;
+        }
+        nuevasCantidades[prod.codigo] = qty;
+        cargadas += qty;
+      });
+
+      if (cargadas === 0) {
+        const msgVacio = agotados.length > 0
+          ? "Los panes de ese pedido están agotados actualmente: " + agotados.join(", ") + "."
+          : "No se encontraron panes activos de ese pedido en el catálogo.";
+        if (desdeAdmin) mostrarAlertaAdmin(msgVacio, "err");
+        else mostrarAlertaClienteHist(msgVacio, "err");
+        return;
+      }
+
+      estado.cantidades = nuevasCantidades;
+      estado.notas = pedido.notas || "";
+      document.getElementById("notas-pedido").value = estado.notas;
+      soloAgregadosActivo = false;
+      document.getElementById("buscar-pan").value = "";
+      document.getElementById("filtrar-cat").value = "";
+
+      guardarBorrador();
+      mostrarVistaPedido();
+      poblarCategorias();
+      renderCatalogo();
+      actualizarTotales();
+
+      const avisoAgotados = agotados.length > 0
+        ? " (Omitidos por agotados: " + agotados.join(", ") + ")"
+        : "";
+      mostrarAlerta("Pedido " + folio + " cargado (" + cargadas + " piezas con precios vigentes)." + avisoAgotados, "ok");
+    }
+
     function renderMisPedidos() {
       const cliObj = estado.clientePedido || estado.cliente;
       const tituloEl = document.getElementById("titulo-mis-pedidos");
@@ -2392,6 +2611,7 @@
           '<td><span class="badge-estatus ' + claseEstatus(estActual) + '">' + escapeHtml(estActual) + '</span></td>' +
           '<td>' + pdfLink + '</td>' +
           '<td style="display:flex; gap:5px; align-items:center;">' +
+            '<button type="button" class="btn btn-primario btn-mini" onclick="cargarPedidoAlCarrito(\'' + escapeHtml(p.folio) + '\', false)" title="Cargar este pedido al carrito">🔄 Cargar</button>' +
             '<button type="button" class="btn btn-secundario btn-mini" onclick="verTicketCliente(\'' + escapeHtml(p.folio) + '\')">🧾 Ticket</button>' +
             btnDescargarHtml +
           '</td>' +
@@ -2605,6 +2825,7 @@
           '<td>' + selectHtml + '</td>' +
           '<td>' + pdfLink + '</td>' +
           '<td style="display:flex; gap:5px; align-items:center;">' +
+            '<button type="button" class="btn btn-primario btn-mini" onclick="cargarPedidoAlCarrito(\'' + escapeHtml(p.folio) + '\', true)" title="Cargar este pedido al carrito">🔄 Cargar</button>' +
             '<button type="button" class="btn btn-secundario btn-mini" onclick="verTicketPedidoAdmin(\'' + escapeHtml(p.folio) + '\')">🧾 Ticket</button>' +
             btnDescargarHtml +
             '<button type="button" class="btn btn-peligro" onclick="eliminarPedidoAdmin(\'' + escapeHtml(p.folio) + '\')">🗑</button>' +
@@ -3087,6 +3308,9 @@
 
       document.body.classList.remove("sin-rail");
       document.body.classList.add("con-rail-carrito");
+      if (window.innerWidth <= 760) {
+        document.body.classList.add("rail-oculto");
+      }
       document.getElementById("vista-login").classList.add("oculto");
       document.getElementById("vista-dashboard").classList.add("oculto");
       document.getElementById("vista-mis-pedidos").classList.add("oculto");
@@ -3105,6 +3329,7 @@
     function cerrarSesion() {
       guardarBorrador();
       localStorage.removeItem("panaderia_sesion_activa");
+      soloAgregadosActivo = false;
       estado = { usuario: "", password: "", esAdmin: false, adminData: null, pedidosCliente: [], cliente: null, clientePedido: null, catalogoBase: [], catalogo: [], cantidades: {}, notas: "" };
       document.body.classList.remove("con-rail-carrito", "rail-oculto", "sin-rail");
       document.getElementById("subtitulo-header").textContent = "Solicitud de pan";
@@ -3119,6 +3344,82 @@
       sincronizarSidenavMovil();
     }
 
+    function seleccionarCategoriaCatalogo(catVal) {
+      soloAgregadosActivo = false;
+      const sel = document.getElementById("filtrar-cat");
+      if (sel) sel.value = catVal || "";
+      renderCatalogo();
+    }
+
+    function alternarFiltroAgregados() {
+      soloAgregadosActivo = !soloAgregadosActivo;
+      if (soloAgregadosActivo) {
+        const sel = document.getElementById("filtrar-cat");
+        if (sel) sel.value = "";
+      }
+      renderCatalogo();
+    }
+
+    function renderChipsCategorias() {
+      const cont = document.getElementById("chips-categorias");
+      if (!cont) return;
+
+      const sel = document.getElementById("filtrar-cat");
+      const catActual = sel ? sel.value : "";
+
+      const disponibles = estado.catalogo.filter(function(item) {
+        return !(String(item.disponibilidad || "Disponible") === "Agotado" && !estado.esAdmin);
+      });
+
+      const conteoPorCat = {};
+      let totalPiezas = 0;
+      let totalTiposAgregados = 0;
+
+      disponibles.forEach(function(item) {
+        const qty = Number(estado.cantidades[item.codigo] || 0);
+        if (qty > 0) {
+          totalPiezas += qty;
+          totalTiposAgregados++;
+          const c = item.categoria || "General";
+          conteoPorCat[c] = (conteoPorCat[c] || 0) + qty;
+        }
+      });
+
+      const cats = Array.from(new Set(disponibles.map(function(x) { return x.categoria; }).filter(Boolean))).sort();
+
+      const chipsHtml = [];
+      const todasActiva = !soloAgregadosActivo && !catActual;
+      chipsHtml.push(
+        '<button type="button" class="chip-cat ' + (todasActiva ? "activa" : "") + '" onclick="seleccionarCategoriaCatalogo(\'\')">' +
+          '<span>Todas</span>' +
+          (totalPiezas > 0 ? '<span class="chip-cat-badge">' + totalPiezas + '</span>' : '') +
+        '</button>'
+      );
+
+      if (totalTiposAgregados > 0) {
+        chipsHtml.push(
+          '<button type="button" class="chip-cat ' + (soloAgregadosActivo ? "activa" : "") + '" onclick="alternarFiltroAgregados()">' +
+            '<span>🛒 Agregados</span>' +
+            '<span class="chip-cat-badge">' + totalTiposAgregados + '</span>' +
+          '</button>'
+        );
+      }
+
+      cats.forEach(function(cat) {
+        const activa = !soloAgregadosActivo && catActual === cat;
+        const pzsCat = conteoPorCat[cat] || 0;
+        const catSafe = escapeHtml(cat);
+        chipsHtml.push(
+          '<button type="button" class="chip-cat ' + (activa ? "activa" : "") + '" onclick="seleccionarCategoriaCatalogo(\'' + catSafe + '\')">' +
+            '<span>' + catSafe + '</span>' +
+            (pzsCat > 0 ? '<span class="chip-cat-badge">' + pzsCat + '</span>' : '') +
+          '</button>'
+        );
+      });
+
+      cont.innerHTML = chipsHtml.join("");
+    }
+
     function poblarCategorias() {
       const sel = document.getElementById("filtrar-cat");
       const prev = sel.value;
@@ -3126,6 +3427,7 @@
       sel.innerHTML = '<option value="">Todas las categorías</option>' +
         cats.map(function(c) { return '<option value="' + escapeHtml(c) + '">' + escapeHtml(c) + '</option>'; }).join("");
       if (cats.includes(prev)) sel.value = prev;
+      renderChipsCategorias();
     }
 
     function verImagen(codigo) {
@@ -3148,9 +3450,20 @@
       const cat = document.getElementById("filtrar-cat").value;
       const grid = document.getElementById("catalogo-grid");
 
+      const totalAgregados = Object.keys(estado.cantidades).reduce(function(acc, cod) {
+        return acc + (Number(estado.cantidades[cod] || 0) > 0 ? 1 : 0);
+      }, 0);
+      if (soloAgregadosActivo && totalAgregados === 0) {
+        soloAgregadosActivo = false;
+      }
+
+      renderChipsCategorias();
+
       const lista = estado.catalogo.filter(function(item) {
         if (String(item.disponibilidad || "Disponible") === "Agotado" && !estado.esAdmin) return false;
-        const okCat = !cat || item.categoria === cat;
+        const qty = Number(estado.cantidades[item.codigo] || 0);
+        if (soloAgregadosActivo && qty <= 0) return false;
+        const okCat = soloAgregadosActivo || !cat || item.categoria === cat;
         const okTxt = !q || item.nombre.toLowerCase().includes(q) || item.codigo.toLowerCase().includes(q);
         return okCat && okTxt;
       });
@@ -3294,6 +3607,7 @@
           }).join("");
         }
       }
+      actualizarEstadoVisualRail();
     }
 
     function calcularSubcolumnas(cantidadItems, totalGruposVisibles) {
@@ -3580,6 +3894,83 @@
       '</div>';
     }
 
+    function construirResumenTextoLimpio() {
+      const insp = pedidoInspeccionado;
+      const items = insp ? insp.items : partidasActivas();
+      const fechaHoy = (insp && insp.fecha) || fechaHoyISO();
+      const totalPzs = insp
+        ? insp.totalPiezas
+        : items.reduce(function(a, b) { return a + b.qty; }, 0);
+      const totalMto = insp
+        ? insp.totalMonto
+        : items.reduce(function(a, b) { return a + b.subtotal; }, 0);
+      const nota = insp
+        ? insp.nota
+        : (document.getElementById("notas-pedido").value || "").trim();
+      const cliActual = insp
+        ? { nombre: insp.clienteNombre }
+        : (estado.clientePedido || estado.cliente);
+
+      const selOrden = document.getElementById("orden-ticket-columnas");
+      const direccion = selOrden ? selOrden.value : "desc";
+      const columnas = agruparColumnasPorPrecio(items, direccion);
+
+      const lineas = [
+        'PANADERÍA "LA TRADICIONAL"',
+        "Cliente: " + (cliActual ? cliActual.nombre : ""),
+        "Fecha: " + fechaHoy + " | Folio: " + (ultimoFolioTicket || "VISTA PREVIA"),
+        "----------------------------------------"
+      ];
+
+      if (columnas.length === 0) {
+        lineas.push("Sin piezas seleccionadas");
+      } else {
+        columnas.forEach(function(col) {
+          lineas.push("[" + col.piezas + " pzs de $" + col.precio.toFixed(2) + " c/u = $" + col.subtotal.toFixed(2) + "]");
+          col.items.forEach(function(it) {
+            lineas.push("  " + it.qty + " x " + it.nombre + " ($" + it.subtotal.toFixed(2) + ")");
+          });
+        });
+      }
+
+      lineas.push("----------------------------------------");
+      lineas.push("Total piezas: " + totalPzs);
+      lineas.push("TOTAL: $" + totalMto.toFixed(2) + " MXN");
+      if (nota) {
+        lineas.push("Nota: " + nota);
+      }
+
+      return lineas.join("\n");
+    }
+
+    async function copiarResumenTexto() {
+      const texto = construirResumenTextoLimpio();
+      const btn = document.getElementById("btn-copiar-resumen");
+
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(texto);
+        } else {
+          const area = document.createElement("textarea");
+          area.value = texto;
+          area.style.position = "fixed";
+          area.style.left = "-9999px";
+          document.body.appendChild(area);
+          area.select();
+          document.execCommand("copy");
+          document.body.removeChild(area);
+        }
+        if (btn) {
+          btn.textContent = "✅ ¡Copiado!";
+          setTimeout(function() {
+            btn.textContent = "📋 Copiar resumen";
+          }, 1800);
+        }
+      } catch (err) {
+        alert("No se pudo copiar automáticamente. Aquí tienes el resumen:\n\n" + texto);
+      }
+    }
+
     function cambiarOrientacionImpresion() {
       const sel = document.getElementById("orientacion-ticket");
       const modo = sel ? sel.value : "landscape";
@@ -3806,7 +4197,7 @@
         btn.textContent = "💬 Enviar Pedido";
       }
     }
-  if ("serviceWorker" in navigator) {
+    if ("serviceWorker" in navigator) {
       navigator.serviceWorker.register("sw.js").catch(function() {});
     }
   </script>
