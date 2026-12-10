@@ -1,0 +1,21 @@
+{
+  "name": "Panadería La Tradicional",
+  "short_name": "La Tradicional",
+  "start_url": "/panaderia-la-tradicional/",
+  "scope": "/panaderia-la-tradicional/",
+  "display": "standalone",
+  "background_color": "#fbf6f1",
+  "theme_color": "#8c4f27",
+  "icons": [
+    {
+      "src": "https://cdn-icons-png.flaticon.com/512/3081/3081967.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "https://cdn-icons-png.flaticon.com/512/3081/3081967.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
