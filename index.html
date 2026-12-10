@@ -216,6 +216,43 @@
       border-radius: 7px;
     }
 
+    /* NOTAS: ETIQUETAS RÁPIDAS Y CONTADOR */
+    .nota-label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+    .nota-contador {
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+    .nota-contador.cerca-limite { color: #d97706; }
+    .nota-contador.en-limite { color: var(--rojo); }
+    .nota-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-top: 5px;
+    }
+    .nota-chip {
+      border: 1px solid var(--borde);
+      background: var(--crema);
+      color: var(--texto);
+      border-radius: 999px;
+      padding: 2px 8px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.12s ease, border-color 0.12s ease;
+    }
+    .nota-chip:hover {
+      background: var(--crema-suave);
+      border-color: var(--cafe);
+    }
+
     .card-titulo {
       font-size: 1.02rem; font-weight: 800; color: var(--texto);
       margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
@@ -246,7 +283,7 @@
       padding: 8px 12px; border: 1px solid var(--borde); border-radius: 8px; font-size: 0.88rem;
       background: var(--superficie); color: var(--texto);
     }
-    .filtros input { flex: 1; min-width: 220px; }
+    .filtros input[type="search"] { flex: 1; min-width: 210px; }
 
     /* CHIPS RÁPIDOS DE CATEGORÍA Y AGREGADOS */
     .chips-categorias {
@@ -307,6 +344,54 @@
       color: #26140a;
     }
 
+    /* COLA DE SINCRONIZACIÓN PENDIENTE (OFFLINE / REINTENTO) */
+    .cola-pendiente-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 10px 14px;
+      margin-bottom: 12px;
+      border-radius: 11px;
+      border: 1px solid #f59e0b;
+      border-left: 4px solid #d97706;
+      background: #fffbeb;
+      color: #92400e;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+    body.modo-oscuro .cola-pendiente-banner {
+      background: #2b2111;
+      border-color: #78350f;
+      border-left-color: #f59e0b;
+      color: #fcd34d;
+    }
+
+    /* ENLACE DIRECTO DE WHATSAPP SI SE BLOQUEA POPUP */
+    .wa-fallback-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 10px 14px;
+      margin-bottom: 12px;
+      border-radius: 11px;
+      border: 1px solid #86efac;
+      border-left: 4px solid var(--verde);
+      background: #ecfdf3;
+      color: #067647;
+      font-size: 0.83rem;
+      font-weight: 700;
+    }
+    body.modo-oscuro .wa-fallback-bar {
+      background: #132a1d;
+      border-color: #22543d;
+      border-left-color: #22c55e;
+      color: #86efac;
+    }
+
     /* DASHBOARD ADMIN & HISTORIAL CLIENTE */
     .admin-sticky-top {
       position: sticky;
@@ -349,6 +434,44 @@
     }
     .dash-kpi-lbl { font-size: 0.71rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.03em; }
     .dash-kpi-val { font-size: 1.25rem; font-weight: 900; color: var(--texto); margin-top: 4px; }
+
+    /* PANEL RESUMEN DE DEMANDA / HORNEADO */
+    .demanda-panel {
+      border: 1px solid var(--borde);
+      border-radius: 11px;
+      background: var(--crema);
+      padding: 12px 14px;
+      margin-bottom: 14px;
+    }
+    .demanda-cab {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .demanda-titulo {
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--texto);
+    }
+    .demanda-cats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .demanda-cat-pill {
+      background: var(--superficie);
+      border: 1px solid var(--borde);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
     .tabla-wrap {
       width: 100%;
       overflow-x: auto;
@@ -524,6 +647,28 @@
       border: 1px solid var(--borde); border-radius: 8px; font-weight: 700;
       background: var(--superficie); color: var(--texto);
       font-variant-numeric: tabular-nums;
+    }
+    .qty-rapidos {
+      display: flex;
+      gap: 5px;
+      margin-top: 6px;
+    }
+    .qty-chip-btn {
+      flex: 1;
+      padding: 4px 6px;
+      border-radius: 7px;
+      border: 1px solid var(--borde);
+      background: var(--crema);
+      color: var(--texto);
+      font-size: 0.73rem;
+      font-weight: 800;
+      cursor: pointer;
+      font-variant-numeric: tabular-nums;
+      transition: background-color 0.12s ease, border-color 0.12s ease;
+    }
+    .qty-chip-btn:hover {
+      background: var(--crema-suave);
+      border-color: var(--cafe);
     }
 
     /* BARRA LATERAL DEL CARRITO */
@@ -828,6 +973,32 @@
       font-weight: 600;
       font-variant-numeric: tabular-nums;
     }
+
+    /* DENSIDAD DEL TICKET (COMPACTA / NORMAL / ESPACIADA) */
+    .hoja-precios.densidad-compacta { padding: 6px 8px; }
+    .hoja-precios.densidad-compacta .hoja-encabezado-centrado { font-size: 11px; padding-bottom: 3px; margin-bottom: 5px; }
+    .hoja-precios.densidad-compacta .hoja-titulo { font-size: 14.5px; }
+    .hoja-precios.densidad-compacta .columnas-por-precio { gap: 5px; }
+    .hoja-precios.densidad-compacta .col-precio { padding: 4px 6px; }
+    .hoja-precios.densidad-compacta .col-precio-item { font-size: 11px; line-height: 1.15; padding: 1.5px 0; }
+    .hoja-precios.densidad-compacta .col-precio-cant,
+    .hoja-precios.densidad-compacta .col-precio-nom { font-size: 11px; }
+    .hoja-precios.densidad-compacta .col-precio-sub { font-size: 10.5px; }
+    .hoja-precios.densidad-compacta .col-precio-pie { margin-top: 4px; padding-top: 3px; }
+    .hoja-precios.densidad-compacta .col-precio-pie-fila { font-size: 11px; }
+
+    .hoja-precios.densidad-espaciada { padding: 12px 14px; }
+    .hoja-precios.densidad-espaciada .hoja-encabezado-centrado { font-size: 13.5px; padding-bottom: 7px; margin-bottom: 10px; }
+    .hoja-precios.densidad-espaciada .hoja-titulo { font-size: 18px; }
+    .hoja-precios.densidad-espaciada .columnas-por-precio { gap: 10px; }
+    .hoja-precios.densidad-espaciada .col-precio { padding: 8px 10px; }
+    .hoja-precios.densidad-espaciada .col-precio-item { font-size: 13.5px; line-height: 1.4; padding: 4px 0; }
+    .hoja-precios.densidad-espaciada .col-precio-cant,
+    .hoja-precios.densidad-espaciada .col-precio-nom { font-size: 13.5px; }
+    .hoja-precios.densidad-espaciada .col-precio-sub { font-size: 13px; }
+    .hoja-precios.densidad-espaciada .col-precio-pie { margin-top: 8px; padding-top: 7px; }
+    .hoja-precios.densidad-espaciada .col-precio-pie-fila { font-size: 13.5px; }
+
     .hoja-pie-general {
       margin-top: 7px;
       padding-top: 7px;
@@ -1063,7 +1234,7 @@
       flex-wrap: wrap;
     }
     .ticket-acciones-pie .btn {
-      flex: 1 1 140px;
+      flex: 1 1 130px;
     }
 
     #ticket-simple { display: none; }
@@ -1172,6 +1343,9 @@
       .card-fija .campo label { font-size: 0.62rem; margin-bottom: 1px; }
       .card-fija .campo input,
       .card-fija .campo select { padding: 4px 5px; font-size: 0.68rem; border-radius: 6px; min-width: 0; }
+      .nota-contador { font-size: 0.58rem; }
+      .nota-chips { gap: 3px; margin-top: 4px; }
+      .nota-chip { font-size: 0.58rem; padding: 2px 6px; }
 
       .admin-sticky-top {
         top: 44px;
@@ -1213,6 +1387,8 @@
       .qty-box { gap: 2px; margin-top: 4px !important; }
       .qty-btn { width: 20px; height: 20px; font-size: 0.75rem; border-radius: 5px; flex-shrink: 0; }
       .qty-input { width: 100%; min-width: 0; max-width: none; padding: 2px 1px; font-size: 0.68rem; border-radius: 5px; }
+      .qty-rapidos { gap: 3px; margin-top: 3px; }
+      .qty-chip-btn { padding: 2px 3px; font-size: 0.6rem; border-radius: 5px; }
 
       .amazon-rail { width: var(--rail-movil); bottom: 58px; }
       .amazon-rail-top { min-height: 86px; padding: 7px 3px 6px 3px; }
@@ -1490,7 +1666,7 @@
       <p style="font-size:0.86rem; color:var(--muted); margin-bottom:14px;">
         Ingresa tu usuario y contraseña
       </p>
-      <div id="login-error" class="alerta alerta-err"></div>
+      <div id="login-error" class="alerta alerta-err" style="position:static; margin-bottom:12px; opacity:1; transform:none; pointer-events:auto;"></div>
       <form onsubmit="iniciarSesion(event)">
         <div class="campo">
           <label for="login-usuario">Usuario</label>
@@ -1526,7 +1702,13 @@
             <option value="Entregado">Entregado</option>
             <option value="Cancelado">Cancelado</option>
           </select>
-          <input type="date" id="cli-hist-fecha" onchange="renderMisPedidos()" />
+          <select id="cli-hist-rango" onchange="renderMisPedidos()">
+            <option value="">Cualquier fecha</option>
+            <option value="hoy">Hoy</option>
+            <option value="7d">Últimos 7 días</option>
+            <option value="mes">Este mes</option>
+          </select>
+          <input type="date" id="cli-hist-fecha" onchange="renderMisPedidos()" title="Fecha exacta" />
           <button type="button" class="btn btn-secundario" onclick="limpiarFiltrosMisPedidos()">Limpiar</button>
         </div>
 
@@ -1663,8 +1845,36 @@
               <option value="Entregado">Entregado</option>
               <option value="Cancelado">Cancelado</option>
             </select>
-            <input type="date" id="dash-filtro-fecha" onchange="renderDashboard()" />
+            <select id="dash-filtro-rango" onchange="renderDashboard()">
+              <option value="">Cualquier fecha</option>
+              <option value="hoy">Hoy</option>
+              <option value="7d">Últimos 7 días</option>
+              <option value="mes">Este mes</option>
+            </select>
+            <input type="date" id="dash-filtro-fecha" onchange="renderDashboard()" title="Fecha exacta" />
+            <button type="button" class="btn btn-secundario" onclick="alternarResumenDemanda()" id="btn-toggle-demanda">🔥 Producción / Horneado</button>
             <button type="button" class="btn btn-secundario" onclick="limpiarFiltrosDash()">Limpiar</button>
+          </div>
+
+          <div id="dash-demanda-panel" class="demanda-panel oculto">
+            <div class="demanda-cab">
+              <span class="demanda-titulo" id="demanda-titulo">🔥 Resumen de Producción (según filtros visibles, excluyendo cancelados)</span>
+              <button type="button" class="btn btn-secundario btn-mini" onclick="copiarResumenProduccion()">📋 Copiar lista de horneado</button>
+            </div>
+            <div id="demanda-cats" class="demanda-cats"></div>
+            <div class="tabla-wrap">
+              <table class="dash-tabla">
+                <thead>
+                  <tr>
+                    <th>Código</th>
+                    <th>Pan</th>
+                    <th>Categoría</th>
+                    <th class="num-der">Total Piezas</th>
+                  </tr>
+                </thead>
+                <tbody id="demanda-tbody"></tbody>
+              </table>
+            </div>
           </div>
 
           <div class="tabla-wrap">
@@ -1756,6 +1966,19 @@
     </section>
 
     <section id="vista-pedido" class="oculto">
+      <div id="cola-pendiente-banner" class="cola-pendiente-banner oculto">
+        <span id="cola-pendiente-texto">⚠️ Tienes 0 pedido(s) pendiente(s) por sincronizar.</span>
+        <button type="button" id="btn-reintentar-cola" class="btn btn-primario btn-mini" onclick="procesarColaPendiente(false)">🔄 Reintentar envío ahora</button>
+      </div>
+
+      <div id="wa-fallback-bar" class="wa-fallback-bar oculto">
+        <span id="wa-fallback-texto">✅ Pedido guardado.</span>
+        <div style="display:flex; gap:6px; align-items:center;">
+          <a id="wa-fallback-link" class="btn btn-verde btn-mini" href="#" target="_blank" rel="noopener">💬 Abrir WhatsApp</a>
+          <button type="button" class="btn btn-secundario btn-mini" onclick="cerrarBarraWhatsappFallback()">✕</button>
+        </div>
+      </div>
+
       <div class="card card-fija">
         <div class="card-titulo">1. Datos de Cliente y Entrega</div>
         <div class="grid-datos">
@@ -1769,8 +1992,17 @@
             <input type="date" id="fecha-entrega" disabled />
           </div>
           <div class="campo" style="margin-bottom:0;">
-            <label for="notas-pedido">Nota (opcional)</label>
-            <input type="text" id="notas-pedido" placeholder="Indicaciones del pedido..." oninput="guardarBorrador()" />
+            <div class="nota-label-row">
+              <label for="notas-pedido" style="margin-bottom:0;">Nota (opcional)</label>
+              <span id="nota-contador" class="nota-contador">0/200</span>
+            </div>
+            <input type="text" id="notas-pedido" maxlength="200" placeholder="Indicaciones del pedido..." oninput="onNotaInput()" />
+            <div class="nota-chips">
+              <button type="button" class="nota-chip" onclick="agregarEtiquetaNota('Entregar temprano')">+ Entregar temprano</button>
+              <button type="button" class="nota-chip" onclick="agregarEtiquetaNota('En charola')">+ En charola</button>
+              <button type="button" class="nota-chip" onclick="agregarEtiquetaNota('Bien dorado')">+ Bien dorado</button>
+              <button type="button" class="nota-chip" onclick="agregarEtiquetaNota('Empaque separado')">+ Empaque separado</button>
+            </div>
           </div>
         </div>
       </div>
@@ -1826,8 +2058,13 @@
   <div id="modal-ticket" class="modal-fondo" onclick="cerrarModalTicket(event)">
     <div class="modal-caja">
       <div class="ticket-header-orden">
-        <span>Columnas por precio:</span>
+        <span>Opciones del ticket:</span>
         <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <select id="densidad-ticket" class="ticket-orden-select" onchange="refrescarVistaTicket()">
+            <option value="compacta">Densidad: Compacta</option>
+            <option value="normal" selected>Densidad: Normal</option>
+            <option value="espaciada">Densidad: Espaciada</option>
+          </select>
           <select id="orientacion-ticket" class="ticket-orden-select" onchange="cambiarOrientacionImpresion()">
             <option value="landscape" selected>Horizontal</option>
             <option value="portrait">Vertical</option>
@@ -1841,9 +2078,10 @@
       </div>
       <div id="ticket-preview-contenido"></div>
       <div class="ticket-acciones-pie">
+        <button type="button" class="btn btn-verde" onclick="compartirTicketWhatsApp()">💬 Enviar por WhatsApp</button>
         <button type="button" id="btn-copiar-resumen" class="btn btn-secundario" onclick="copiarResumenTexto()">📋 Copiar resumen</button>
         <button type="button" class="btn btn-primario" onclick="imprimirUnaHoja()">🖨 Imprimir (1 hoja)</button>
-        <button type="button" class="btn btn-secundario" onclick="document.getElementById('modal-ticket').classList.remove('abierto')">Cerrar</button>
+        <button type="button" class="btn btn-secundario" onclick="cerrarModalTicketForzado()">Cerrar</button>
       </div>
     </div>
   </div>
@@ -1853,12 +2091,22 @@
   <script>
     const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyqipMaXrWCbqWyhKBm60cfSkly01L98oEqXBKyA6huAjbbL32jbCgoC5Rm1oy_bfkZ/exec";
     const WHATSAPP_PHONE = "5215577502721";
+    const CLAVE_COLA_PENDIENTE = "panaderia_cola_pedidos_pendientes";
     let ultimoFolioTicket = "VISTA PREVIA";
     let pedidoInspeccionado = null;
     let soloAgregadosActivo = false;
     let timerToast = null;
 
     const DURACION_TOAST_MS = 3500;
+
+    function normalizarTextoBusqueda(txt) {
+      return String(txt || "")
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase()
+        .replace(/\s+/g, " ")
+        .trim();
+    }
 
     function ocultarToast() {
       if (timerToast) {
@@ -2079,6 +2327,31 @@
       return anio + "-" + mes + "-" + dia;
     }
 
+    function fechaMenosDiasISO(dias) {
+      const d = new Date();
+      d.setDate(d.getDate() - dias);
+      return d.getFullYear() + "-" + dosDigitos(d.getMonth() + 1) + "-" + dosDigitos(d.getDate());
+    }
+
+    function coincideRangoFecha(fEntISO, fRegISO, rango) {
+      if (!rango) return true;
+      const hoy = fechaHoyISO();
+      const ref = fEntISO || fRegISO;
+      if (!ref) return false;
+      if (rango === "hoy") {
+        return fEntISO === hoy || fRegISO === hoy;
+      }
+      if (rango === "7d") {
+        const limite = fechaMenosDiasISO(6);
+        return ref >= limite && ref <= hoy;
+      }
+      if (rango === "mes") {
+        const prefijoMes = hoy.slice(0, 7);
+        return (fEntISO && fEntISO.indexOf(prefijoMes) === 0) || (fRegISO && fRegISO.indexOf(prefijoMes) === 0);
+      }
+      return true;
+    }
+
     function extraerFechaISO(val) {
       const s = String(val || "").trim();
       if (!s) return "";
@@ -2168,6 +2441,174 @@
       }
     }
 
+    /* NOTAS: CONTADOR Y ETIQUETAS RÁPIDAS */
+    function actualizarContadorNota() {
+      const inp = document.getElementById("notas-pedido");
+      const cnt = document.getElementById("nota-contador");
+      if (!inp || !cnt) return;
+      const len = (inp.value || "").length;
+      const max = parseInt(inp.getAttribute("maxlength") || "200", 10);
+      cnt.textContent = len + "/" + max;
+      cnt.classList.remove("cerca-limite", "en-limite");
+      if (len >= max) cnt.classList.add("en-limite");
+      else if (len >= Math.floor(max * 0.85)) cnt.classList.add("cerca-limite");
+    }
+
+    function onNotaInput() {
+      actualizarContadorNota();
+      guardarBorrador();
+    }
+
+    function agregarEtiquetaNota(etiqueta) {
+      const inp = document.getElementById("notas-pedido");
+      if (!inp) return;
+      const actual = (inp.value || "").trim();
+      const max = parseInt(inp.getAttribute("maxlength") || "200", 10);
+      if (actual.toLowerCase().indexOf(etiqueta.toLowerCase()) !== -1) {
+        mostrarToast("Esa indicación ya está en la nota.", "ok", 1800);
+        return;
+      }
+      const nuevo = actual ? (actual + " · " + etiqueta) : etiqueta;
+      inp.value = nuevo.slice(0, max);
+      onNotaInput();
+    }
+
+    /* COLA LOCAL DE PEDIDOS PENDIENTES DE SINCRONIZAR */
+    function obtenerColaPendiente() {
+      try {
+        const raw = localStorage.getItem(CLAVE_COLA_PENDIENTE);
+        const arr = raw ? JSON.parse(raw) : [];
+        return Array.isArray(arr) ? arr : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function guardarColaPendiente(lista) {
+      try {
+        localStorage.setItem(CLAVE_COLA_PENDIENTE, JSON.stringify(lista || []));
+      } catch (e) {}
+      actualizarBannerColaPendiente();
+    }
+
+    function encolarPedidoPendiente(itemCola) {
+      const cola = obtenerColaPendiente();
+      cola.push(itemCola);
+      guardarColaPendiente(cola);
+    }
+
+    function actualizarBannerColaPendiente() {
+      const banner = document.getElementById("cola-pendiente-banner");
+      const texto = document.getElementById("cola-pendiente-texto");
+      if (!banner || !texto) return;
+      const cola = obtenerColaPendiente();
+      if (cola.length === 0) {
+        banner.classList.add("oculto");
+        return;
+      }
+      banner.classList.remove("oculto");
+      texto.textContent = "⚠️ Tienes " + cola.length + " pedido(s) guardado(s) localmente pendiente(s) de enviar por falla de conexión.";
+    }
+
+    async function procesarColaPendiente(silencioso) {
+      const cola = obtenerColaPendiente();
+      if (cola.length === 0) return;
+
+      const btn = document.getElementById("btn-reintentar-cola");
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = "Sincronizando...";
+      }
+
+      const restantes = [];
+      let enviados = 0;
+
+      for (let i = 0; i < cola.length; i++) {
+        const entry = cola[i];
+        try {
+          const res = await llamarBackend(entry.payload);
+          if (res && res.ok) {
+            enviados++;
+            const ahora = new Date();
+            const regStr = entry.payload.fechaEntrega + " " + dosDigitos(ahora.getHours()) + ":" + dosDigitos(ahora.getMinutes());
+            registrarPedidoEnHistorialLocal({
+              folio: res.folio,
+              clienteId: entry.clienteObj.id,
+              cliente: res.clienteNombre || entry.clienteObj.nombre,
+              fechaRegistro: regStr,
+              fechaRegistroISO: entry.payload.fechaEntrega,
+              fechaEntrega: entry.payload.fechaEntrega,
+              fechaEntregaISO: entry.payload.fechaEntrega,
+              piezas: Number(res.totalPiezas || entry.totalPiezas || 0),
+              total: Number(res.totalMonto || entry.totalMonto || 0),
+              estatus: res.estatus || "Pendiente",
+              pdfUrl: res.pdfUrl || "",
+              notas: entry.payload.notas || "",
+              items: entry.itemsSnapshot || []
+            }, entry.clienteObj);
+          } else {
+            restantes.push(entry);
+          }
+        } catch (err) {
+          restantes.push(entry);
+        }
+      }
+
+      guardarColaPendiente(restantes);
+
+      if (btn) {
+        btn.disabled = false;
+        btn.textContent = "🔄 Reintentar envío ahora";
+      }
+
+      if (enviados > 0) {
+        if (estado.esAdmin) await refrescarDashboard(true);
+        if (!document.getElementById("vista-mis-pedidos").classList.contains("oculto")) renderMisPedidos();
+        mostrarToast("Se sincronizaron " + enviados + " pedido(s) pendiente(s) correctamente.", "ok");
+      } else if (!silencioso) {
+        mostrarToast("Aún no hay conexión con Google Sheets. Los pedidos siguen a salvo en este dispositivo.", "err");
+      }
+    }
+
+    window.addEventListener("online", function() {
+      procesarColaPendiente(true);
+    });
+
+    /* ENLACE DIRECTO DE WHATSAPP FALLBACK */
+    function mostrarBarraWhatsappFallback(folio, clienteNombre, urlWa) {
+      const bar = document.getElementById("wa-fallback-bar");
+      const txt = document.getElementById("wa-fallback-texto");
+      const link = document.getElementById("wa-fallback-link");
+      if (!bar || !txt || !link) return;
+      txt.textContent = "✅ Pedido " + folio + " guardado (" + clienteNombre + "). Si no abrió WhatsApp:";
+      link.href = urlWa;
+      bar.classList.remove("oculto");
+    }
+
+    function cerrarBarraWhatsappFallback() {
+      const bar = document.getElementById("wa-fallback-bar");
+      if (bar) bar.classList.add("oculto");
+    }
+
+    /* CIERRE DE MODALES Y MENÚ CON ESCAPE */
+    document.addEventListener("keydown", function(e) {
+      if (e.key !== "Escape") return;
+      const modalTicket = document.getElementById("modal-ticket");
+      if (modalTicket && modalTicket.classList.contains("abierto")) {
+        cerrarModalTicketForzado();
+        return;
+      }
+      const modalImg = document.getElementById("modal-img");
+      if (modalImg && modalImg.classList.contains("abierto")) {
+        modalImg.classList.remove("abierto");
+        return;
+      }
+      const sideNav = document.getElementById("sidenav-movil");
+      if (sideNav && sideNav.classList.contains("abierto")) {
+        cerrarSidenavMovil();
+      }
+    });
+
     window.addEventListener("DOMContentLoaded", function() {
       const temaGuardado = localStorage.getItem("panaderia_tema");
       aplicarTema(temaGuardado === "oscuro");
@@ -2239,6 +2680,7 @@
         if (!document.getElementById("vista-mis-pedidos").classList.contains("oculto")) {
           renderMisPedidos();
         }
+        procesarColaPendiente(true);
       } catch (err) {}
     }
 
@@ -2277,6 +2719,7 @@
       estado.notas = "";
       soloAgregadosActivo = false;
       document.getElementById("notas-pedido").value = "";
+      actualizarContadorNota();
       if (idCliente) {
         localStorage.removeItem(claveBorrador(idCliente));
       }
@@ -2413,6 +2856,7 @@
         };
         guardarBorrador();
         activarVistaPedido();
+        procesarColaPendiente(true);
       } catch (err) {
         errBox.textContent = err.message || "Error al conectar.";
         errBox.style.display = "block";
@@ -2472,10 +2916,26 @@
 
     function cambiarClientePedidoAdmin() {
       if (!estado.esAdmin) return;
-      guardarBorrador();
-
       const sel = document.getElementById("select-cliente-pedido");
       const idElegido = sel.value;
+      const prevCliente = estado.clientePedido || estado.cliente;
+      if (prevCliente && prevCliente.id === idElegido) return;
+
+      const piezasActuales = Object.keys(estado.cantidades).reduce(function(acc, cod) {
+        return acc + Number(estado.cantidades[cod] || 0);
+      }, 0);
+
+      if (piezasActuales > 0) {
+        const msg = "Tienes " + piezasActuales + " pieza(s) en el borrador de " + prevCliente.nombre +
+          ". Ese borrador quedará guardado aparte y se cargará el pedido del cliente seleccionado. ¿Continuar?";
+        if (!confirm(msg)) {
+          sel.value = prevCliente.id;
+          return;
+        }
+      }
+
+      guardarBorrador();
+
       const lista = (estado.adminData && Array.isArray(estado.adminData.clientesLista))
         ? estado.adminData.clientesLista
         : [];
@@ -2494,11 +2954,13 @@
       estado.notas = borradorCli.notas || "";
       soloAgregadosActivo = false;
       document.getElementById("notas-pedido").value = estado.notas;
+      actualizarContadorNota();
 
       poblarCategorias();
       renderCatalogo();
       actualizarTotales();
       guardarBorrador();
+      mostrarToast("Cliente activo: " + elegidoObj.nombre, "ok", 2200);
       if (!document.getElementById("vista-mis-pedidos").classList.contains("oculto")) {
         renderMisPedidos();
       }
@@ -2517,6 +2979,7 @@
       document.body.classList.remove("sin-rail");
       document.body.classList.add("con-rail-carrito");
       actualizarEstadoVisualRail();
+      actualizarBannerColaPendiente();
     }
 
     function abrirMisPedidos() {
@@ -2556,6 +3019,7 @@
     function limpiarFiltrosMisPedidos() {
       document.getElementById("cli-hist-buscar").value = "";
       document.getElementById("cli-hist-estatus").value = "";
+      document.getElementById("cli-hist-rango").value = "";
       document.getElementById("cli-hist-fecha").value = "";
       renderMisPedidos();
     }
@@ -2620,7 +3084,8 @@
           const sel = document.getElementById("select-cliente-pedido");
           if (sel) {
             sel.value = cliMatch.id;
-            cambiarClientePedidoAdmin();
+            estado.clientePedido = cliMatch;
+            estado.catalogo = obtenerCatalogoDeCliente(cliMatch.id);
           }
         }
       }
@@ -2641,13 +3106,13 @@
 
       itemsPedido.forEach(function(it) {
         const cod = String(it.codigo || "").trim();
-        const nom = String(it.nombre || it.pan || "").trim().toLowerCase();
+        const nom = normalizarTextoBusqueda(it.nombre || it.pan || "");
         const qty = Math.max(0, parseInt(it.qty || it.cantidad || 0, 10) || 0);
         if (qty <= 0) return;
 
         let prod = cod ? estado.catalogo.find(function(p) { return p.codigo === cod; }) : null;
         if (!prod && nom) {
-          prod = estado.catalogo.find(function(p) { return String(p.nombre || "").trim().toLowerCase() === nom; });
+          prod = estado.catalogo.find(function(p) { return normalizarTextoBusqueda(p.nombre || "") === nom; });
         }
 
         if (!prod) return;
@@ -2671,6 +3136,7 @@
       estado.cantidades = nuevasCantidades;
       estado.notas = pedido.notas || "";
       document.getElementById("notas-pedido").value = estado.notas;
+      actualizarContadorNota();
       soloAgregadosActivo = false;
       document.getElementById("buscar-pan").value = "";
       document.getElementById("filtrar-cat").value = "";
@@ -2695,8 +3161,9 @@
       }
 
       const pedidos = obtenerPedidosDeClienteActivo();
-      const txt = (document.getElementById("cli-hist-buscar").value || "").trim().toLowerCase();
+      const txt = normalizarTextoBusqueda(document.getElementById("cli-hist-buscar").value || "");
       const estSel = (document.getElementById("cli-hist-estatus").value || "").trim();
+      const rangoSel = (document.getElementById("cli-hist-rango").value || "").trim();
       const fecSel = (document.getElementById("cli-hist-fecha").value || "").trim();
 
       const filtrados = pedidos.filter(function(p) {
@@ -2704,11 +3171,12 @@
         const okEst = !estSel || String(p.estatus || "Pendiente").trim() === estSel;
         const fEntISO = p.fechaEntregaISO || extraerFechaISO(p.fechaEntrega);
         const fRegISO = p.fechaRegistroISO || extraerFechaISO(p.fechaRegistro);
+        const okRango = coincideRangoFecha(fEntISO, fRegISO, rangoSel);
         const okFec = !fecSel || fEntISO === fecSel || fRegISO === fecSel;
         const okTxt = !txt ||
-          String(p.folio || "").toLowerCase().indexOf(txt) !== -1 ||
-          String(p.notas || "").toLowerCase().indexOf(txt) !== -1;
-        return okEst && okFec && okTxt;
+          normalizarTextoBusqueda(p.folio || "").indexOf(txt) !== -1 ||
+          normalizarTextoBusqueda(p.notas || "").indexOf(txt) !== -1;
+        return okEst && okRango && okFec && okTxt;
       });
 
       const tbody = document.getElementById("cli-hist-tbody");
@@ -2739,7 +3207,7 @@
           '<td><span class="badge-estatus ' + claseEstatus(estActual) + '">' + escapeHtml(estActual) + '</span></td>' +
           '<td>' + pdfLink + '</td>' +
           '<td style="display:flex; gap:5px; align-items:center;">' +
-            '<button type="button" class="btn btn-primario btn-mini" onclick="cargarPedidoAlCarrito(\'' + escapeHtml(p.folio) + '\', false)" title="Cargar este pedido al carrito">🔄 Cargar</button>' +
+            '<button type="button" class="btn btn-primario btn-mini" onclick="cargarPedidoAlCarrito(\'' + escapeHtml(p.folio) + '\', false)" title="Repetir este pedido con precios actuales">🔁 Repetir</button>' +
             '<button type="button" class="btn btn-secundario btn-mini" onclick="verTicketCliente(\'' + escapeHtml(p.folio) + '\')">🧾 Ticket</button>' +
             btnDescargarHtml +
           '</td>' +
@@ -2863,8 +3331,117 @@
       document.getElementById("dash-buscar").value = "";
       document.getElementById("dash-filtro-cliente").value = "";
       document.getElementById("dash-filtro-estatus").value = "";
+      document.getElementById("dash-filtro-rango").value = "";
       document.getElementById("dash-filtro-fecha").value = "";
       renderDashboard();
+    }
+
+    function alternarResumenDemanda() {
+      const panel = document.getElementById("dash-demanda-panel");
+      if (!panel) return;
+      panel.classList.toggle("oculto");
+      renderDashboard();
+    }
+
+    let ultimoResumenProduccion = [];
+
+    function renderResumenDemanda(pedidosFiltrados) {
+      const panel = document.getElementById("dash-demanda-panel");
+      const tbody = document.getElementById("demanda-tbody");
+      const catsDiv = document.getElementById("demanda-cats");
+      if (!panel || !tbody || !catsDiv) return;
+
+      const mapaCatBase = {};
+      (estado.catalogoBase || []).forEach(function(item) {
+        if (item.codigo) mapaCatBase[item.codigo] = item.categoria || "General";
+        if (item.nombre) mapaCatBase[normalizarTextoBusqueda(item.nombre)] = item.categoria || "General";
+      });
+
+      const mapaPanes = new Map();
+      const mapaCats = new Map();
+
+      pedidosFiltrados.forEach(function(p) {
+        if (String(p.estatus || "").trim() === "Cancelado") return;
+        const items = Array.isArray(p.items) ? p.items : [];
+        items.forEach(function(it) {
+          const qty = Math.max(0, parseInt(it.qty || it.cantidad || 0, 10) || 0);
+          if (qty <= 0) return;
+          const cod = String(it.codigo || "").trim();
+          const nom = String(it.nombre || it.pan || "Pan").trim();
+          const cat = it.categoria || mapaCatBase[cod] || mapaCatBase[normalizarTextoBusqueda(nom)] || "General";
+          const key = cod || normalizarTextoBusqueda(nom);
+
+          if (!mapaPanes.has(key)) {
+            mapaPanes.set(key, { codigo: cod || "—", nombre: nom, categoria: cat, piezas: 0 });
+          }
+          mapaPanes.get(key).piezas += qty;
+          mapaCats.set(cat, (mapaCats.get(cat) || 0) + qty);
+        });
+      });
+
+      const listaPanes = Array.from(mapaPanes.values()).sort(function(a, b) {
+        if (b.piezas !== a.piezas) return b.piezas - a.piezas;
+        return a.nombre.localeCompare(b.nombre, "es", { sensitivity: "base" });
+      });
+      ultimoResumenProduccion = listaPanes;
+
+      const catsOrdenadas = Array.from(mapaCats.entries()).sort(function(a, b) { return b[1] - a[1]; });
+      catsDiv.innerHTML = catsOrdenadas.length === 0
+        ? '<span style="font-size:0.78rem; color:var(--muted);">Sin piezas activas en los pedidos filtrados.</span>'
+        : catsOrdenadas.map(function(par) {
+            return '<span class="demanda-cat-pill">' + escapeHtml(par[0]) + ': <strong>' + par[1] + ' pzs</strong></span>';
+          }).join("");
+
+      if (listaPanes.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="4" style="text-align:center; color:var(--muted); padding:12px;">No hay partidas para hornear en los pedidos visibles.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = listaPanes.map(function(row) {
+        return '<tr>' +
+          '<td><strong>' + escapeHtml(row.codigo) + '</strong></td>' +
+          '<td>' + escapeHtml(row.nombre) + '</td>' +
+          '<td>' + escapeHtml(row.categoria) + '</td>' +
+          '<td class="num-der"><strong>' + row.piezas + '</strong></td>' +
+        '</tr>';
+      }).join("");
+    }
+
+    async function copiarResumenProduccion() {
+      if (!ultimoResumenProduccion || ultimoResumenProduccion.length === 0) {
+        mostrarAlertaAdmin("No hay piezas en el resumen de producción para copiar.", "err");
+        return;
+      }
+      const totalPzs = ultimoResumenProduccion.reduce(function(s, x) { return s + x.piezas; }, 0);
+      const lineas = [
+        'RESUMEN DE HORNEADO - PANADERÍA "LA TRADICIONAL"',
+        "Fecha: " + fechaHoyISO(),
+        "----------------------------------------"
+      ];
+      ultimoResumenProduccion.forEach(function(r) {
+        lineas.push(r.piezas + " pzs · " + r.nombre + " (" + r.categoria + ")");
+      });
+      lineas.push("----------------------------------------");
+      lineas.push("TOTAL A HORNEAR: " + totalPzs + " piezas");
+      const texto = lineas.join("\n");
+
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(texto);
+        } else {
+          const area = document.createElement("textarea");
+          area.value = texto;
+          area.style.position = "fixed";
+          area.style.left = "-9999px";
+          document.body.appendChild(area);
+          area.select();
+          document.execCommand("copy");
+          document.body.removeChild(area);
+        }
+        mostrarAlertaAdmin("Lista de horneado copiada (" + totalPzs + " piezas).", "ok");
+      } catch (e) {
+        alert(texto);
+      }
     }
 
     function renderDashboard() {
@@ -2896,9 +3473,10 @@
         clientesUnicos.map(function(c) { return '<option value="' + escapeHtml(c) + '">' + escapeHtml(c) + '</option>'; }).join("");
       selCli.value = prevCli;
 
-      const txt = (document.getElementById("dash-buscar").value || "").trim().toLowerCase();
+      const txt = normalizarTextoBusqueda(document.getElementById("dash-buscar").value || "");
       const cliSel = selCli.value;
       const estSel = document.getElementById("dash-filtro-estatus").value;
+      const rangoSel = (document.getElementById("dash-filtro-rango").value || "").trim();
       const fecSel = (document.getElementById("dash-filtro-fecha").value || "").trim();
 
       const filtrados = pedidos.filter(function(p) {
@@ -2907,14 +3485,17 @@
 
         const fEntISO = p.fechaEntregaISO || extraerFechaISO(p.fechaEntrega);
         const fRegISO = p.fechaRegistroISO || extraerFechaISO(p.fechaRegistro);
+        const okRango = coincideRangoFecha(fEntISO, fRegISO, rangoSel);
         const okFec = !fecSel || fEntISO === fecSel || fRegISO === fecSel;
 
         const okTxt = !txt ||
-          String(p.folio || "").toLowerCase().indexOf(txt) !== -1 ||
-          String(p.cliente || "").toLowerCase().indexOf(txt) !== -1 ||
-          String(p.notas || "").toLowerCase().indexOf(txt) !== -1;
-        return okCli && okEst && okFec && okTxt;
+          normalizarTextoBusqueda(p.folio || "").indexOf(txt) !== -1 ||
+          normalizarTextoBusqueda(p.cliente || "").indexOf(txt) !== -1 ||
+          normalizarTextoBusqueda(p.notas || "").indexOf(txt) !== -1;
+        return okCli && okEst && okRango && okFec && okTxt;
       });
+
+      renderResumenDemanda(filtrados);
 
       const tbody = document.getElementById("dash-tbody");
       if (filtrados.length === 0) {
@@ -2953,7 +3534,7 @@
           '<td>' + selectHtml + '</td>' +
           '<td>' + pdfLink + '</td>' +
           '<td style="display:flex; gap:5px; align-items:center;">' +
-            '<button type="button" class="btn btn-primario btn-mini" onclick="cargarPedidoAlCarrito(\'' + escapeHtml(p.folio) + '\', true)" title="Cargar este pedido al carrito">🔄 Cargar</button>' +
+            '<button type="button" class="btn btn-primario btn-mini" onclick="cargarPedidoAlCarrito(\'' + escapeHtml(p.folio) + '\', true)" title="Repetir este pedido al carrito">🔁 Repetir</button>' +
             '<button type="button" class="btn btn-secundario btn-mini" onclick="verTicketPedidoAdmin(\'' + escapeHtml(p.folio) + '\')">🧾 Ticket</button>' +
             btnDescargarHtml +
             '<button type="button" class="btn btn-peligro" onclick="eliminarPedidoAdmin(\'' + escapeHtml(p.folio) + '\')">🗑</button>' +
@@ -3106,7 +3687,7 @@
     function renderAdminCatalogo() {
       const tbody = document.getElementById("admin-catalogo-tbody");
       if (!tbody) return;
-      const q = (document.getElementById("admin-buscar-pan").value || "").trim().toLowerCase();
+      const q = normalizarTextoBusqueda(document.getElementById("admin-buscar-pan").value || "");
       const base = estado.catalogoBase || [];
 
       const selCli = document.getElementById("precio-cli-select");
@@ -3135,9 +3716,9 @@
 
       const filtrados = base.filter(function(p) {
         if (!q) return true;
-        return String(p.codigo || "").toLowerCase().indexOf(q) !== -1 ||
-          String(p.nombre || "").toLowerCase().indexOf(q) !== -1 ||
-          String(p.categoria || "").toLowerCase().indexOf(q) !== -1;
+        return normalizarTextoBusqueda(p.codigo || "").indexOf(q) !== -1 ||
+          normalizarTextoBusqueda(p.nombre || "").indexOf(q) !== -1 ||
+          normalizarTextoBusqueda(p.categoria || "").indexOf(q) !== -1;
       });
 
       if (filtrados.length === 0) {
@@ -3426,6 +4007,7 @@
       poblarSelectorClientesAdmin();
       document.getElementById("nombre-cliente-header").textContent = estado.cliente.nombre;
       document.getElementById("notas-pedido").value = estado.notas || "";
+      actualizarContadorNota();
       document.getElementById("subtitulo-header").textContent = "Solicitud de pan";
       document.getElementById("btn-dashboard").textContent = "📊 Dashboard";
       document.getElementById("btn-mis-pedidos").textContent = "📜 Mis Pedidos";
@@ -3448,6 +4030,7 @@
       document.getElementById("amazon-rail").classList.remove("oculto");
       document.getElementById("barra-inferior").classList.remove("oculto");
 
+      actualizarBannerColaPendiente();
       poblarCategorias();
       renderCatalogo();
       actualizarTotales();
@@ -3575,7 +4158,7 @@
     }
 
     function renderCatalogo() {
-      const q = document.getElementById("buscar-pan").value.trim().toLowerCase();
+      const q = normalizarTextoBusqueda(document.getElementById("buscar-pan").value || "");
       const cat = document.getElementById("filtrar-cat").value;
       const grid = document.getElementById("catalogo-grid");
 
@@ -3593,7 +4176,10 @@
         const qty = Number(estado.cantidades[item.codigo] || 0);
         if (soloAgregadosActivo && qty <= 0) return false;
         const okCat = soloAgregadosActivo || !cat || item.categoria === cat;
-        const okTxt = !q || item.nombre.toLowerCase().includes(q) || item.codigo.toLowerCase().includes(q);
+        const okTxt = !q ||
+          normalizarTextoBusqueda(item.nombre).indexOf(q) !== -1 ||
+          normalizarTextoBusqueda(item.codigo).indexOf(q) !== -1 ||
+          normalizarTextoBusqueda(item.categoria).indexOf(q) !== -1;
         return okCat && okTxt;
       });
 
@@ -3631,6 +4217,10 @@
               '<input type="number" min="0" class="qty-input" value="' + qty + '" onchange="setCantidad(\'' + codSafe + '\', this.value)" />' +
               '<button type="button" class="qty-btn" onclick="setCantidad(\'' + codSafe + '\', ' + (qty + 1) + ')">+</button>' +
             '</div>' +
+            '<div class="qty-rapidos">' +
+              '<button type="button" class="qty-chip-btn" onclick="sumarCantidad(\'' + codSafe + '\', 5)">+5</button>' +
+              '<button type="button" class="qty-chip-btn" onclick="sumarCantidad(\'' + codSafe + '\', 10)">+10</button>' +
+            '</div>' +
           '</div>' +
         '</div>';
       }).join("");
@@ -3643,6 +4233,11 @@
       guardarBorrador();
       renderCatalogo();
       actualizarTotales();
+    }
+
+    function sumarCantidad(codigo, delta) {
+      const actual = Number(estado.cantidades[codigo] || 0);
+      setCantidad(codigo, actual + Number(delta || 0));
     }
 
     function partidasActivas() {
@@ -3884,6 +4479,12 @@
       const cliActual = clienteOverride || (insp ? { nombre: insp.clienteNombre } : (estado.clientePedido || estado.cliente));
       const selOrden = document.getElementById("orden-ticket-columnas");
       const direccion = selOrden ? selOrden.value : "desc";
+      const selDensidad = document.getElementById("densidad-ticket");
+      const densidad = selDensidad ? selDensidad.value : "normal";
+      const claseDensidad = densidad === "compacta"
+        ? " densidad-compacta"
+        : (densidad === "espaciada" ? " densidad-espaciada" : "");
+
       const columnas = agruparColumnasPorPrecio(items, direccion);
       const gruposVisibles = consolidarBloquesCortos(columnas);
 
@@ -4007,7 +4608,7 @@
             '</div>' +
           '</div>';
 
-      return '<div class="hoja-precios">' +
+      return '<div class="hoja-precios' + claseDensidad + '">' +
         '<div class="hoja-encabezado-centrado">' +
           '<div class="hoja-titulo">PANADERÍA "LA TRADICIONAL"</div>' +
           '<div class="hoja-meta-linea">' +
@@ -4070,6 +4671,18 @@
       }
 
       return lineas.join("\n");
+    }
+
+    function compartirTicketWhatsApp() {
+      const texto = construirResumenTextoLimpio();
+      const urlWa = WHATSAPP_PHONE
+        ? "https://wa.me/" + WHATSAPP_PHONE + "?text=" + encodeURIComponent(texto)
+        : "https://wa.me/?text=" + encodeURIComponent(texto);
+      const win = window.open(urlWa, "_blank", "noopener");
+      if (!win) {
+        mostrarBarraWhatsappFallback(ultimoFolioTicket || "TICKET", (pedidoInspeccionado && pedidoInspeccionado.clienteNombre) || (estado.clientePedido && estado.clientePedido.nombre) || "", urlWa);
+        mostrarToast("Tu navegador bloqueó la ventana. Usa el botón 'Abrir WhatsApp' arriba.", "ok");
+      }
     }
 
     async function copiarResumenTexto() {
@@ -4214,10 +4827,14 @@
       document.getElementById("modal-ticket").classList.add("abierto");
     }
 
+    function cerrarModalTicketForzado() {
+      pedidoInspeccionado = null;
+      document.getElementById("modal-ticket").classList.remove("abierto");
+    }
+
     function cerrarModalTicket(e) {
       if (e.target.id === "modal-ticket") {
-        pedidoInspeccionado = null;
-        e.target.classList.remove("abierto");
+        cerrarModalTicketForzado();
       }
     }
 
@@ -4236,16 +4853,18 @@
       btn.disabled = true;
       btn.textContent = "Enviando...";
 
+      const payloadPedido = {
+        action: "submitOrder",
+        usuario: estado.usuario,
+        password: estado.password,
+        clienteDestinoId: estado.esAdmin ? cliDestinoObj.id : "",
+        fechaEntrega: fechaEntrega,
+        notas: notas,
+        items: items.map(function(x) { return { codigo: x.codigo, qty: x.qty }; })
+      };
+
       try {
-        const res = await llamarBackend({
-          action: "submitOrder",
-          usuario: estado.usuario,
-          password: estado.password,
-          clienteDestinoId: estado.esAdmin ? cliDestinoObj.id : "",
-          fechaEntrega: fechaEntrega,
-          notas: notas,
-          items: items.map(function(x) { return { codigo: x.codigo, qty: x.qty }; })
-        });
+        const res = await llamarBackend(payloadPedido);
 
         if (!res.ok) {
           mostrarAlerta(res.error || "No se pudo guardar el pedido.", "err");
@@ -4312,15 +4931,28 @@
         }
 
         if (!winWa) {
+          mostrarBarraWhatsappFallback(res.folio, nombreClienteFinal, urlWa);
           mostrarAlerta(
-            "Pedido " + res.folio + " guardado para " + nombreClienteFinal + ". Tu navegador bloqueó la ventana de WhatsApp; usa este enlace: " + urlWa,
+            "Pedido " + res.folio + " guardado. Tu navegador bloqueó WhatsApp; usa el botón verde de arriba.",
             "ok"
           );
         } else {
+          cerrarBarraWhatsappFallback();
           mostrarAlerta("Pedido " + res.folio + " guardado para " + nombreClienteFinal + " y listo en WhatsApp.", "ok");
         }
       } catch (err) {
-        mostrarAlerta(err.message || "Error al enviar el pedido.", "err");
+        const totalPiezasLocal = items.reduce(function(a, b) { return a + b.qty; }, 0);
+        const totalMontoLocal = items.reduce(function(a, b) { return a + b.subtotal; }, 0);
+        encolarPedidoPendiente({
+          creadoEn: new Date().toISOString(),
+          clienteObj: cliDestinoObj,
+          totalPiezas: totalPiezasLocal,
+          totalMonto: totalMontoLocal,
+          itemsSnapshot: items,
+          payload: payloadPedido
+        });
+        limpiarBorradorCliente(cliDestinoObj.id);
+        mostrarAlerta("Sin conexión con el servidor. El pedido se guardó en la cola local y se enviará en cuanto vuelva la red.", "err", 5500);
       } finally {
         btn.disabled = false;
         btn.textContent = "💬 Enviar Pedido";
