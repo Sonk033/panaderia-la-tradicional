@@ -4,6 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Panadería "La tradicional" — Solicitud de pan</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#8c4f27" />
   <style>
     :root {
       --cafe: #8c4f27;
@@ -3672,5 +3674,8 @@
       }
     }
   </script>
+  if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("sw.js").catch(function() {});
+    }
 </body>
 </html>
