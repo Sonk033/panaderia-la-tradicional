@@ -155,6 +155,12 @@
     body.modo-oscuro .btn-primario:hover { background: #9e5828; }
     .btn-secundario { background: var(--crema-suave); color: var(--texto); border: 1px solid var(--borde); padding: 8px 13px; font-size: 0.84rem; display: inline-flex; align-items: center; gap: 4px; }
     .btn-secundario:hover { border-color: var(--cafe); }
+    .btn-chip-filtro.activo {
+      background: var(--cafe);
+      color: #fff;
+      border-color: var(--cafe);
+      box-shadow: 0 2px 6px var(--activo-sombra);
+    }
     .btn-verde {
       background: var(--verde); color: #fff;
       display: inline-flex; align-items: center; justify-content: center; gap: 7px;
@@ -263,6 +269,14 @@
       background: var(--superficie); color: var(--texto);
     }
     .filtros input[type="search"] { flex: 1; min-width: 210px; }
+
+    .dash-atajos-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 10px;
+      align-items: center;
+    }
 
     /* COLA DE SINCRONIZACIÓN PENDIENTE (OFFLINE / REINTENTO) */
     .cola-pendiente-banner {
@@ -555,6 +569,7 @@
     }
 
     /* BARRA LATERAL DEL CARRITO */
+    .rail-backdrop-movil { display: none; }
     .amazon-rail {
       position: fixed;
       top: 0;
@@ -583,6 +598,18 @@
       align-items: center;
       flex-shrink: 0;
     }
+    .amazon-rail-cerrar-movil {
+      display: none;
+      align-self: flex-end;
+      background: transparent;
+      border: 1px solid var(--borde);
+      color: var(--muted);
+      border-radius: 6px;
+      padding: 2px 7px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
     .amazon-rail-label { font-size: 0.74rem; font-weight: 700; color: var(--texto); }
     .amazon-rail-subtotal { font-size: 1.08rem; font-weight: 900; color: var(--rojo); margin-top: 2px; line-height: 1.12; font-variant-numeric: tabular-nums; }
     .amazon-rail-pzs { font-size: 0.7rem; color: var(--muted); margin-top: 2px; }
@@ -599,6 +626,22 @@
       cursor: pointer;
     }
     .amazon-rail-btn-ticket:hover { background: var(--crema-suave); }
+    .amazon-rail-btn-vaciar {
+      margin-top: 5px;
+      width: 100%;
+      padding: 4px 6px;
+      border-radius: 999px;
+      border: 1px solid #fecdca;
+      background: #fee4e2;
+      color: var(--rojo);
+      font-size: 0.66rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    body.modo-oscuro .amazon-rail-btn-vaciar {
+      background: rgba(240, 109, 98, 0.14);
+      border-color: rgba(240, 109, 98, 0.35);
+    }
     .amazon-rail-lista {
       flex: 1;
       overflow-y: auto;
@@ -1128,21 +1171,17 @@
     .sidenav-movil { display: none; }
     @media screen and (max-width: 760px) {
       body { padding-bottom: 72px; }
-      body.con-rail-carrito { padding-right: var(--rail-movil); }
+      body.con-rail-carrito,
       body.con-rail-carrito.rail-oculto,
       body.sin-rail { padding-right: 0; }
 
       .alerta {
         top: 48px;
         left: 8px;
-        right: calc(var(--rail-movil) + 8px);
+        right: 8px;
         padding: 8px 10px 11px 10px;
         font-size: 0.72rem;
         border-radius: 9px;
-      }
-      body.rail-oculto .alerta,
-      body.sin-rail .alerta {
-        right: 8px;
       }
 
       header { padding: 6px 6px; }
@@ -1244,8 +1283,12 @@
       .admin-form-grid span { font-size: 0.62rem !important; }
       .admin-form-grid input, .admin-form-grid select, .admin-form-grid .btn { padding: 4px 6px; font-size: 0.68rem; }
 
+      .dash-atajos-bar { gap: 4px; margin-bottom: 6px; }
+      .dash-atajos-bar .btn { padding: 4px 7px; font-size: 0.66rem; }
+
       .filtros { gap: 5px; margin-bottom: 6px; }
       .filtros input, .filtros select { padding: 5px 7px; font-size: 0.72rem; min-width: 100%; border-radius: 7px; }
+      .filtros .btn { padding: 5px 8px; font-size: 0.7rem; }
 
       .catalogo-grid {
         display: grid !important;
@@ -1267,21 +1310,40 @@
       .qty-rapidos { gap: 3px; margin-top: 3px; }
       .qty-chip-btn { padding: 2px 3px; font-size: 0.6rem; border-radius: 5px; }
 
-      .amazon-rail { width: var(--rail-movil); bottom: 58px; }
-      .amazon-rail-top { min-height: 86px; padding: 7px 3px 6px 3px; }
-      .amazon-rail-label { font-size: 0.58rem; }
-      .amazon-rail-subtotal { font-size: 0.76rem; }
-      .amazon-rail-pzs { font-size: 0.54rem; }
-      .amazon-rail-btn-ticket { margin-top: 3px; padding: 3px 2px; font-size: 0.52rem; }
-      .amazon-rail-lista { padding: 4px 2px 8px 2px; }
-      .amazon-rail-item { padding: 5px 2px; gap: 2px; }
-      .amazon-rail-thumb, .amazon-rail-no-thumb { width: 34px; height: 34px; border-radius: 6px; font-size: 0.82rem; }
-      .amazon-rail-nombre { font-size: 0.56rem; }
-      .amazon-rail-precio { font-size: 0.62rem; }
-      .amazon-pill { max-width: 66px; padding: 1px 2px; border-width: 1.5px; }
-      .amazon-pill-btn { width: 16px; height: 16px; font-size: 0.66rem; }
-      .amazon-pill-qty { font-size: 0.62rem; min-width: 11px; }
-      .amazon-rail-vacio { padding: 8px 2px; font-size: 0.56rem; }
+      /* CARRITO DESPLEGABLE EN CELULAR */
+      .rail-backdrop-movil {
+        display: block;
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.5);
+        z-index: 44;
+      }
+      body.rail-oculto .rail-backdrop-movil,
+      body.sin-rail .rail-backdrop-movil {
+        display: none;
+      }
+      .amazon-rail {
+        width: min(260px, 80vw);
+        bottom: 58px;
+        z-index: 45;
+        box-shadow: -6px 0 24px rgba(0, 0, 0, 0.35);
+      }
+      .amazon-rail-cerrar-movil { display: inline-block; }
+      .amazon-rail-top { min-height: auto; padding: 10px; }
+      .amazon-rail-label { font-size: 0.74rem; }
+      .amazon-rail-subtotal { font-size: 1.05rem; }
+      .amazon-rail-pzs { font-size: 0.7rem; }
+      .amazon-rail-btn-ticket { margin-top: 5px; padding: 5px 8px; font-size: 0.72rem; }
+      .amazon-rail-btn-vaciar { margin-top: 5px; padding: 5px 8px; font-size: 0.7rem; }
+      .amazon-rail-lista { padding: 8px 6px 12px 6px; }
+      .amazon-rail-item { padding: 8px 4px; gap: 4px; }
+      .amazon-rail-thumb, .amazon-rail-no-thumb { width: 48px; height: 48px; border-radius: 8px; font-size: 1.1rem; }
+      .amazon-rail-nombre { font-size: 0.74rem; }
+      .amazon-rail-precio { font-size: 0.82rem; }
+      .amazon-pill { max-width: 108px; padding: 2px 5px; border-width: 2px; }
+      .amazon-pill-btn { width: 22px; height: 22px; font-size: 0.85rem; }
+      .amazon-pill-qty { font-size: 0.8rem; min-width: 18px; }
+      .amazon-rail-vacio { padding: 14px 6px; font-size: 0.74rem; }
 
       .columnas-por-precio { grid-template-columns: 1fr !important; }
       .col-precio-items.multi-subcols { grid-template-columns: 1fr !important; }
@@ -1316,7 +1378,7 @@
         -webkit-print-color-adjust: exact;
         print-color-adjust: exact;
       }
-      header, .amazon-rail, .barra-inferior, .container, .modal-fondo, .sidenav-movil, .sidenav-backdrop, .alerta {
+      header, .amazon-rail, .rail-backdrop-movil, .barra-inferior, .container, .modal-fondo, .sidenav-movil, .sidenav-backdrop, .alerta {
         display: none !important;
       }
       #ticket-simple {
@@ -1521,13 +1583,16 @@
     </div>
   </nav>
 
+  <div id="rail-backdrop-movil" class="rail-backdrop-movil" onclick="alternarRail()"></div>
   <aside id="amazon-rail" class="amazon-rail oculto" aria-label="Carrito lateral del pedido">
     <div class="amazon-rail-top">
+      <button type="button" class="amazon-rail-cerrar-movil" onclick="alternarRail()" aria-label="Cerrar carrito">✕ Cerrar</button>
       <div class="amazon-rail-label">Subtotal</div>
       <div class="amazon-rail-subtotal" id="rail-subtotal">$0.00</div>
       <div class="amazon-rail-pzs" id="rail-piezas">0 piezas</div>
       <button type="button" class="amazon-rail-btn-ticket" onclick="abrirTicketSimple()">🧾 Ver ticket</button>
       <button type="button" class="amazon-rail-btn-ticket" onclick="abrirMisPedidosDesdeRail()">📜 Mis pedidos</button>
+      <button type="button" id="rail-btn-vaciar" class="amazon-rail-btn-vaciar oculto" onclick="vaciarCarritoConConfirmacion()">🗑 Vaciar</button>
     </div>
     <div id="rail-lista" class="amazon-rail-lista"></div>
   </aside>
@@ -1615,6 +1680,7 @@
           <div class="card-titulo">
             <span>Panel de Administración</span>
             <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button type="button" id="btn-exportar-csv" class="btn btn-secundario" onclick="exportarPedidosCsvAdmin()">📥 Exportar CSV</button>
               <button type="button" class="btn btn-secundario" onclick="refrescarDashboard()">🔄 Actualizar</button>
               <button type="button" class="btn btn-primario" onclick="mostrarVistaPedido()">🥖 Ir a Pedidos</button>
             </div>
@@ -1708,6 +1774,11 @@
               <div class="dash-kpi-lbl">Clientes activos</div>
               <div class="dash-kpi-val" id="dash-k-clientes">0</div>
             </div>
+          </div>
+
+          <div class="dash-atajos-bar">
+            <button type="button" id="btn-atajo-hoy" class="btn btn-secundario btn-chip-filtro" onclick="toggleAtajoDashHoy()">📅 Hoy</button>
+            <button type="button" id="btn-atajo-pendientes" class="btn btn-secundario btn-chip-filtro" onclick="toggleAtajoDashPendientes()">⏳ Pendientes</button>
           </div>
 
           <div class="filtros">
@@ -1871,6 +1942,13 @@
           <select id="filtrar-cat" onchange="renderCatalogo()">
             <option value="">Todas las categorías</option>
           </select>
+          <select id="ordenar-catalogo" onchange="renderCatalogo()" aria-label="Ordenar catálogo">
+            <option value="codigo">Orden: Código</option>
+            <option value="nombre">Orden: Nombre (A–Z)</option>
+            <option value="precio-asc">Precio: Menor a mayor</option>
+            <option value="precio-desc">Precio: Mayor a menor</option>
+          </select>
+          <button type="button" id="btn-solo-cantidad" class="btn btn-secundario btn-chip-filtro" onclick="alternarSoloConCantidad()">🛒 Con cantidad</button>
         </div>
 
         <div id="catalogo-grid" class="catalogo-grid"></div>
@@ -1907,17 +1985,17 @@
       <div class="ticket-header-orden">
         <span>Opciones del ticket:</span>
         <div style="display:flex; gap:6px; flex-wrap:wrap;">
-          <select id="densidad-ticket" class="ticket-orden-select" onchange="refrescarVistaTicket()">
+          <select id="densidad-ticket" class="ticket-orden-select" onchange="onCambiarPreferenciasTicket()">
             <option value="compacta">Densidad: Compacta</option>
             <option value="normal" selected>Densidad: Normal</option>
             <option value="espaciada">Densidad: Espaciada</option>
           </select>
-          <select id="orientacion-ticket" class="ticket-orden-select" onchange="cambiarOrientacionImpresion()">
+          <select id="orientacion-ticket" class="ticket-orden-select" onchange="onCambiarOrientacionTicket()">
             <option value="landscape" selected>Horizontal</option>
             <option value="portrait">Vertical</option>
             <option value="auto">Orientación: Libre (Vertical/Horizontal)</option>
           </select>
-          <select id="orden-ticket-columnas" class="ticket-orden-select" onchange="refrescarVistaTicket()">
+          <select id="orden-ticket-columnas" class="ticket-orden-select" onchange="onCambiarPreferenciasTicket()">
             <option value="desc">Precio: Mayor a menor</option>
             <option value="asc">Precio: Menor a mayor</option>
           </select>
@@ -1939,9 +2017,12 @@
     const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyqipMaXrWCbqWyhKBm60cfSkly01L98oEqXBKyA6huAjbbL32jbCgoC5Rm1oy_bfkZ/exec";
     const WHATSAPP_PHONE = "5215577502721";
     const CLAVE_COLA_PENDIENTE = "panaderia_cola_pedidos_pendientes";
+    const CLAVE_PREFS_TICKET = "panaderia_prefs_ticket";
     let ultimoFolioTicket = "VISTA PREVIA";
     let pedidoInspeccionado = null;
     let timerToast = null;
+    let soloConCantidad = false;
+    let ultimosPedidosFiltradosDash = [];
 
     const DURACION_TOAST_MS = 3500;
 
@@ -2422,6 +2503,50 @@
       if (bar) bar.classList.add("oculto");
     }
 
+    /* PREFERENCIAS PERSISTENTES DEL TICKET */
+    function guardarPreferenciasTicket() {
+      try {
+        const selDensidad = document.getElementById("densidad-ticket");
+        const selOri = document.getElementById("orientacion-ticket");
+        const selOrden = document.getElementById("orden-ticket-columnas");
+        localStorage.setItem(CLAVE_PREFS_TICKET, JSON.stringify({
+          densidad: selDensidad ? selDensidad.value : "normal",
+          orientacion: selOri ? selOri.value : "landscape",
+          orden: selOrden ? selOrden.value : "desc"
+        }));
+      } catch (e) {}
+    }
+
+    function cargarPreferenciasTicket() {
+      try {
+        const raw = localStorage.getItem(CLAVE_PREFS_TICKET);
+        if (!raw) return;
+        const prefs = JSON.parse(raw);
+        const selDensidad = document.getElementById("densidad-ticket");
+        const selOri = document.getElementById("orientacion-ticket");
+        const selOrden = document.getElementById("orden-ticket-columnas");
+        if (selDensidad && ["compacta", "normal", "espaciada"].includes(prefs.densidad)) {
+          selDensidad.value = prefs.densidad;
+        }
+        if (selOri && ["landscape", "portrait", "auto"].includes(prefs.orientacion)) {
+          selOri.value = prefs.orientacion;
+        }
+        if (selOrden && ["desc", "asc"].includes(prefs.orden)) {
+          selOrden.value = prefs.orden;
+        }
+      } catch (e) {}
+    }
+
+    function onCambiarPreferenciasTicket() {
+      guardarPreferenciasTicket();
+      refrescarVistaTicket();
+    }
+
+    function onCambiarOrientacionTicket() {
+      guardarPreferenciasTicket();
+      cambiarOrientacionImpresion();
+    }
+
     /* CIERRE DE MODALES Y MENÚ CON ESCAPE */
     document.addEventListener("keydown", function(e) {
       if (e.key !== "Escape") return;
@@ -2438,6 +2563,10 @@
       const sideNav = document.getElementById("sidenav-movil");
       if (sideNav && sideNav.classList.contains("abierto")) {
         cerrarSidenavMovil();
+        return;
+      }
+      if (window.innerWidth <= 760 && !document.body.classList.contains("rail-oculto")) {
+        alternarRail();
       }
     });
 
@@ -2445,6 +2574,7 @@
       const temaGuardado = localStorage.getItem("panaderia_tema");
       aplicarTema(temaGuardado === "oscuro");
 
+      cargarPreferenciasTicket();
       const selOri = document.getElementById("orientacion-ticket");
       if (selOri && !selOri.value) selOri.value = "landscape";
       cambiarOrientacionImpresion();
@@ -2564,6 +2694,17 @@
       if (objActivo) {
         limpiarBorradorCliente(objActivo.id);
       }
+    }
+
+    function vaciarCarritoConConfirmacion() {
+      const items = partidasActivas();
+      if (items.length === 0) return;
+      if (!confirm("¿Vaciar los panes seleccionados del carrito?")) return;
+      estado.cantidades = {};
+      guardarBorrador();
+      renderCatalogo();
+      actualizarTotales();
+      mostrarToast("Carrito vaciado.", "ok", 2200);
     }
 
     function moneda(n) {
@@ -2843,6 +2984,9 @@
     }
 
     function abrirMisPedidosDesdeRail() {
+      if (window.innerWidth <= 760) {
+        document.body.classList.add("rail-oculto");
+      }
       abrirMisPedidos();
     }
 
@@ -2969,6 +3113,7 @@
       actualizarContadorNota();
       document.getElementById("buscar-pan").value = "";
       document.getElementById("filtrar-cat").value = "";
+      soloConCantidad = false;
 
       guardarBorrador();
       mostrarVistaPedido();
@@ -3110,6 +3255,10 @@
       if (stickyCat) {
         stickyCat.classList.toggle("oculto", tab !== "catalogo");
       }
+      const btnCsv = document.getElementById("btn-exportar-csv");
+      if (btnCsv) {
+        btnCsv.classList.toggle("oculto", tab !== "pedidos");
+      }
       if (tab === "catalogo") {
         poblarSelectoresPrecioCliente();
         renderAdminCatalogo();
@@ -3165,6 +3314,91 @@
       renderDashboard();
     }
 
+    function toggleAtajoDashHoy() {
+      const selRango = document.getElementById("dash-filtro-rango");
+      const inpFecha = document.getElementById("dash-filtro-fecha");
+      if (!selRango) return;
+      if (inpFecha) inpFecha.value = "";
+      selRango.value = selRango.value === "hoy" ? "" : "hoy";
+      renderDashboard();
+    }
+
+    function toggleAtajoDashPendientes() {
+      const selEst = document.getElementById("dash-filtro-estatus");
+      if (!selEst) return;
+      selEst.value = selEst.value === "Pendiente" ? "" : "Pendiente";
+      renderDashboard();
+    }
+
+    function actualizarEstadoAtajosDash() {
+      const selRango = document.getElementById("dash-filtro-rango");
+      const selEst = document.getElementById("dash-filtro-estatus");
+      const btnHoy = document.getElementById("btn-atajo-hoy");
+      const btnPend = document.getElementById("btn-atajo-pendientes");
+      if (btnHoy && selRango) {
+        btnHoy.classList.toggle("activo", selRango.value === "hoy");
+      }
+      if (btnPend && selEst) {
+        btnPend.classList.toggle("activo", selEst.value === "Pendiente");
+      }
+    }
+
+    function escaparCsvCelda(valor) {
+      const s = String(valor === undefined || valor === null ? "" : valor);
+      if (/[",\r\n]/.test(s)) {
+        return '"' + s.replace(/"/g, '""') + '"';
+      }
+      return s;
+    }
+
+    function exportarPedidosCsvAdmin() {
+      if (!estado.esAdmin) return;
+      const lista = Array.isArray(ultimosPedidosFiltradosDash) ? ultimosPedidosFiltradosDash : [];
+      if (lista.length === 0) {
+        mostrarAlertaAdmin("No hay pedidos visibles en la tabla para exportar.", "err");
+        return;
+      }
+
+      const encabezados = ["Folio", "Registro", "Entrega", "Cliente", "Piezas", "Total MXN", "Estatus", "Nota", "Detalle"];
+      const filas = [encabezados.map(escaparCsvCelda).join(",")];
+
+      lista.forEach(function(p) {
+        const regDisplay = p.fechaRegistro || p.fechaRegistroISO || "";
+        const entDisplay = p.fechaEntregaISO || extraerFechaISO(p.fechaEntrega) || p.fechaEntrega || "";
+        const detalleStr = Array.isArray(p.items)
+          ? p.items.map(function(it) {
+              const q = Number(it.qty || it.cantidad || 0);
+              const n = it.nombre || it.pan || it.codigo || "";
+              return q + "x " + n;
+            }).join(" | ")
+          : "";
+
+        filas.push([
+          p.folio || "",
+          regDisplay,
+          entDisplay,
+          p.cliente || "",
+          Number(p.piezas || 0),
+          Number(p.total || 0).toFixed(2),
+          p.estatus || "Pendiente",
+          p.notas || "",
+          detalleStr
+        ].map(escaparCsvCelda).join(","));
+      });
+
+      const csvContenido = "\uFEFF" + filas.join("\r\n");
+      const blob = new Blob([csvContenido], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "pedidos_panaderia_" + fechaHoyISO() + ".csv";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(function() { URL.revokeObjectURL(url); }, 1000);
+      mostrarAlertaAdmin("CSV exportado con " + lista.length + " pedido(s).", "ok");
+    }
+
     function renderDashboard() {
       const data = estado.adminData || {};
       const kpis = data.kpis || {};
@@ -3200,6 +3434,8 @@
       const rangoSel = (document.getElementById("dash-filtro-rango").value || "").trim();
       const fecSel = (document.getElementById("dash-filtro-fecha").value || "").trim();
 
+      actualizarEstadoAtajosDash();
+
       const filtrados = pedidos.filter(function(p) {
         const okCli = !cliSel || String(p.cliente || "").trim() === cliSel;
         const okEst = !estSel || String(p.estatus || "Pendiente").trim() === estSel;
@@ -3215,6 +3451,8 @@
           normalizarTextoBusqueda(p.notas || "").indexOf(txt) !== -1;
         return okCli && okEst && okRango && okFec && okTxt;
       });
+
+      ultimosPedidosFiltradosDash = filtrados;
 
       const tbody = document.getElementById("dash-tbody");
       if (filtrados.length === 0) {
@@ -3761,6 +3999,7 @@
       guardarBorrador();
       localStorage.removeItem("panaderia_sesion_activa");
       estado = { usuario: "", password: "", esAdmin: false, adminData: null, pedidosCliente: [], cliente: null, clientePedido: null, catalogoBase: [], catalogo: [], cantidades: {}, notas: "" };
+      soloConCantidad = false;
       document.body.classList.remove("con-rail-carrito", "rail-oculto", "sin-rail");
       document.getElementById("subtitulo-header").textContent = "Solicitud de pan";
       document.getElementById("btn-dashboard").classList.add("oculto");
@@ -3783,6 +4022,23 @@
       if (cats.includes(prev)) sel.value = prev;
     }
 
+    function alternarSoloConCantidad() {
+      soloConCantidad = !soloConCantidad;
+      renderCatalogo();
+    }
+
+    function actualizarBotonSoloConCantidad() {
+      const btn = document.getElementById("btn-solo-cantidad");
+      if (!btn) return;
+      const variedades = Object.keys(estado.cantidades).filter(function(cod) {
+        return Number(estado.cantidades[cod] || 0) > 0;
+      }).length;
+      btn.classList.toggle("activo", soloConCantidad);
+      btn.textContent = variedades > 0
+        ? ("🛒 Con cantidad (" + variedades + ")")
+        : "🛒 Con cantidad";
+    }
+
     function verImagen(codigo) {
       const prod = estado.catalogo.find(function(x) { return x.codigo === codigo; });
       const imgUrl = normalizarUrlImagen(prod && prod.imagen);
@@ -3801,20 +4057,43 @@
     function renderCatalogo() {
       const q = normalizarTextoBusqueda(document.getElementById("buscar-pan").value || "");
       const cat = document.getElementById("filtrar-cat").value;
+      const selOrden = document.getElementById("ordenar-catalogo");
+      const criterioOrden = selOrden ? selOrden.value : "codigo";
       const grid = document.getElementById("catalogo-grid");
+
+      actualizarBotonSoloConCantidad();
 
       const lista = estado.catalogo.filter(function(item) {
         if (String(item.disponibilidad || "Disponible") === "Agotado" && !estado.esAdmin) return false;
+        if (soloConCantidad && Number(estado.cantidades[item.codigo] || 0) <= 0) return false;
         const okCat = !cat || item.categoria === cat;
         const okTxt = !q ||
           normalizarTextoBusqueda(item.nombre).indexOf(q) !== -1 ||
           normalizarTextoBusqueda(item.codigo).indexOf(q) !== -1 ||
           normalizarTextoBusqueda(item.categoria).indexOf(q) !== -1;
         return okCat && okTxt;
+      }).slice();
+
+      lista.sort(function(a, b) {
+        if (criterioOrden === "nombre") {
+          return String(a.nombre || "").localeCompare(String(b.nombre || ""), "es", { sensitivity: "base" });
+        }
+        if (criterioOrden === "precio-asc") {
+          const diff = Number(a.precio || 0) - Number(b.precio || 0);
+          return diff !== 0 ? diff : String(a.nombre || "").localeCompare(String(b.nombre || ""), "es", { sensitivity: "base" });
+        }
+        if (criterioOrden === "precio-desc") {
+          const diff = Number(b.precio || 0) - Number(a.precio || 0);
+          return diff !== 0 ? diff : String(a.nombre || "").localeCompare(String(b.nombre || ""), "es", { sensitivity: "base" });
+        }
+        return String(a.codigo || "").localeCompare(String(b.codigo || ""), "es", { numeric: true, sensitivity: "base" });
       });
 
       if (lista.length === 0) {
-        grid.innerHTML = '<p style="color:var(--muted); font-size:0.9rem;">No se encontraron panes con ese filtro.</p>';
+        const msgVacio = soloConCantidad
+          ? "Aún no tienes panes agregados con cantidad mayor a 0."
+          : "No se encontraron panes con ese filtro.";
+        grid.innerHTML = '<p style="color:var(--muted); font-size:0.9rem;">' + msgVacio + '</p>';
         return;
       }
 
@@ -3931,6 +4210,11 @@
       const railSubtotal = document.getElementById("rail-subtotal");
       const railPiezas = document.getElementById("rail-piezas");
       const railLista = document.getElementById("rail-lista");
+      const railBtnVaciar = document.getElementById("rail-btn-vaciar");
+
+      if (railBtnVaciar) {
+        railBtnVaciar.classList.toggle("oculto", items.length === 0);
+      }
 
       if (railSubtotal && railPiezas && railLista) {
         railSubtotal.textContent = "$" + monto.toFixed(2);
@@ -4451,6 +4735,9 @@
     }
 
     function abrirTicketSimple() {
+      if (window.innerWidth <= 760) {
+        document.body.classList.add("rail-oculto");
+      }
       pedidoInspeccionado = null;
       ultimoFolioTicket = "VISTA PREVIA";
       refrescarVistaTicket();
