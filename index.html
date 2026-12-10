@@ -928,11 +928,90 @@
       margin-bottom: 2px;
     }
 
-    .alerta { padding: 11px 14px; border-radius: 8px; font-size: 0.9rem; margin-bottom: 14px; display: none; }
-    .alerta-ok { display: block; background: #ecfdf3; color: #067647; border: 1px solid #abefc6; }
-    .alerta-err { display: block; background: #fef3f2; color: #b42318; border: 1px solid #fecdca; }
-    body.modo-oscuro .alerta-ok { background: rgba(34, 180, 91, 0.16); color: #6ee7b7; border-color: rgba(34, 180, 91, 0.35); }
-    body.modo-oscuro .alerta-err { background: rgba(240, 109, 98, 0.16); color: #fca5a5; border-color: rgba(240, 109, 98, 0.35); }
+    /* TOAST FLOTANTE CON MINI BARRA DE PROGRESO */
+    .alerta {
+      position: fixed;
+      top: 62px;
+      left: 16px;
+      right: calc(var(--rail-pc) + 16px);
+      max-width: 540px;
+      margin: 0 auto;
+      padding: 10px 14px 13px 14px;
+      border-radius: 11px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      line-height: 1.3;
+      z-index: 48;
+      overflow: hidden;
+      cursor: pointer;
+      display: none;
+      opacity: 0;
+      transform: translateY(-10px) scale(0.98);
+      pointer-events: none;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+      transition: opacity 0.2s ease, transform 0.2s ease, right 0.2s ease;
+    }
+    body.rail-oculto .alerta,
+    body.sin-rail .alerta {
+      right: 16px;
+    }
+    .alerta.visible {
+      display: block;
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+    .alerta-barra {
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      height: 3px;
+      width: 100%;
+      transform-origin: left center;
+      transform: scaleX(1);
+    }
+    .alerta-barra.animando {
+      animation: encogerBarraToast var(--toast-duracion, 3500ms) linear forwards;
+    }
+    .alerta:hover .alerta-barra.animando {
+      animation-play-state: paused;
+    }
+    @keyframes encogerBarraToast {
+      from { transform: scaleX(1); }
+      to { transform: scaleX(0); }
+    }
+
+    .alerta-ok {
+      background: #ecfdf3;
+      color: #067647;
+      border: 1px solid #86efac;
+      border-left: 4px solid #16a34a;
+    }
+    .alerta-ok .alerta-barra { background: #16a34a; }
+
+    .alerta-err {
+      background: #fef3f2;
+      color: #b42318;
+      border: 1px solid #fca5a5;
+      border-left: 4px solid #dc2626;
+    }
+    .alerta-err .alerta-barra { background: #dc2626; }
+
+    body.modo-oscuro .alerta-ok {
+      background: #132a1d;
+      color: #86efac;
+      border-color: #22543d;
+      border-left-color: #22c55e;
+    }
+    body.modo-oscuro .alerta-ok .alerta-barra { background: #22c55e; }
+
+    body.modo-oscuro .alerta-err {
+      background: #2c1516;
+      color: #fca5a5;
+      border-color: #632426;
+      border-left-color: #ef4444;
+    }
+    body.modo-oscuro .alerta-err .alerta-barra { background: #ef4444; }
 
     .barra-inferior {
       position: fixed; bottom: 0; left: 0; right: 0;
@@ -998,6 +1077,19 @@
       body.con-rail-carrito { padding-right: var(--rail-movil); }
       body.con-rail-carrito.rail-oculto,
       body.sin-rail { padding-right: 0; }
+
+      .alerta {
+        top: 48px;
+        left: 8px;
+        right: calc(var(--rail-movil) + 8px);
+        padding: 8px 10px 11px 10px;
+        font-size: 0.72rem;
+        border-radius: 9px;
+      }
+      body.rail-oculto .alerta,
+      body.sin-rail .alerta {
+        right: 8px;
+      }
 
       header { padding: 6px 6px; }
       .header-espaciador { display: none; }
@@ -1171,7 +1263,7 @@
         -webkit-print-color-adjust: exact;
         print-color-adjust: exact;
       }
-      header, .amazon-rail, .barra-inferior, .container, .modal-fondo, .sidenav-movil, .sidenav-backdrop {
+      header, .amazon-rail, .barra-inferior, .container, .modal-fondo, .sidenav-movil, .sidenav-backdrop, .alerta {
         display: none !important;
       }
       #ticket-simple {
@@ -1387,6 +1479,11 @@
     <div id="rail-lista" class="amazon-rail-lista"></div>
   </aside>
 
+  <div id="toast-notificacion" class="alerta" role="status" aria-live="polite" onclick="ocultarToast()">
+    <span id="toast-texto"></span>
+    <div id="toast-barra" class="alerta-barra"></div>
+  </div>
+
   <main class="container">
     <section id="vista-login" class="card login-card">
       <div class="card-titulo">Acceso de Cliente</div>
@@ -1419,8 +1516,6 @@
             <button type="button" class="btn btn-primario" onclick="mostrarVistaPedido()">🥖 Volver a Solicitud</button>
           </div>
         </div>
-
-        <div id="cliente-hist-alerta" class="alerta"></div>
 
         <div class="filtros">
           <input type="search" id="cli-hist-buscar" placeholder="Buscar por folio o nota..." oninput="renderMisPedidos()" />
@@ -1471,8 +1566,6 @@
             <button type="button" id="tab-admin-catalogo" class="btn btn-secundario admin-tab" onclick="cambiarTabAdmin('catalogo')">🥖 Catálogo y Precios</button>
             <button type="button" id="tab-admin-clientes" class="btn btn-secundario admin-tab" onclick="cambiarTabAdmin('clientes')">👥 Clientes</button>
           </div>
-
-          <div id="admin-alerta" class="alerta" style="margin-bottom:6px;"></div>
 
           <div id="admin-sticky-catalogo" class="oculto">
             <div class="admin-box">
@@ -1663,8 +1756,6 @@
     </section>
 
     <section id="vista-pedido" class="oculto">
-      <div id="alerta-app" class="alerta"></div>
-
       <div class="card card-fija">
         <div class="card-titulo">1. Datos de Cliente y Entrega</div>
         <div class="grid-datos">
@@ -1765,6 +1856,51 @@
     let ultimoFolioTicket = "VISTA PREVIA";
     let pedidoInspeccionado = null;
     let soloAgregadosActivo = false;
+    let timerToast = null;
+
+    const DURACION_TOAST_MS = 3500;
+
+    function ocultarToast() {
+      if (timerToast) {
+        clearTimeout(timerToast);
+        timerToast = null;
+      }
+      const toast = document.getElementById("toast-notificacion");
+      const barra = document.getElementById("toast-barra");
+      if (toast) toast.classList.remove("visible");
+      if (barra) barra.classList.remove("animando");
+    }
+
+    function mostrarToast(msg, tipo, duracionMs) {
+      const toast = document.getElementById("toast-notificacion");
+      const textoEl = document.getElementById("toast-texto");
+      const barra = document.getElementById("toast-barra");
+      if (!toast || !textoEl) return;
+
+      const ms = Number(duracionMs) > 0 ? Number(duracionMs) : DURACION_TOAST_MS;
+
+      if (timerToast) {
+        clearTimeout(timerToast);
+        timerToast = null;
+      }
+
+      textoEl.textContent = String(msg || "");
+      toast.className = "alerta " + (tipo === "ok" ? "alerta-ok" : "alerta-err");
+      toast.style.setProperty("--toast-duracion", ms + "ms");
+
+      void toast.offsetWidth;
+      toast.classList.add("visible");
+
+      if (barra) {
+        barra.classList.remove("animando");
+        void barra.offsetWidth;
+        barra.classList.add("animando");
+      }
+
+      timerToast = setTimeout(function() {
+        ocultarToast();
+      }, ms);
+    }
 
     function obtenerUrlDescargaDrive(url) {
       const limpia = String(url || "").trim();
@@ -2177,17 +2313,15 @@
     }
 
     function mostrarAlertaAdmin(msg, tipo) {
-      const el = document.getElementById("admin-alerta");
-      if (!el) return;
-      el.textContent = msg;
-      el.className = "alerta " + (tipo === "ok" ? "alerta-ok" : "alerta-err");
+      mostrarToast(msg, tipo, DURACION_TOAST_MS);
     }
 
     function mostrarAlertaClienteHist(msg, tipo) {
-      const el = document.getElementById("cliente-hist-alerta");
-      if (!el) return;
-      el.textContent = msg;
-      el.className = "alerta " + (tipo === "ok" ? "alerta-ok" : "alerta-err");
+      mostrarToast(msg, tipo, DURACION_TOAST_MS);
+    }
+
+    function mostrarAlerta(msg, tipo) {
+      mostrarToast(msg, tipo, DURACION_TOAST_MS);
     }
 
     function fallbackImagenCatalogo(imgEl) {
@@ -2204,12 +2338,6 @@
       div.className = "amazon-rail-no-thumb";
       div.textContent = "🍞";
       imgEl.parentNode.replaceChild(div, imgEl);
-    }
-
-    function mostrarAlerta(msg, tipo) {
-      const el = document.getElementById("alerta-app");
-      el.textContent = msg;
-      el.className = "alerta " + (tipo === "ok" ? "alerta-ok" : "alerta-err");
     }
 
     async function llamarBackend(payload) {
@@ -3327,6 +3455,7 @@
     }
 
     function cerrarSesion() {
+      ocultarToast();
       guardarBorrador();
       localStorage.removeItem("panaderia_sesion_activa");
       soloAgregadosActivo = false;
