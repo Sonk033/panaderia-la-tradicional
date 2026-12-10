@@ -216,12 +216,12 @@
       border-radius: 7px;
     }
 
-    /* NOTAS: ETIQUETAS RÁPIDAS Y CONTADOR */
     .nota-label-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 6px;
+      margin-bottom: 2px;
     }
     .nota-contador {
       font-size: 0.68rem;
@@ -231,27 +231,6 @@
     }
     .nota-contador.cerca-limite { color: #d97706; }
     .nota-contador.en-limite { color: var(--rojo); }
-    .nota-chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 4px;
-      margin-top: 5px;
-    }
-    .nota-chip {
-      border: 1px solid var(--borde);
-      background: var(--crema);
-      color: var(--texto);
-      border-radius: 999px;
-      padding: 2px 8px;
-      font-size: 0.68rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: background-color 0.12s ease, border-color 0.12s ease;
-    }
-    .nota-chip:hover {
-      background: var(--crema-suave);
-      border-color: var(--cafe);
-    }
 
     .card-titulo {
       font-size: 1.02rem; font-weight: 800; color: var(--texto);
@@ -278,71 +257,12 @@
     }
 
     .grid-datos { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
-    .filtros { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 10px; align-items: center; }
+    .filtros { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; align-items: center; }
     .filtros input, .filtros select {
       padding: 8px 12px; border: 1px solid var(--borde); border-radius: 8px; font-size: 0.88rem;
       background: var(--superficie); color: var(--texto);
     }
     .filtros input[type="search"] { flex: 1; min-width: 210px; }
-
-    /* CHIPS RÁPIDOS DE CATEGORÍA Y AGREGADOS */
-    .chips-categorias {
-      display: flex;
-      gap: 6px;
-      overflow-x: auto;
-      padding: 2px 1px 8px 1px;
-      margin-bottom: 10px;
-      scrollbar-width: thin;
-      -webkit-overflow-scrolling: touch;
-    }
-    .chip-cat {
-      flex-shrink: 0;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 5px 11px;
-      border-radius: 999px;
-      border: 1px solid var(--borde);
-      background: var(--crema);
-      color: var(--texto);
-      font-size: 0.78rem;
-      font-weight: 700;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
-    }
-    .chip-cat:hover {
-      border-color: var(--cafe);
-      background: var(--crema-suave);
-    }
-    .chip-cat.activa {
-      background: var(--cafe);
-      color: #fff;
-      border-color: var(--cafe);
-      box-shadow: 0 2px 6px var(--activo-sombra);
-    }
-    .chip-cat-badge {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-width: 18px;
-      height: 18px;
-      padding: 0 5px;
-      border-radius: 999px;
-      font-size: 0.68rem;
-      font-weight: 800;
-      background: var(--dorado);
-      color: #3a1d0b;
-      font-variant-numeric: tabular-nums;
-    }
-    .chip-cat.activa .chip-cat-badge {
-      background: #fff;
-      color: var(--cafe-oscuro);
-    }
-    body.modo-oscuro .chip-cat.activa .chip-cat-badge {
-      background: var(--dorado);
-      color: #26140a;
-    }
 
     /* COLA DE SINCRONIZACIÓN PENDIENTE (OFFLINE / REINTENTO) */
     .cola-pendiente-banner {
@@ -434,43 +354,6 @@
     }
     .dash-kpi-lbl { font-size: 0.71rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.03em; }
     .dash-kpi-val { font-size: 1.25rem; font-weight: 900; color: var(--texto); margin-top: 4px; }
-
-    /* PANEL RESUMEN DE DEMANDA / HORNEADO */
-    .demanda-panel {
-      border: 1px solid var(--borde);
-      border-radius: 11px;
-      background: var(--crema);
-      padding: 12px 14px;
-      margin-bottom: 14px;
-    }
-    .demanda-cab {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-    .demanda-titulo {
-      font-size: 0.88rem;
-      font-weight: 800;
-      color: var(--texto);
-    }
-    .demanda-cats {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 10px;
-    }
-    .demanda-cat-pill {
-      background: var(--superficie);
-      border: 1px solid var(--borde);
-      border-radius: 999px;
-      padding: 4px 10px;
-      font-size: 0.76rem;
-      font-weight: 700;
-      font-variant-numeric: tabular-nums;
-    }
 
     .tabla-wrap {
       width: 100%;
@@ -1344,8 +1227,6 @@
       .card-fija .campo input,
       .card-fija .campo select { padding: 4px 5px; font-size: 0.68rem; border-radius: 6px; min-width: 0; }
       .nota-contador { font-size: 0.58rem; }
-      .nota-chips { gap: 3px; margin-top: 4px; }
-      .nota-chip { font-size: 0.58rem; padding: 2px 6px; }
 
       .admin-sticky-top {
         top: 44px;
@@ -1365,10 +1246,6 @@
 
       .filtros { gap: 5px; margin-bottom: 6px; }
       .filtros input, .filtros select { padding: 5px 7px; font-size: 0.72rem; min-width: 100%; border-radius: 7px; }
-
-      .chips-categorias { gap: 4px; padding-bottom: 6px; margin-bottom: 7px; }
-      .chip-cat { padding: 4px 8px; font-size: 0.66rem; gap: 4px; }
-      .chip-cat-badge { min-width: 15px; height: 15px; font-size: 0.58rem; padding: 0 4px; }
 
       .catalogo-grid {
         display: grid !important;
@@ -1852,29 +1729,7 @@
               <option value="mes">Este mes</option>
             </select>
             <input type="date" id="dash-filtro-fecha" onchange="renderDashboard()" title="Fecha exacta" />
-            <button type="button" class="btn btn-secundario" onclick="alternarResumenDemanda()" id="btn-toggle-demanda">🔥 Producción / Horneado</button>
             <button type="button" class="btn btn-secundario" onclick="limpiarFiltrosDash()">Limpiar</button>
-          </div>
-
-          <div id="dash-demanda-panel" class="demanda-panel oculto">
-            <div class="demanda-cab">
-              <span class="demanda-titulo" id="demanda-titulo">🔥 Resumen de Producción (según filtros visibles, excluyendo cancelados)</span>
-              <button type="button" class="btn btn-secundario btn-mini" onclick="copiarResumenProduccion()">📋 Copiar lista de horneado</button>
-            </div>
-            <div id="demanda-cats" class="demanda-cats"></div>
-            <div class="tabla-wrap">
-              <table class="dash-tabla">
-                <thead>
-                  <tr>
-                    <th>Código</th>
-                    <th>Pan</th>
-                    <th>Categoría</th>
-                    <th class="num-der">Total Piezas</th>
-                  </tr>
-                </thead>
-                <tbody id="demanda-tbody"></tbody>
-              </table>
-            </div>
           </div>
 
           <div class="tabla-wrap">
@@ -1997,12 +1852,6 @@
               <span id="nota-contador" class="nota-contador">0/200</span>
             </div>
             <input type="text" id="notas-pedido" maxlength="200" placeholder="Indicaciones del pedido..." oninput="onNotaInput()" />
-            <div class="nota-chips">
-              <button type="button" class="nota-chip" onclick="agregarEtiquetaNota('Entregar temprano')">+ Entregar temprano</button>
-              <button type="button" class="nota-chip" onclick="agregarEtiquetaNota('En charola')">+ En charola</button>
-              <button type="button" class="nota-chip" onclick="agregarEtiquetaNota('Bien dorado')">+ Bien dorado</button>
-              <button type="button" class="nota-chip" onclick="agregarEtiquetaNota('Empaque separado')">+ Empaque separado</button>
-            </div>
           </div>
         </div>
       </div>
@@ -2019,12 +1868,10 @@
 
         <div class="filtros">
           <input type="search" id="buscar-pan" placeholder="Buscar pan por nombre o código..." oninput="renderCatalogo()" />
-          <select id="filtrar-cat" onchange="seleccionarCategoriaCatalogo(this.value)">
+          <select id="filtrar-cat" onchange="renderCatalogo()">
             <option value="">Todas las categorías</option>
           </select>
         </div>
-
-        <div id="chips-categorias" class="chips-categorias" role="tablist" aria-label="Filtrar por categoría o panes agregados"></div>
 
         <div id="catalogo-grid" class="catalogo-grid"></div>
       </div>
@@ -2094,7 +1941,6 @@
     const CLAVE_COLA_PENDIENTE = "panaderia_cola_pedidos_pendientes";
     let ultimoFolioTicket = "VISTA PREVIA";
     let pedidoInspeccionado = null;
-    let soloAgregadosActivo = false;
     let timerToast = null;
 
     const DURACION_TOAST_MS = 3500;
@@ -2441,7 +2287,7 @@
       }
     }
 
-    /* NOTAS: CONTADOR Y ETIQUETAS RÁPIDAS */
+    /* NOTAS: CONTADOR DE CARACTERES */
     function actualizarContadorNota() {
       const inp = document.getElementById("notas-pedido");
       const cnt = document.getElementById("nota-contador");
@@ -2457,20 +2303,6 @@
     function onNotaInput() {
       actualizarContadorNota();
       guardarBorrador();
-    }
-
-    function agregarEtiquetaNota(etiqueta) {
-      const inp = document.getElementById("notas-pedido");
-      if (!inp) return;
-      const actual = (inp.value || "").trim();
-      const max = parseInt(inp.getAttribute("maxlength") || "200", 10);
-      if (actual.toLowerCase().indexOf(etiqueta.toLowerCase()) !== -1) {
-        mostrarToast("Esa indicación ya está en la nota.", "ok", 1800);
-        return;
-      }
-      const nuevo = actual ? (actual + " · " + etiqueta) : etiqueta;
-      inp.value = nuevo.slice(0, max);
-      onNotaInput();
     }
 
     /* COLA LOCAL DE PEDIDOS PENDIENTES DE SINCRONIZAR */
@@ -2717,7 +2549,6 @@
     function limpiarBorradorCliente(idCliente) {
       estado.cantidades = {};
       estado.notas = "";
-      soloAgregadosActivo = false;
       document.getElementById("notas-pedido").value = "";
       actualizarContadorNota();
       if (idCliente) {
@@ -2952,7 +2783,6 @@
       const borradorCli = cargarBorrador(elegidoObj.id);
       estado.cantidades = borradorCli.cantidades || {};
       estado.notas = borradorCli.notas || "";
-      soloAgregadosActivo = false;
       document.getElementById("notas-pedido").value = estado.notas;
       actualizarContadorNota();
 
@@ -3137,7 +2967,6 @@
       estado.notas = pedido.notas || "";
       document.getElementById("notas-pedido").value = estado.notas;
       actualizarContadorNota();
-      soloAgregadosActivo = false;
       document.getElementById("buscar-pan").value = "";
       document.getElementById("filtrar-cat").value = "";
 
@@ -3336,114 +3165,6 @@
       renderDashboard();
     }
 
-    function alternarResumenDemanda() {
-      const panel = document.getElementById("dash-demanda-panel");
-      if (!panel) return;
-      panel.classList.toggle("oculto");
-      renderDashboard();
-    }
-
-    let ultimoResumenProduccion = [];
-
-    function renderResumenDemanda(pedidosFiltrados) {
-      const panel = document.getElementById("dash-demanda-panel");
-      const tbody = document.getElementById("demanda-tbody");
-      const catsDiv = document.getElementById("demanda-cats");
-      if (!panel || !tbody || !catsDiv) return;
-
-      const mapaCatBase = {};
-      (estado.catalogoBase || []).forEach(function(item) {
-        if (item.codigo) mapaCatBase[item.codigo] = item.categoria || "General";
-        if (item.nombre) mapaCatBase[normalizarTextoBusqueda(item.nombre)] = item.categoria || "General";
-      });
-
-      const mapaPanes = new Map();
-      const mapaCats = new Map();
-
-      pedidosFiltrados.forEach(function(p) {
-        if (String(p.estatus || "").trim() === "Cancelado") return;
-        const items = Array.isArray(p.items) ? p.items : [];
-        items.forEach(function(it) {
-          const qty = Math.max(0, parseInt(it.qty || it.cantidad || 0, 10) || 0);
-          if (qty <= 0) return;
-          const cod = String(it.codigo || "").trim();
-          const nom = String(it.nombre || it.pan || "Pan").trim();
-          const cat = it.categoria || mapaCatBase[cod] || mapaCatBase[normalizarTextoBusqueda(nom)] || "General";
-          const key = cod || normalizarTextoBusqueda(nom);
-
-          if (!mapaPanes.has(key)) {
-            mapaPanes.set(key, { codigo: cod || "—", nombre: nom, categoria: cat, piezas: 0 });
-          }
-          mapaPanes.get(key).piezas += qty;
-          mapaCats.set(cat, (mapaCats.get(cat) || 0) + qty);
-        });
-      });
-
-      const listaPanes = Array.from(mapaPanes.values()).sort(function(a, b) {
-        if (b.piezas !== a.piezas) return b.piezas - a.piezas;
-        return a.nombre.localeCompare(b.nombre, "es", { sensitivity: "base" });
-      });
-      ultimoResumenProduccion = listaPanes;
-
-      const catsOrdenadas = Array.from(mapaCats.entries()).sort(function(a, b) { return b[1] - a[1]; });
-      catsDiv.innerHTML = catsOrdenadas.length === 0
-        ? '<span style="font-size:0.78rem; color:var(--muted);">Sin piezas activas en los pedidos filtrados.</span>'
-        : catsOrdenadas.map(function(par) {
-            return '<span class="demanda-cat-pill">' + escapeHtml(par[0]) + ': <strong>' + par[1] + ' pzs</strong></span>';
-          }).join("");
-
-      if (listaPanes.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="4" style="text-align:center; color:var(--muted); padding:12px;">No hay partidas para hornear en los pedidos visibles.</td></tr>';
-        return;
-      }
-
-      tbody.innerHTML = listaPanes.map(function(row) {
-        return '<tr>' +
-          '<td><strong>' + escapeHtml(row.codigo) + '</strong></td>' +
-          '<td>' + escapeHtml(row.nombre) + '</td>' +
-          '<td>' + escapeHtml(row.categoria) + '</td>' +
-          '<td class="num-der"><strong>' + row.piezas + '</strong></td>' +
-        '</tr>';
-      }).join("");
-    }
-
-    async function copiarResumenProduccion() {
-      if (!ultimoResumenProduccion || ultimoResumenProduccion.length === 0) {
-        mostrarAlertaAdmin("No hay piezas en el resumen de producción para copiar.", "err");
-        return;
-      }
-      const totalPzs = ultimoResumenProduccion.reduce(function(s, x) { return s + x.piezas; }, 0);
-      const lineas = [
-        'RESUMEN DE HORNEADO - PANADERÍA "LA TRADICIONAL"',
-        "Fecha: " + fechaHoyISO(),
-        "----------------------------------------"
-      ];
-      ultimoResumenProduccion.forEach(function(r) {
-        lineas.push(r.piezas + " pzs · " + r.nombre + " (" + r.categoria + ")");
-      });
-      lineas.push("----------------------------------------");
-      lineas.push("TOTAL A HORNEAR: " + totalPzs + " piezas");
-      const texto = lineas.join("\n");
-
-      try {
-        if (navigator.clipboard && window.isSecureContext) {
-          await navigator.clipboard.writeText(texto);
-        } else {
-          const area = document.createElement("textarea");
-          area.value = texto;
-          area.style.position = "fixed";
-          area.style.left = "-9999px";
-          document.body.appendChild(area);
-          area.select();
-          document.execCommand("copy");
-          document.body.removeChild(area);
-        }
-        mostrarAlertaAdmin("Lista de horneado copiada (" + totalPzs + " piezas).", "ok");
-      } catch (e) {
-        alert(texto);
-      }
-    }
-
     function renderDashboard() {
       const data = estado.adminData || {};
       const kpis = data.kpis || {};
@@ -3494,8 +3215,6 @@
           normalizarTextoBusqueda(p.notas || "").indexOf(txt) !== -1;
         return okCli && okEst && okRango && okFec && okTxt;
       });
-
-      renderResumenDemanda(filtrados);
 
       const tbody = document.getElementById("dash-tbody");
       if (filtrados.length === 0) {
@@ -4041,7 +3760,6 @@
       ocultarToast();
       guardarBorrador();
       localStorage.removeItem("panaderia_sesion_activa");
-      soloAgregadosActivo = false;
       estado = { usuario: "", password: "", esAdmin: false, adminData: null, pedidosCliente: [], cliente: null, clientePedido: null, catalogoBase: [], catalogo: [], cantidades: {}, notas: "" };
       document.body.classList.remove("con-rail-carrito", "rail-oculto", "sin-rail");
       document.getElementById("subtitulo-header").textContent = "Solicitud de pan";
@@ -4056,82 +3774,6 @@
       sincronizarSidenavMovil();
     }
 
-    function seleccionarCategoriaCatalogo(catVal) {
-      soloAgregadosActivo = false;
-      const sel = document.getElementById("filtrar-cat");
-      if (sel) sel.value = catVal || "";
-      renderCatalogo();
-    }
-
-    function alternarFiltroAgregados() {
-      soloAgregadosActivo = !soloAgregadosActivo;
-      if (soloAgregadosActivo) {
-        const sel = document.getElementById("filtrar-cat");
-        if (sel) sel.value = "";
-      }
-      renderCatalogo();
-    }
-
-    function renderChipsCategorias() {
-      const cont = document.getElementById("chips-categorias");
-      if (!cont) return;
-
-      const sel = document.getElementById("filtrar-cat");
-      const catActual = sel ? sel.value : "";
-
-      const disponibles = estado.catalogo.filter(function(item) {
-        return !(String(item.disponibilidad || "Disponible") === "Agotado" && !estado.esAdmin);
-      });
-
-      const conteoPorCat = {};
-      let totalPiezas = 0;
-      let totalTiposAgregados = 0;
-
-      disponibles.forEach(function(item) {
-        const qty = Number(estado.cantidades[item.codigo] || 0);
-        if (qty > 0) {
-          totalPiezas += qty;
-          totalTiposAgregados++;
-          const c = item.categoria || "General";
-          conteoPorCat[c] = (conteoPorCat[c] || 0) + qty;
-        }
-      });
-
-      const cats = Array.from(new Set(disponibles.map(function(x) { return x.categoria; }).filter(Boolean))).sort();
-
-      const chipsHtml = [];
-      const todasActiva = !soloAgregadosActivo && !catActual;
-      chipsHtml.push(
-        '<button type="button" class="chip-cat ' + (todasActiva ? "activa" : "") + '" onclick="seleccionarCategoriaCatalogo(\'\')">' +
-          '<span>Todas</span>' +
-          (totalPiezas > 0 ? '<span class="chip-cat-badge">' + totalPiezas + '</span>' : '') +
-        '</button>'
-      );
-
-      if (totalTiposAgregados > 0) {
-        chipsHtml.push(
-          '<button type="button" class="chip-cat ' + (soloAgregadosActivo ? "activa" : "") + '" onclick="alternarFiltroAgregados()">' +
-            '<span>🛒 Agregados</span>' +
-            '<span class="chip-cat-badge">' + totalTiposAgregados + '</span>' +
-          '</button>'
-        );
-      }
-
-      cats.forEach(function(cat) {
-        const activa = !soloAgregadosActivo && catActual === cat;
-        const pzsCat = conteoPorCat[cat] || 0;
-        const catSafe = escapeHtml(cat);
-        chipsHtml.push(
-          '<button type="button" class="chip-cat ' + (activa ? "activa" : "") + '" onclick="seleccionarCategoriaCatalogo(\'' + catSafe + '\')">' +
-            '<span>' + catSafe + '</span>' +
-            (pzsCat > 0 ? '<span class="chip-cat-badge">' + pzsCat + '</span>' : '') +
-          '</button>'
-        );
-      });
-
-      cont.innerHTML = chipsHtml.join("");
-    }
-
     function poblarCategorias() {
       const sel = document.getElementById("filtrar-cat");
       const prev = sel.value;
@@ -4139,7 +3781,6 @@
       sel.innerHTML = '<option value="">Todas las categorías</option>' +
         cats.map(function(c) { return '<option value="' + escapeHtml(c) + '">' + escapeHtml(c) + '</option>'; }).join("");
       if (cats.includes(prev)) sel.value = prev;
-      renderChipsCategorias();
     }
 
     function verImagen(codigo) {
@@ -4162,20 +3803,9 @@
       const cat = document.getElementById("filtrar-cat").value;
       const grid = document.getElementById("catalogo-grid");
 
-      const totalAgregados = Object.keys(estado.cantidades).reduce(function(acc, cod) {
-        return acc + (Number(estado.cantidades[cod] || 0) > 0 ? 1 : 0);
-      }, 0);
-      if (soloAgregadosActivo && totalAgregados === 0) {
-        soloAgregadosActivo = false;
-      }
-
-      renderChipsCategorias();
-
       const lista = estado.catalogo.filter(function(item) {
         if (String(item.disponibilidad || "Disponible") === "Agotado" && !estado.esAdmin) return false;
-        const qty = Number(estado.cantidades[item.codigo] || 0);
-        if (soloAgregadosActivo && qty <= 0) return false;
-        const okCat = soloAgregadosActivo || !cat || item.categoria === cat;
+        const okCat = !cat || item.categoria === cat;
         const okTxt = !q ||
           normalizarTextoBusqueda(item.nombre).indexOf(q) !== -1 ||
           normalizarTextoBusqueda(item.codigo).indexOf(q) !== -1 ||
