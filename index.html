@@ -901,131 +901,27 @@
     }
     .modal-img { width: 100%; max-height: 280px; object-fit: cover; border-radius: 8px; margin-bottom: 12px; }
 
-    .btn-menu-movil { display: none; }
-    .sidenav-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.55);
-      z-index: 60;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.2s ease;
-    }
-    .sidenav-backdrop.abierto {
-      opacity: 1;
-      pointer-events: auto;
-    }
-    .sidenav-movil {
-      position: fixed;
-      top: 0;
-      left: 0;
-      bottom: 0;
-      width: min(270px, 82vw);
-      background: var(--superficie);
-      color: var(--texto);
-      border-right: 1px solid var(--borde);
-      box-shadow: 4px 0 22px rgba(0, 0, 0, 0.35);
-      z-index: 70;
-      transform: translateX(-100%);
-      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
-      display: flex;
-      flex-direction: column;
-      padding: 14px 12px;
-    }
-    .sidenav-movil.abierto {
-      transform: translateX(0);
-    }
-    .sidenav-cabecera {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 8px;
-      padding-bottom: 12px;
-      margin-bottom: 12px;
-      border-bottom: 1px solid var(--divisor-suave);
-    }
-    .sidenav-titulo {
-      font-size: 0.95rem;
-      font-weight: 800;
-      line-height: 1.2;
-    }
-    .sidenav-sub {
-      font-size: 0.78rem;
-      color: var(--muted);
-      margin-top: 3px;
-      font-weight: 600;
-    }
-    .sidenav-cerrar {
-      background: var(--crema-suave);
-      color: var(--texto);
-      border: 1px solid var(--borde);
-      border-radius: 8px;
-      width: 30px;
-      height: 30px;
-      font-size: 0.9rem;
-      font-weight: 800;
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-    .sidenav-lista {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-    .sidenav-item {
-      width: 100%;
-      background: var(--crema);
-      color: var(--texto);
-      border: 1px solid var(--borde);
-      border-radius: 9px;
-      padding: 10px 12px;
-      font-size: 0.86rem;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      text-align: left;
-      cursor: pointer;
-      transition: background-color 0.15s ease, border-color 0.15s ease;
-    }
-    .sidenav-item:hover {
-      background: var(--crema-suave);
-      border-color: var(--cafe);
-    }
-    .sidenav-salir {
-      color: var(--rojo);
-    }
-
     #ticket-simple { display: none; }
     .oculto { display: none !important; }
 
     @media screen and (max-width: 760px) {
       body { padding-bottom: 72px; }
-      body.con-rail-carrito { padding-right: 0 !important; }
+      body.con-rail-carrito { padding-right: var(--rail-movil); }
       body.con-rail-carrito.rail-oculto,
-      body.sin-rail { padding-right: 0 !important; }
+      body.sin-rail { padding-right: 0; }
 
-      header { padding: 7px 10px; }
-      .header-inner { grid-template-columns: minmax(0, 1fr) auto; align-items: center; text-align: left; gap: 8px; }
+      header { padding: 6px 6px; }
+      .header-inner { grid-template-columns: 1fr; text-align: center; gap: 3px; }
       .header-espaciador { display: none; }
-      .marca { gap: 7px; justify-content: flex-start; min-width: 0; }
-      .marca-texto { text-align: left; min-width: 0; }
-      .marca-icono { width: 26px; height: 26px; font-size: 0.9rem; border-radius: 7px; }
-      header h1 { font-size: 0.92rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-      header p { font-size: 0.68rem; margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-      .header-acciones { justify-content: flex-end; gap: 0; flex-wrap: nowrap; flex-shrink: 0; }
-      .header-acciones > .btn:not(.btn-menu-movil),
-      .header-acciones > #sesion-controles { display: none !important; }
-      .btn-menu-movil {
-        display: inline-flex !important;
-        align-items: center;
-        gap: 4px;
-        padding: 6px 9px;
-        font-size: 0.76rem;
-        border-radius: 8px;
-        white-space: nowrap;
-      }
-      }
+      .marca { gap: 5px; justify-content: center; }
+      .marca-texto { text-align: center; }
+      .marca-icono { width: 22px; height: 22px; font-size: 0.78rem; border-radius: 6px; }
+      header h1 { font-size: 0.88rem; }
+      header p { font-size: 0.64rem; margin-top: 0; }
+      .header-acciones { justify-content: center; gap: 3px; flex-wrap: nowrap; overflow-x: auto; max-width: 100%; }
+      .header-acciones .btn { padding: 3px 5px; font-size: 0.62rem; border-radius: 5px; white-space: nowrap; flex-shrink: 0; }
+      #nombre-cliente-header { font-size: 0.62rem !important; max-width: 78px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
       .container { margin: 6px auto 10px auto; padding: 0 6px; }
       .card { padding: 7px; border-radius: 9px; margin-bottom: 8px; }
       .card-titulo { font-size: 0.82rem; margin-bottom: 6px; gap: 5px; }
@@ -1076,14 +972,7 @@
       .qty-btn { width: 20px; height: 20px; font-size: 0.75rem; border-radius: 5px; flex-shrink: 0; }
       .qty-input { width: 100%; min-width: 0; max-width: none; padding: 2px 1px; font-size: 0.68rem; border-radius: 5px; }
 
-      .amazon-rail {
-        width: min(240px, 72vw);
-        bottom: 58px;
-        transform: translateX(100%);
-      }
-      body:not(.rail-oculto):not(.sin-rail) .amazon-rail.abierto-movil {
-        transform: translateX(0);
-      }
+      .amazon-rail { width: var(--rail-movil); bottom: 58px; }
       .amazon-rail-top { min-height: 86px; padding: 7px 3px 6px 3px; }
       .amazon-rail-label { font-size: 0.58rem; }
       .amazon-rail-subtotal { font-size: 0.76rem; }
@@ -1302,7 +1191,6 @@
         </div>
       </div>
       <div class="header-acciones">
-        <button type="button" id="btn-menu-movil" class="btn btn-tema btn-menu-movil" onclick="alternarSideNav()" aria-label="Abrir menú de navegación">☰ Menú</button>
         <button type="button" id="btn-tema" class="btn btn-tema" onclick="alternarTema()">🌙 Oscuro</button>
         <button type="button" id="btn-instalar" class="btn btn-instalar" onclick="instalarApp()">📱 Instalar App</button>
         <div id="sesion-controles" class="oculto" style="display:flex; align-items:center; gap:4px; flex-wrap:nowrap;">
@@ -1315,45 +1203,6 @@
       </div>
     </div>
   </header>
-
-  <div id="sidenav-backdrop" class="sidenav-backdrop" onclick="cerrarSideNav()"></div>
-  <nav id="sidenav-movil" class="sidenav-movil" aria-label="Menú lateral">
-    <div class="sidenav-cabecera">
-      <div>
-        <div class="sidenav-titulo">Panadería "La tradicional"</div>
-        <div class="sidenav-sub" id="sidenav-usuario-txt">Invitado</div>
-      </div>
-      <button type="button" class="sidenav-cerrar" onclick="cerrarSideNav()" aria-label="Cerrar menú">✕</button>
-    </div>
-    <div class="sidenav-lista">
-      <button type="button" class="sidenav-item" onclick="accionSideNav(function(){ alternarTema(); })">
-        <span id="sidenav-ico-tema">🌙</span>
-        <span id="sidenav-lbl-tema">Modo Oscuro</span>
-      </button>
-      <button type="button" class="sidenav-item" onclick="accionSideNav(function(){ instalarApp(); })">
-        <span>📱</span>
-        <span>Instalar App</span>
-      </button>
-      <div id="sidenav-sesion-items" class="oculto" style="display:flex; flex-direction:column; gap:6px; margin-top:4px; padding-top:8px; border-top:1px solid var(--divisor-suave);">
-        <button type="button" class="sidenav-item" onclick="accionSideNav(function(){ alternarMisPedidos(); })">
-          <span>📜</span>
-          <span id="sidenav-lbl-pedidos">Mis Pedidos</span>
-        </button>
-        <button type="button" id="sidenav-btn-dashboard" class="sidenav-item oculto" onclick="accionSideNav(function(){ alternarDashboard(); })">
-          <span>📊</span>
-          <span id="sidenav-lbl-dashboard">Dashboard</span>
-        </button>
-        <button type="button" id="sidenav-btn-rail" class="sidenav-item" onclick="accionSideNav(function(){ alternarRail(); })">
-          <span>🛒</span>
-          <span id="sidenav-lbl-rail">Ocultar Carrito</span>
-        </button>
-        <button type="button" class="sidenav-item sidenav-salir" onclick="accionSideNav(function(){ cerrarSesion(); })">
-          <span>🚪</span>
-          <span>Cerrar sesión</span>
-        </button>
-      </div>
-    </div>
-  </nav>
 
   <aside id="amazon-rail" class="amazon-rail oculto" aria-label="Carrito lateral del pedido">
     <div class="amazon-rail-top">
@@ -1774,87 +1623,12 @@
       });
     }
 
-    function sincronizarSideNav() {
-      const sesionBox = document.getElementById("sidenav-sesion-items");
-      const usrTxt = document.getElementById("sidenav-usuario-txt");
-      const btnDash = document.getElementById("sidenav-btn-dashboard");
-      const btnRail = document.getElementById("sidenav-btn-rail");
-      const lblRail = document.getElementById("sidenav-lbl-rail");
-      const lblPedidos = document.getElementById("sidenav-lbl-pedidos");
-      const lblDash = document.getElementById("sidenav-lbl-dashboard");
-
-      const haySesion = Boolean(estado && estado.cliente);
-      if (sesionBox) {
-        sesionBox.classList.toggle("oculto", !haySesion);
-      }
-      if (usrTxt) {
-        usrTxt.textContent = haySesion
-          ? (estado.cliente.nombre + (estado.esAdmin ? " · Admin" : ""))
-          : "Acceso de Cliente";
-      }
-      if (btnDash) {
-        btnDash.classList.toggle("oculto", !estado.esAdmin);
-      }
-      const estaEnHist = !document.getElementById("vista-mis-pedidos").classList.contains("oculto");
-      const estaEnDash = !document.getElementById("vista-dashboard").classList.contains("oculto");
-      if (btnRail) {
-        btnRail.classList.toggle("oculto", estaEnHist || estaEnDash);
-      }
-      if (lblRail) {
-        lblRail.textContent = document.body.classList.contains("rail-oculto")
-          ? "Mostrar Carrito"
-          : "Ocultar Carrito";
-      }
-      if (lblPedidos) {
-        lblPedidos.textContent = estaEnHist ? "Ir a Solicitud" : "Mis Pedidos";
-      }
-      if (lblDash) {
-        lblDash.textContent = estaEnDash ? "Ir a Pedidos" : "Dashboard";
-      }
-    }
-
-    function abrirSideNav() {
-      sincronizarSideNav();
-      const nav = document.getElementById("sidenav-movil");
-      const back = document.getElementById("sidenav-backdrop");
-      if (nav) nav.classList.add("abierto");
-      if (back) back.classList.add("abierto");
-    }
-
-    function cerrarSideNav() {
-      const nav = document.getElementById("sidenav-movil");
-      const back = document.getElementById("sidenav-backdrop");
-      if (nav) nav.classList.remove("abierto");
-      if (back) back.classList.remove("abierto");
-    }
-
-    function alternarSideNav() {
-      const nav = document.getElementById("sidenav-movil");
-      if (nav && nav.classList.contains("abierto")) {
-        cerrarSideNav();
-      } else {
-        abrirSideNav();
-      }
-    }
-
-    function accionSideNav(fn) {
-      cerrarSideNav();
-      setTimeout(function() {
-        if (typeof fn === "function") fn();
-        sincronizarSideNav();
-      }, 120);
-    }
-
     function aplicarTema(oscuro) {
       document.body.classList.toggle("modo-oscuro", Boolean(oscuro));
       const btn = document.getElementById("btn-tema");
       if (btn) {
         btn.textContent = oscuro ? "☀️ Claro" : "🌙 Oscuro";
       }
-      const icoSide = document.getElementById("sidenav-ico-tema");
-      const lblSide = document.getElementById("sidenav-lbl-tema");
-      if (icoSide) icoSide.textContent = oscuro ? "☀️" : "🌙";
-      if (lblSide) lblSide.textContent = oscuro ? "Modo Claro" : "Modo Oscuro";
       localStorage.setItem("panaderia_tema", oscuro ? "oscuro" : "claro");
     }
 
@@ -1864,21 +1638,11 @@
     }
 
     function alternarRail() {
-      const rail = document.getElementById("amazon-rail");
-      const esMovil = window.innerWidth <= 760;
-      if (esMovil && rail) {
-        const estaAbierto = rail.classList.toggle("abierto-movil");
-        document.body.classList.toggle("rail-oculto", !estaAbierto);
-      } else {
-        const oculto = document.body.classList.toggle("rail-oculto");
-        if (rail && !oculto) rail.classList.remove("abierto-movil");
-      }
-      const ocultoFinal = document.body.classList.contains("rail-oculto");
+      const oculto = document.body.classList.toggle("rail-oculto");
       const btn = document.getElementById("btn-toggle-rail");
       if (btn) {
-        btn.textContent = ocultoFinal ? "🛒 Carrito" : "🛒 Ocultar";
+        btn.textContent = oculto ? "🛒 Carrito" : "🛒 Ocultar";
       }
-      sincronizarSideNav();
     }
 
     let promptInstalacion = null;
@@ -2360,8 +2124,8 @@
     function mostrarVistaPedido() {
       pedidoInspeccionado = null;
       document.getElementById("subtitulo-header").textContent = "Solicitud de pan";
-      document.getElementById("btn-dashboard").innerHTML = '<span class="nav-ico">📊</span><span class="nav-lbl">Admin</span>';
-      document.getElementById("btn-mis-pedidos").innerHTML = '<span class="nav-ico">📜</span><span class="nav-lbl">Pedidos</span>';
+      document.getElementById("btn-dashboard").textContent = "📊 Dashboard";
+      document.getElementById("btn-mis-pedidos").textContent = "📜 Mis Pedidos";
       document.getElementById("vista-dashboard").classList.add("oculto");
       document.getElementById("vista-mis-pedidos").classList.add("oculto");
       document.getElementById("vista-pedido").classList.remove("oculto");
@@ -2378,7 +2142,8 @@
         tituloEl.textContent = "Mis Pedidos y Tickets — " + cliObj.nombre;
       }
       document.getElementById("subtitulo-header").textContent = "Mis Pedidos (" + (cliObj ? cliObj.nombre : "") + ")";
-document.getElementById("btn-mis-pedidos").textContent = "🥖 Solicitud";      if (estado.esAdmin) {
+      document.getElementById("btn-mis-pedidos").textContent = "🥖 Solicitud";
+      if (estado.esAdmin) {
         document.getElementById("btn-dashboard").textContent = "📊 Dashboard";
       }
       document.getElementById("vista-dashboard").classList.add("oculto");
@@ -2544,7 +2309,8 @@ document.getElementById("btn-mis-pedidos").textContent = "🥖 Solicitud";      
         mostrarVistaPedido();
       } else {
         document.getElementById("subtitulo-header").textContent = "Panel de Administración";
-document.getElementById("btn-dashboard").textContent = "🥖 Pedidos";        document.getElementById("btn-mis-pedidos").textContent = "📜 Mis Pedidos";
+        document.getElementById("btn-dashboard").textContent = "🥖 Pedidos";
+        document.getElementById("btn-mis-pedidos").textContent = "📜 Mis Pedidos";
         document.getElementById("vista-pedido").classList.add("oculto");
         document.getElementById("vista-mis-pedidos").classList.add("oculto");
         document.getElementById("btn-toggle-rail").classList.add("oculto");
@@ -3181,8 +2947,9 @@ document.getElementById("btn-dashboard").textContent = "🥖 Pedidos";        do
       document.getElementById("nombre-cliente-header").textContent = estado.cliente.nombre;
       document.getElementById("notas-pedido").value = estado.notas || "";
       document.getElementById("subtitulo-header").textContent = "Solicitud de pan";
-     document.getElementById("btn-dashboard").textContent = "📊 Dashboard";
+      document.getElementById("btn-dashboard").textContent = "📊 Dashboard";
       document.getElementById("btn-mis-pedidos").textContent = "📜 Mis Pedidos";
+
       const btnDash = document.getElementById("btn-dashboard");
       if (estado.esAdmin) btnDash.classList.remove("oculto");
       else btnDash.classList.add("oculto");
