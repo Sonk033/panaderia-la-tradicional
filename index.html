@@ -1286,9 +1286,7 @@
       <button type="button" id="sidenav-btn-salir" class="sidenav-btn sidenav-salir oculto" onclick="irDesdeSidenav('salir')">🚪 Cerrar sesión</button>
     </div>
   </nav>
-    </div>
-  </header>
-
+   
   <aside id="amazon-rail" class="amazon-rail oculto" aria-label="Carrito lateral del pedido">
     <div class="amazon-rail-top">
       <div class="amazon-rail-label">Subtotal</div>
@@ -1728,6 +1726,54 @@
       if (btn) {
         btn.textContent = oculto ? "🛒 Carrito" : "🛒 Ocultar";
       }
+    }
+
+    function alternarSidenavMovil() {
+      const nav = document.getElementById("sidenav-movil");
+      const back = document.getElementById("sidenav-backdrop");
+      if (!nav || !back) return;
+      sincronizarSidenavMovil();
+      const abrir = !nav.classList.contains("abierto");
+      nav.classList.toggle("abierto", abrir);
+      back.classList.toggle("abierto", abrir);
+    }
+
+    function cerrarSidenavMovil() {
+      const nav = document.getElementById("sidenav-movil");
+      const back = document.getElementById("sidenav-backdrop");
+      if (nav) nav.classList.remove("abierto");
+      if (back) back.classList.remove("abierto");
+    }
+
+    function sincronizarSidenavMovil() {
+      const haySesion = Boolean(estado && estado.cliente);
+      const grupoSesion = document.getElementById("sidenav-links-sesion");
+      const btnSalir = document.getElementById("sidenav-btn-salir");
+      const btnDash = document.getElementById("sidenav-btn-dash");
+      const subCli = document.getElementById("sidenav-cliente");
+      const btnRail = document.getElementById("sidenav-btn-rail");
+
+      if (grupoSesion) grupoSesion.classList.toggle("oculto", !haySesion);
+      if (btnSalir) btnSalir.classList.toggle("oculto", !haySesion);
+      if (btnDash) btnDash.classList.toggle("oculto", !(haySesion && estado.esAdmin));
+      if (subCli) {
+        subCli.textContent = haySesion ? (estado.cliente.nombre + " (" + estado.cliente.id + ")") : "Acceso general";
+      }
+      if (btnRail) {
+        const oculto = document.body.classList.contains("rail-oculto");
+        btnRail.textContent = oculto ? "🛒 Mostrar carrito" : "🛒 Ocultar carrito";
+      }
+    }
+
+    function irDesdeSidenav(accion) {
+      cerrarSidenavMovil();
+      if (accion === "pedido") mostrarVistaPedido();
+      else if (accion === "pedidos") abrirMisPedidos();
+      else if (accion === "dashboard") alternarDashboard();
+      else if (accion === "rail") alternarRail();
+      else if (accion === "tema") alternarTema();
+      else if (accion === "instalar") instalarApp();
+      else if (accion === "salir") cerrarSesion();
     }
 
     let promptInstalacion = null;
@@ -3053,6 +3099,7 @@
       poblarCategorias();
       renderCatalogo();
       actualizarTotales();
+      sincronizarSidenavMovil();
     }
 
     function cerrarSesion() {
@@ -3069,6 +3116,7 @@
       document.getElementById("amazon-rail").classList.add("oculto");
       document.getElementById("barra-inferior").classList.add("oculto");
       document.getElementById("vista-login").classList.remove("oculto");
+      sincronizarSidenavMovil();
     }
 
     function poblarCategorias() {
