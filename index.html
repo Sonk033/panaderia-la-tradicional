@@ -901,6 +901,101 @@
     }
     .modal-img { width: 100%; max-height: 280px; object-fit: cover; border-radius: 8px; margin-bottom: 12px; }
 
+    .btn-menu-movil { display: none; }
+    .sidenav-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      z-index: 60;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+    .sidenav-backdrop.abierto {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .sidenav-movil {
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: min(270px, 82vw);
+      background: var(--superficie);
+      color: var(--texto);
+      border-right: 1px solid var(--borde);
+      box-shadow: 4px 0 22px rgba(0, 0, 0, 0.35);
+      z-index: 70;
+      transform: translateX(-100%);
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex;
+      flex-direction: column;
+      padding: 14px 12px;
+    }
+    .sidenav-movil.abierto {
+      transform: translateX(0);
+    }
+    .sidenav-cabecera {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 12px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--divisor-suave);
+    }
+    .sidenav-titulo {
+      font-size: 0.95rem;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+    .sidenav-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 3px;
+      font-weight: 600;
+    }
+    .sidenav-cerrar {
+      background: var(--crema-suave);
+      color: var(--texto);
+      border: 1px solid var(--borde);
+      border-radius: 8px;
+      width: 30px;
+      height: 30px;
+      font-size: 0.9rem;
+      font-weight: 800;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .sidenav-lista {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .sidenav-item {
+      width: 100%;
+      background: var(--crema);
+      color: var(--texto);
+      border: 1px solid var(--borde);
+      border-radius: 9px;
+      padding: 10px 12px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-align: left;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+    .sidenav-item:hover {
+      background: var(--crema-suave);
+      border-color: var(--cafe);
+    }
+    .sidenav-salir {
+      color: var(--rojo);
+    }
+
     #ticket-simple { display: none; }
     .oculto { display: none !important; }
 
@@ -910,44 +1005,25 @@
       body.con-rail-carrito.rail-oculto,
       body.sin-rail { padding-right: 0; }
 
-      header { padding: 6px 6px 7px 6px; }
-      .header-inner { grid-template-columns: 1fr; text-align: center; gap: 5px; }
+      header { padding: 7px 10px; }
+      .header-inner { grid-template-columns: auto 1fr; align-items: center; text-align: left; gap: 8px; }
       .header-espaciador { display: none; }
-      .marca { gap: 6px; justify-content: center; }
-      .marca-texto { text-align: left; }
-      .marca-icono { width: 24px; height: 24px; font-size: 0.85rem; border-radius: 7px; }
-      header h1 { font-size: 0.88rem; }
-      header p { font-size: 0.64rem; margin-top: 0; }
-      .header-acciones {
-        justify-content: space-between;
-        gap: 4px;
-        flex-wrap: nowrap;
-        width: 100%;
-        background: rgba(0, 0, 0, 0.18);
-        padding: 4px;
-        border-radius: 10px;
-      }
-      #sesion-controles {
-        flex: 1;
-        justify-content: space-between !important;
-        gap: 4px !important;
-      }
-      .header-acciones .btn {
-        flex: 1 1 0;
-        min-width: 0;
-        height: 40px;
-        padding: 3px 2px;
-        border-radius: 8px;
-        display: inline-flex;
-        flex-direction: column;
+      .marca { gap: 8px; justify-content: flex-start; min-width: 0; }
+      .marca-texto { text-align: left; min-width: 0; }
+      .marca-icono { width: 28px; height: 28px; font-size: 0.95rem; border-radius: 8px; }
+      header h1 { font-size: 0.95rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      header p { font-size: 0.7rem; margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .header-acciones { justify-content: flex-end; gap: 0; flex-wrap: nowrap; }
+      .header-acciones > .btn:not(.btn-menu-movil),
+      .header-acciones > #sesion-controles { display: none !important; }
+      .btn-menu-movil {
+        display: inline-flex !important;
         align-items: center;
-        justify-content: center;
-        gap: 1px;
-        white-space: nowrap;
+        gap: 5px;
+        padding: 7px 10px;
+        font-size: 0.8rem;
+        border-radius: 8px;
       }
-      .header-acciones .nav-ico { font-size: 0.92rem; line-height: 1; }
-      .header-acciones .nav-lbl { font-size: 0.56rem; font-weight: 700; line-height: 1; opacity: 0.95; }
-      #nombre-cliente-header { display: none !important; }
       .container { margin: 6px auto 10px auto; padding: 0 6px; }
       .card { padding: 7px; border-radius: 9px; margin-bottom: 8px; }
       .card-titulo { font-size: 0.82rem; margin-bottom: 6px; gap: 5px; }
@@ -1217,18 +1293,58 @@
         </div>
       </div>
       <<div class="header-acciones">
-        <button type="button" id="btn-tema" class="btn btn-tema" onclick="alternarTema()"><span class="nav-ico">🌙</span><span class="nav-lbl">Oscuro</span></button>
-        <button type="button" id="btn-instalar" class="btn btn-instalar" onclick="instalarApp()"><span class="nav-ico">📱</span><span class="nav-lbl">Instalar</span></button>
+        <button type="button" id="btn-menu-movil" class="btn btn-tema btn-menu-movil" onclick="alternarSideNav()" aria-label="Abrir menú de navegación">☰ Menú</button>
+        <button type="button" id="btn-tema" class="btn btn-tema" onclick="alternarTema()">🌙 Oscuro</button>
+        <button type="button" id="btn-instalar" class="btn btn-instalar" onclick="instalarApp()">📱 Instalar App</button>
         <div id="sesion-controles" class="oculto" style="display:flex; align-items:center; gap:4px; flex-wrap:nowrap;">
-          <button type="button" id="btn-mis-pedidos" class="btn btn-tema" onclick="alternarMisPedidos()"><span class="nav-ico">📜</span><span class="nav-lbl">Pedidos</span></button>
-          <button type="button" id="btn-dashboard" class="btn btn-tema oculto" onclick="alternarDashboard()"><span class="nav-ico">📊</span><span class="nav-lbl">Admin</span></button>
-          <button type="button" id="btn-toggle-rail" class="btn btn-tema" onclick="alternarRail()" title="Mostrar u ocultar barra lateral de carrito"><span class="nav-ico">🛒</span><span class="nav-lbl">Ocultar</span></button>
+          <button type="button" id="btn-mis-pedidos" class="btn btn-tema" onclick="alternarMisPedidos()">📜 Mis Pedidos</button>
+          <button type="button" id="btn-dashboard" class="btn btn-tema oculto" onclick="alternarDashboard()">📊 Dashboard</button>
+          <button type="button" id="btn-toggle-rail" class="btn btn-tema" onclick="alternarRail()" title="Mostrar u ocultar barra lateral de carrito">🛒 Ocultar</button>
           <span id="nombre-cliente-header" style="font-weight:700; font-size:0.78rem; padding:0 2px;"></span>
-          <button type="button" class="btn btn-salir" onclick="cerrarSesion()"><span class="nav-ico">🚪</span><span class="nav-lbl">Salir</span></button>
+          <button type="button" class="btn btn-salir" onclick="cerrarSesion()">Salir</button>
         </div>
       </div>
     </div>
   </header>
+
+  <div id="sidenav-backdrop" class="sidenav-backdrop" onclick="cerrarSideNav()"></div>
+  <nav id="sidenav-movil" class="sidenav-movil" aria-label="Menú lateral">
+    <div class="sidenav-cabecera">
+      <div>
+        <div class="sidenav-titulo">Panadería "La tradicional"</div>
+        <div class="sidenav-sub" id="sidenav-usuario-txt">Invitado</div>
+      </div>
+      <button type="button" class="sidenav-cerrar" onclick="cerrarSideNav()" aria-label="Cerrar menú">✕</button>
+    </div>
+    <div class="sidenav-lista">
+      <button type="button" class="sidenav-item" onclick="accionSideNav(function(){ alternarTema(); })">
+        <span id="sidenav-ico-tema">🌙</span>
+        <span id="sidenav-lbl-tema">Modo Oscuro</span>
+      </button>
+      <button type="button" class="sidenav-item" onclick="accionSideNav(function(){ instalarApp(); })">
+        <span>📱</span>
+        <span>Instalar App</span>
+      </button>
+      <div id="sidenav-sesion-items" class="oculto" style="display:flex; flex-direction:column; gap:6px; margin-top:4px; padding-top:8px; border-top:1px solid var(--divisor-suave);">
+        <button type="button" class="sidenav-item" onclick="accionSideNav(function(){ alternarMisPedidos(); })">
+          <span>📜</span>
+          <span id="sidenav-lbl-pedidos">Mis Pedidos</span>
+        </button>
+        <button type="button" id="sidenav-btn-dashboard" class="sidenav-item oculto" onclick="accionSideNav(function(){ alternarDashboard(); })">
+          <span>📊</span>
+          <span id="sidenav-lbl-dashboard">Dashboard</span>
+        </button>
+        <button type="button" id="sidenav-btn-rail" class="sidenav-item" onclick="accionSideNav(function(){ alternarRail(); })">
+          <span>🛒</span>
+          <span id="sidenav-lbl-rail">Ocultar Carrito</span>
+        </button>
+        <button type="button" class="sidenav-item sidenav-salir" onclick="accionSideNav(function(){ cerrarSesion(); })">
+          <span>🚪</span>
+          <span>Cerrar sesión</span>
+        </button>
+      </div>
+    </div>
+  </nav>
 
   <aside id="amazon-rail" class="amazon-rail oculto" aria-label="Carrito lateral del pedido">
     <div class="amazon-rail-top">
@@ -1649,14 +1765,87 @@
       });
     }
 
+    function sincronizarSideNav() {
+      const sesionBox = document.getElementById("sidenav-sesion-items");
+      const usrTxt = document.getElementById("sidenav-usuario-txt");
+      const btnDash = document.getElementById("sidenav-btn-dashboard");
+      const btnRail = document.getElementById("sidenav-btn-rail");
+      const lblRail = document.getElementById("sidenav-lbl-rail");
+      const lblPedidos = document.getElementById("sidenav-lbl-pedidos");
+      const lblDash = document.getElementById("sidenav-lbl-dashboard");
+
+      const haySesion = Boolean(estado && estado.cliente);
+      if (sesionBox) {
+        sesionBox.classList.toggle("oculto", !haySesion);
+      }
+      if (usrTxt) {
+        usrTxt.textContent = haySesion
+          ? (estado.cliente.nombre + (estado.esAdmin ? " · Admin" : ""))
+          : "Acceso de Cliente";
+      }
+      if (btnDash) {
+        btnDash.classList.toggle("oculto", !estado.esAdmin);
+      }
+      const estaEnHist = !document.getElementById("vista-mis-pedidos").classList.contains("oculto");
+      const estaEnDash = !document.getElementById("vista-dashboard").classList.contains("oculto");
+      if (btnRail) {
+        btnRail.classList.toggle("oculto", estaEnHist || estaEnDash);
+      }
+      if (lblRail) {
+        lblRail.textContent = document.body.classList.contains("rail-oculto")
+          ? "Mostrar Carrito"
+          : "Ocultar Carrito";
+      }
+      if (lblPedidos) {
+        lblPedidos.textContent = estaEnHist ? "Ir a Solicitud" : "Mis Pedidos";
+      }
+      if (lblDash) {
+        lblDash.textContent = estaEnDash ? "Ir a Pedidos" : "Dashboard";
+      }
+    }
+
+    function abrirSideNav() {
+      sincronizarSideNav();
+      const nav = document.getElementById("sidenav-movil");
+      const back = document.getElementById("sidenav-backdrop");
+      if (nav) nav.classList.add("abierto");
+      if (back) back.classList.add("abierto");
+    }
+
+    function cerrarSideNav() {
+      const nav = document.getElementById("sidenav-movil");
+      const back = document.getElementById("sidenav-backdrop");
+      if (nav) nav.classList.remove("abierto");
+      if (back) back.classList.remove("abierto");
+    }
+
+    function alternarSideNav() {
+      const nav = document.getElementById("sidenav-movil");
+      if (nav && nav.classList.contains("abierto")) {
+        cerrarSideNav();
+      } else {
+        abrirSideNav();
+      }
+    }
+
+    function accionSideNav(fn) {
+      cerrarSideNav();
+      setTimeout(function() {
+        if (typeof fn === "function") fn();
+        sincronizarSideNav();
+      }, 120);
+    }
+
     function aplicarTema(oscuro) {
       document.body.classList.toggle("modo-oscuro", Boolean(oscuro));
       const btn = document.getElementById("btn-tema");
       if (btn) {
-        btn.innerHTML = oscuro
-          ? '<span class="nav-ico">☀️</span><span class="nav-lbl">Claro</span>'
-          : '<span class="nav-ico">🌙</span><span class="nav-lbl">Oscuro</span>';
+        btn.textContent = oscuro ? "☀️ Claro" : "🌙 Oscuro";
       }
+      const icoSide = document.getElementById("sidenav-ico-tema");
+      const lblSide = document.getElementById("sidenav-lbl-tema");
+      if (icoSide) icoSide.textContent = oscuro ? "☀️" : "🌙";
+      if (lblSide) lblSide.textContent = oscuro ? "Modo Claro" : "Modo Oscuro";
       localStorage.setItem("panaderia_tema", oscuro ? "oscuro" : "claro");
     }
 
@@ -1669,10 +1858,9 @@
       const oculto = document.body.classList.toggle("rail-oculto");
       const btn = document.getElementById("btn-toggle-rail");
       if (btn) {
-        btn.innerHTML = oculto
-          ? '<span class="nav-ico">🛒</span><span class="nav-lbl">Carrito</span>'
-          : '<span class="nav-ico">🛒</span><span class="nav-lbl">Ocultar</span>';
+        btn.textContent = oculto ? "🛒 Carrito" : "🛒 Ocultar";
       }
+      sincronizarSideNav();
     }
 
     let promptInstalacion = null;
