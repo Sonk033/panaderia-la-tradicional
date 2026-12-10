@@ -904,6 +904,9 @@
     #ticket-simple { display: none; }
     .oculto { display: none !important; }
 
+    .btn-menu-movil { display: none; }
+    .sidenav-backdrop { display: none; }
+    .sidenav-movil { display: none; }
     @media screen and (max-width: 760px) {
       body { padding-bottom: 72px; }
       body.con-rail-carrito { padding-right: var(--rail-movil); }
@@ -918,10 +921,70 @@
       .marca-icono { width: 22px; height: 22px; font-size: 0.78rem; border-radius: 6px; }
       header h1 { font-size: 0.88rem; }
       header p { font-size: 0.64rem; margin-top: 0; }
-      .header-acciones { justify-content: center; gap: 3px; flex-wrap: nowrap; overflow-x: auto; max-width: 100%; }
-      .header-acciones .btn { padding: 3px 5px; font-size: 0.62rem; border-radius: 5px; white-space: nowrap; flex-shrink: 0; }
-      #nombre-cliente-header { font-size: 0.62rem !important; max-width: 78px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-
+      .header-inner { grid-template-columns: minmax(0, 1fr) auto; text-align: left; gap: 6px; }
+      .marca { justify-content: flex-start; min-width: 0; }
+      .marca-texto { text-align: left; min-width: 0; }
+      header h1, header p { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .header-acciones { justify-content: flex-end; gap: 4px; flex-wrap: nowrap; }
+      .header-acciones > .btn:not(.btn-menu-movil),
+      .header-acciones > #sesion-controles { display: none !important; }
+      .btn-menu-movil {
+        display: inline-flex !important;
+        align-items: center;
+        gap: 4px;
+        padding: 5px 9px;
+        font-size: 0.74rem;
+        border-radius: 7px;
+        white-space: nowrap;
+      }
+      .sidenav-backdrop {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.55);
+        z-index: 55;
+      }
+      .sidenav-backdrop.abierto { display: block; }
+      .sidenav-movil {
+        display: flex;
+        flex-direction: column;
+        position: fixed;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        width: min(260px, 78vw);
+        background: var(--superficie);
+        color: var(--texto);
+        border-right: 1px solid var(--borde);
+        box-shadow: 4px 0 18px rgba(0, 0, 0, 0.35);
+        z-index: 60;
+        transform: translateX(-100%);
+        transition: transform 0.2s ease;
+        padding: 14px 12px;
+        gap: 10px;
+      }
+      .sidenav-movil.abierto { transform: translateX(0); }
+      .sidenav-cabecera {
+        padding-bottom: 10px;
+        border-bottom: 1px solid var(--divisor-suave);
+      }
+      .sidenav-titulo { font-weight: 800; font-size: 0.92rem; }
+      .sidenav-sub { font-size: 0.76rem; color: var(--muted); margin-top: 2px; }
+      .sidenav-grupo { display: flex; flex-direction: column; gap: 6px; }
+      .sidenav-btn {
+        width: 100%;
+        text-align: left;
+        padding: 9px 10px;
+        border-radius: 8px;
+        border: 1px solid var(--borde);
+        background: var(--crema);
+        color: var(--texto);
+        font-size: 0.82rem;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      .sidenav-btn:hover { background: var(--crema-suave); }
+      .sidenav-salir { color: var(--rojo); }
       .container { margin: 6px auto 10px auto; padding: 0 6px; }
       .card { padding: 7px; border-radius: 9px; margin-bottom: 8px; }
       .card-titulo { font-size: 0.82rem; margin-bottom: 6px; gap: 5px; }
@@ -1191,6 +1254,7 @@
         </div>
       </div>
       <div class="header-acciones">
+        <button type="button" id="btn-menu-movil" class="btn btn-tema btn-menu-movil" onclick="alternarSidenavMovil()" aria-label="Abrir menú de navegación">☰ Menú</button>
         <button type="button" id="btn-tema" class="btn btn-tema" onclick="alternarTema()">🌙 Oscuro</button>
         <button type="button" id="btn-instalar" class="btn btn-instalar" onclick="instalarApp()">📱 Instalar App</button>
         <div id="sesion-controles" class="oculto" style="display:flex; align-items:center; gap:4px; flex-wrap:nowrap;">
@@ -1201,6 +1265,27 @@
           <button type="button" class="btn btn-salir" onclick="cerrarSesion()">Salir</button>
         </div>
       </div>
+    </div>
+  </header>
+
+  <div id="sidenav-backdrop" class="sidenav-backdrop" onclick="cerrarSidenavMovil()"></div>
+  <nav id="sidenav-movil" class="sidenav-movil" aria-label="Menú lateral móvil">
+    <div class="sidenav-cabecera">
+      <div class="sidenav-titulo">Panadería "La tradicional"</div>
+      <div id="sidenav-cliente" class="sidenav-sub">Acceso general</div>
+    </div>
+    <div id="sidenav-links-sesion" class="sidenav-grupo oculto">
+      <button type="button" class="sidenav-btn" onclick="irDesdeSidenav('pedido')">🥖 Solicitud de pan</button>
+      <button type="button" class="sidenav-btn" onclick="irDesdeSidenav('pedidos')">📜 Mis Pedidos</button>
+      <button type="button" id="sidenav-btn-dash" class="sidenav-btn oculto" onclick="irDesdeSidenav('dashboard')">📊 Dashboard</button>
+      <button type="button" id="sidenav-btn-rail" class="sidenav-btn" onclick="irDesdeSidenav('rail')">🛒 Carrito lateral</button>
+    </div>
+    <div class="sidenav-grupo">
+      <button type="button" class="sidenav-btn" onclick="irDesdeSidenav('tema')">🌓 Cambiar tema</button>
+      <button type="button" class="sidenav-btn" onclick="irDesdeSidenav('instalar')">📱 Instalar App</button>
+      <button type="button" id="sidenav-btn-salir" class="sidenav-btn sidenav-salir oculto" onclick="irDesdeSidenav('salir')">🚪 Cerrar sesión</button>
+    </div>
+  </nav>
     </div>
   </header>
 
