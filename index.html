@@ -7,7 +7,7 @@
   <link rel="manifest" href="manifest.json" />
   <meta name="theme-color" content="#8c4f27" />
   <style>
-    :root {
+   :root {
       --cafe: #8c4f27;
       --cafe-oscuro: #5d3216;
       --dorado: #f5b942;
@@ -52,7 +52,6 @@
       --activo-bg: #2a1e17;
       --activo-sombra: rgba(234, 179, 64, 0.18);
     }
-
     * {
       box-sizing: border-box;
       margin: 0;
@@ -804,23 +803,37 @@
       flex-direction: column;
     }
     .amazon-rail-item {
-      padding: 10px 4px;
+      padding: 8px 10px;
       border-bottom: 1px solid var(--divisor-suave);
+      display: grid;
+      grid-template-columns: 44px minmax(0, 1fr) auto;
+      align-items: center;
+      text-align: left;
+      gap: 8px;
+      border-radius: 9px;
+    }
+    .amazon-rail-item-meta {
+      min-width: 0;
       display: flex;
       flex-direction: column;
-      align-items: center;
-      text-align: center;
-      gap: 5px;
+      gap: 2px;
+    }
+    .amazon-rail-item-acciones {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 4px;
+      flex-shrink: 0;
     }
     .amazon-rail-item:last-child { border-bottom: none; }
     .amazon-rail-thumb {
-      width: 62px; height: 62px; border-radius: 8px; object-fit: cover;
-      border: 1px solid var(--borde); background: var(--crema); cursor: pointer;
+      width: 44px; height: 44px; border-radius: 8px; object-fit: cover;
+      border: 1px solid var(--borde); background: var(--crema); cursor: pointer; flex-shrink: 0;
     }
     .amazon-rail-no-thumb {
-      width: 62px; height: 62px; border-radius: 8px;
+      width: 44px; height: 44px; border-radius: 8px;
       border: 1px dashed var(--borde); background: var(--crema);
-      display: grid; place-items: center; font-size: 1.25rem;
+      display: grid; place-items: center; font-size: 1.1rem; flex-shrink: 0;
     }
     .amazon-rail-nombre {
       font-size: 0.72rem; font-weight: 700; color: var(--texto); line-height: 1.15;
@@ -829,8 +842,9 @@
     .amazon-rail-precio { font-size: 0.84rem; font-weight: 800; color: var(--texto); font-variant-numeric: tabular-nums; }
     .amazon-pill {
       display: inline-flex; align-items: center; justify-content: space-between;
-      width: 100%; max-width: 104px; border: 2px solid var(--dorado); background: var(--superficie);
-      border-radius: 999px; padding: 2px 5px; margin-top: 2px;
+      width: 82px; border: 1.5px solid var(--dorado); background: var(--crema);
+      border-radius: 999px; padding: 1px 4px;
+    }
     }
     .amazon-pill-btn {
       background: transparent; border: none; color: var(--texto); font-weight: 900; font-size: 0.88rem;
@@ -2522,17 +2536,19 @@
       }
     }
 
-    function aplicarTema(oscuro) {
-      document.body.classList.toggle("modo-oscuro", Boolean(oscuro));
+   function aplicarTema(oscuro) {
+      const esOscuro = Boolean(oscuro);
+      document.body.classList.toggle("modo-oscuro", esOscuro);
+      document.body.classList.toggle("modo-claro", !esOscuro);
       const btn = document.getElementById("btn-tema");
       if (btn) {
-        btn.textContent = oscuro ? "☀️ Claro" : "🌙 Oscuro";
+        btn.textContent = esOscuro ? "☀️ Claro" : "🌙 Oscuro";
       }
       const btnSideTema = document.getElementById("sidenav-btn-tema");
       if (btnSideTema) {
-        btnSideTema.textContent = oscuro ? "☀️ Cambiar a modo claro" : "🌙 Cambiar a modo oscuro";
+        btnSideTema.textContent = esOscuro ? "☀️ Cambiar a modo claro" : "🌙 Cambiar a modo oscuro";
       }
-      localStorage.setItem("panaderia_tema", oscuro ? "oscuro" : "claro");
+      localStorage.setItem("panaderia_tema", esOscuro ? "oscuro" : "claro");
     }
 
     function alternarTema() {
@@ -2995,7 +3011,7 @@
       aplicarConfiguracionMarca();
 
       const temaGuardado = localStorage.getItem("panaderia_tema");
-      aplicarTema(temaGuardado === "oscuro");
+      aplicarTema(temaGuardado !== "claro");
 
       try {
         const legalAceptado = localStorage.getItem(CLAVE_CONSENTIMIENTO_LEGAL) === "1";
@@ -4734,14 +4750,18 @@
               : '<div class="amazon-rail-no-thumb">' + CONFIG.negocioIcono + '</div>';
             const iconoMenos = it.qty === 1 ? "🗑" : "−";
 
-            return '<div class="amazon-rail-item">' +
+           return '<div class="amazon-rail-item">' +
               thumbHtml +
-              '<div class="amazon-rail-nombre" title="' + nomSafe + '">' + nomSafe + '</div>' +
-              '<div class="amazon-rail-precio">$' + it.subtotal.toFixed(2) + '</div>' +
-              '<div class="amazon-pill">' +
-                '<button type="button" class="amazon-pill-btn" onclick="setCantidad(\'' + codSafe + '\', ' + (it.qty - 1) + ')" title="Quitar uno">' + iconoMenos + '</button>' +
-                '<span class="amazon-pill-qty">' + it.qty + '</span>' +
-                '<button type="button" class="amazon-pill-btn" onclick="setCantidad(\'' + codSafe + '\', ' + (it.qty + 1) + ')" title="Agregar uno">+</button>' +
+              '<div class="amazon-rail-item-meta">' +
+                '<div class="amazon-rail-nombre" title="' + nomSafe + '">' + nomSafe + '</div>' +
+                '<div class="amazon-rail-precio">$' + it.subtotal.toFixed(2) + '</div>' +
+              '</div>' +
+              '<div class="amazon-rail-item-acciones">' +
+                '<div class="amazon-pill">' +
+                  '<button type="button" class="amazon-pill-btn" onclick="setCantidad(\'' + codSafe + '\', ' + (it.qty - 1) + ')" title="Quitar uno">' + iconoMenos + '</button>' +
+                  '<span class="amazon-pill-qty">' + it.qty + '</span>' +
+                  '<button type="button" class="amazon-pill-btn" onclick="setCantidad(\'' + codSafe + '\', ' + (it.qty + 1) + ')" title="Agregar uno">+</button>' +
+                '</div>' +
               '</div>' +
             '</div>';
           }).join("");
