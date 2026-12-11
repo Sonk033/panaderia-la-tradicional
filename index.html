@@ -262,6 +262,64 @@
       font-size: 1rem; color: var(--muted); padding: 4px 6px;
     }
 
+    /* CHECKBOX LEGAL Y PIE DE PRIVACIDAD */
+    .legal-check-wrap {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      margin-bottom: 14px;
+      font-size: 0.8rem;
+      line-height: 1.38;
+      color: var(--muted);
+    }
+    .legal-check-wrap input[type="checkbox"] {
+      width: 17px;
+      height: 17px;
+      margin-top: 2px;
+      accent-color: var(--cafe);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .legal-link {
+      background: none;
+      border: none;
+      padding: 0;
+      color: var(--cafe);
+      font-weight: 800;
+      text-decoration: underline;
+      cursor: pointer;
+      font-size: inherit;
+    }
+    .legal-link:hover { opacity: 0.82; }
+    .legal-doc {
+      font-size: 0.86rem;
+      line-height: 1.52;
+      color: var(--texto);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .legal-doc h3 {
+      font-size: 0.94rem;
+      font-weight: 800;
+      color: var(--cafe);
+      margin-top: 4px;
+    }
+    .legal-doc ul {
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .legal-footer-nota {
+      margin-top: 14px;
+      padding-top: 10px;
+      border-top: 1px solid var(--divisor-suave);
+      text-align: center;
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+
     .grid-datos { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
     .filtros { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; align-items: center; }
     .filtros input, .filtros select {
@@ -1152,6 +1210,7 @@
       border-radius: 12px; max-width: 980px; width: 100%; max-height: 88vh; overflow-y: auto;
       padding: 18px; box-shadow: 0 10px 30px rgba(0,0,0,0.35);
     }
+    .modal-caja-legal { max-width: 640px; }
     .modal-img { width: 100%; max-height: 280px; object-fit: cover; border-radius: 8px; margin-bottom: 12px; }
     .ticket-acciones-pie {
       display: flex;
@@ -1543,9 +1602,9 @@
     <div class="header-inner">
       <div class="header-espaciador"></div>
       <div class="marca">
-        <div class="marca-icono">🍞</div>
+        <div class="marca-icono" id="marca-icono">🍞</div>
         <div class="marca-texto">
-          <h1>Panadería "La tradicional"</h1>
+          <h1 id="titulo-header">Panadería "La tradicional"</h1>
           <p id="subtitulo-header">Solicitud de pan</p>
         </div>
       </div>
@@ -1567,7 +1626,7 @@
   <div id="sidenav-backdrop" class="sidenav-backdrop" onclick="cerrarSidenavMovil()"></div>
   <nav id="sidenav-movil" class="sidenav-movil" aria-label="Menú lateral móvil">
     <div class="sidenav-cabecera">
-      <div class="sidenav-titulo">Panadería "La tradicional"</div>
+      <div class="sidenav-titulo" id="sidenav-titulo-negocio">Panadería "La tradicional"</div>
       <div id="sidenav-cliente" class="sidenav-sub">Acceso general</div>
     </div>
     <div id="sidenav-links-sesion" class="sidenav-grupo oculto">
@@ -1621,8 +1680,22 @@
             <button type="button" class="btn-ojo" onclick="alternarPassword()" title="Mostrar u ocultar contraseña" aria-label="Mostrar u ocultar contraseña">👁</button>
           </div>
         </div>
+        <div class="legal-check-wrap">
+          <input type="checkbox" id="check-acepto-legal" required />
+          <label for="check-acepto-legal">
+            He leído y acepto los
+            <button type="button" class="legal-link" onclick="abrirModalLegal('terminos')">Términos de Uso</button>
+            y el
+            <button type="button" class="legal-link" onclick="abrirModalLegal('privacidad')">Aviso de Privacidad</button>.
+          </label>
+        </div>
         <button type="submit" id="btn-login" class="btn btn-primario" style="width:100%;">Entrar</button>
       </form>
+      <div class="legal-footer-nota">
+        <button type="button" class="legal-link" onclick="abrirModalLegal('privacidad')">Aviso de Privacidad</button>
+        ·
+        <button type="button" class="legal-link" onclick="abrirModalLegal('terminos')">Términos de Uso</button>
+      </div>
     </section>
 
     <section id="vista-mis-pedidos" class="oculto">
@@ -1694,7 +1767,7 @@
 
           <div id="admin-sticky-catalogo" class="oculto">
             <div class="admin-box">
-              <div class="admin-box-titulo">Agregar pan nuevo al catálogo</div>
+              <div class="admin-box-titulo">Agregar producto nuevo al catálogo</div>
               <div class="admin-form-grid">
                 <div>
                   <label class="campo" style="margin:0 0 3px 0;"><span style="font-size:0.74rem; font-weight:700; color:var(--muted);">Código</span></label>
@@ -1709,11 +1782,11 @@
                   <input type="text" id="nuevo-pan-cat" placeholder="Ej. Bizcocho" />
                 </div>
                 <div>
-                  <label class="campo" style="margin:0 0 3px 0;"><span style="font-size:0.74rem; font-weight:700; color:var(--muted);">Precio Base (MXN)</span></label>
+                  <label class="campo" style="margin:0 0 3px 0;"><span style="font-size:0.74rem; font-weight:700; color:var(--muted);">Precio Base</span></label>
                   <input type="number" step="0.01" min="0" id="nuevo-pan-precio" placeholder="6.00" />
                 </div>
                 <div>
-                  <button type="button" class="btn btn-primario" style="width:100%;" onclick="agregarPanAdmin()">➕ Guardar pan</button>
+                  <button type="button" class="btn btn-primario" style="width:100%;" onclick="agregarPanAdmin()">➕ Guardar</button>
                 </div>
               </div>
             </div>
@@ -1729,11 +1802,11 @@
                   <select id="precio-cli-select" onchange="onCambiarClientePrecioAdmin()"></select>
                 </div>
                 <div>
-                  <label class="campo" style="margin:0 0 3px 0;"><span style="font-size:0.74rem; font-weight:700; color:var(--muted);">Pan (asignación rápida)</span></label>
+                  <label class="campo" style="margin:0 0 3px 0;"><span style="font-size:0.74rem; font-weight:700; color:var(--muted);">Producto (asignación rápida)</span></label>
                   <select id="precio-pan-select" onchange="actualizarPlaceholderPrecioCliente()"></select>
                 </div>
                 <div>
-                  <label class="campo" style="margin:0 0 3px 0;"><span style="font-size:0.74rem; font-weight:700; color:var(--muted);">Precio cliente (MXN)</span></label>
+                  <label class="campo" style="margin:0 0 3px 0;"><span style="font-size:0.74rem; font-weight:700; color:var(--muted);">Precio cliente</span></label>
                   <input type="number" step="0.01" min="0" id="precio-cli-valor" placeholder="0.00" />
                 </div>
                 <div>
@@ -1743,7 +1816,7 @@
             </div>
 
             <div class="filtros" style="margin-bottom:0;">
-              <input type="search" id="admin-buscar-pan" placeholder="Buscar pz de pan por nombre, código o categoría..." oninput="renderAdminCatalogo()" />
+              <input type="search" id="admin-buscar-pan" placeholder="Buscar por nombre, código o categoría..." oninput="renderAdminCatalogo()" />
             </div>
           </div>
         </div>
@@ -1829,7 +1902,7 @@
               <thead>
                 <tr>
                   <th>Código</th>
-                  <th>Pan</th>
+                  <th>Producto</th>
                   <th>Categoría</th>
                   <th class="num-der">Precio Base</th>
                   <th class="num-der" id="th-precio-cliente">Precio Cliente</th>
@@ -1876,7 +1949,7 @@
                   <th>ID</th>
                   <th>Cliente</th>
                   <th>Usuario</th>
-                  <th>Contraseña</th>
+                  <th>Nueva Contraseña</th>
                   <th>Activo</th>
                   <th>Guardar</th>
                   <th class="num-der">Pedidos</th>
@@ -1929,7 +2002,7 @@
 
       <div class="card">
         <div class="card-titulo">
-          <span>2. Selección de Panes</span>
+          <span id="titulo-seccion-catalogo">2. Selección de Productos</span>
           <div style="display:flex; gap:6px; flex-wrap:wrap;">
             <button type="button" class="btn btn-secundario" onclick="abrirMisPedidos()">📜 Mis Pedidos</button>
             <button type="button" class="btn btn-secundario" onclick="abrirTicketSimple()">🧾 Ver Ticket</button>
@@ -1938,7 +2011,7 @@
         </div>
 
         <div class="filtros">
-          <input type="search" id="buscar-pan" placeholder="Buscar pan por nombre o código..." oninput="renderCatalogo()" />
+          <input type="search" id="buscar-pan" placeholder="Buscar producto por nombre o código..." oninput="renderCatalogo()" />
           <select id="filtrar-cat" onchange="renderCatalogo()">
             <option value="">Todas las categorías</option>
           </select>
@@ -1980,6 +2053,19 @@
     </div>
   </div>
 
+  <div id="modal-legal" class="modal-fondo" onclick="cerrarModalLegal(event)">
+    <div class="modal-caja modal-caja-legal">
+      <div class="card-titulo" style="margin-bottom:10px;">
+        <span id="modal-legal-titulo">Aviso de Privacidad y Términos</span>
+        <button type="button" class="btn btn-secundario btn-mini" onclick="cerrarModalLegalForzado()">✕</button>
+      </div>
+      <div id="modal-legal-cuerpo" class="legal-doc"></div>
+      <div style="margin-top:16px; display:flex; gap:8px;">
+        <button type="button" class="btn btn-primario" style="flex:1;" onclick="aceptarYCerrarModalLegal()">Aceptar y cerrar</button>
+      </div>
+    </div>
+  </div>
+
   <div id="modal-ticket" class="modal-fondo" onclick="cerrarModalTicket(event)">
     <div class="modal-caja">
       <div class="ticket-header-orden">
@@ -2014,10 +2100,30 @@
   <div id="ticket-simple"></div>
 
   <script>
-    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyqipMaXrWCbqWyhKBm60cfSkly01L98oEqXBKyA6huAjbbL32jbCgoC5Rm1oy_bfkZ/exec";
-    const WHATSAPP_PHONE = "5215577502721";
+    /* =========================================================================
+       CONFIGURACIÓN WHITE-LABEL (EDITABLE PARA CADA CLIENTE / NEGOCIO)
+       ========================================================================= */
+    const CONFIG = {
+      negocioNombre: 'Panadería "La tradicional"',
+      negocioSubtitulo: "Solicitud de pan",
+      negocioIcono: "🍞",
+      appsScriptUrl: "https://script.google.com/macros/s/AKfycbyqipMaXrWCbqWyhKBm60cfSkly01L98oEqXBKyA6huAjbbL32jbCgoC5Rm1oy_bfkZ/exec",
+      whatsappTelefono: "5215577502721",
+      monedaCodigo: "MXN",
+      etiquetaProductoSingular: "pan",
+      etiquetaProductoPlural: "panes",
+      proveedorNombre: "Soluciones Digitales Comerciales",
+      contactoPrivacidad: "soporte@tudominio.com",
+      fechaActualizacionLegal: "Diciembre 2026"
+    };
+
+    const APPS_SCRIPT_URL = CONFIG.appsScriptUrl;
+    const WHATSAPP_PHONE = CONFIG.whatsappTelefono;
+    const CLAVE_SESION = "panaderia_sesion_activa";
     const CLAVE_COLA_PENDIENTE = "panaderia_cola_pedidos_pendientes";
     const CLAVE_PREFS_TICKET = "panaderia_prefs_ticket";
+    const CLAVE_CONSENTIMIENTO_LEGAL = "panaderia_legal_aceptado_v1";
+
     let ultimoFolioTicket = "VISTA PREVIA";
     let pedidoInspeccionado = null;
     let timerToast = null;
@@ -2025,6 +2131,83 @@
     let ultimosPedidosFiltradosDash = [];
 
     const DURACION_TOAST_MS = 3500;
+
+    function aplicarConfiguracionMarca() {
+      document.title = CONFIG.negocioNombre + " — " + CONFIG.negocioSubtitulo;
+      const h1 = document.getElementById("titulo-header");
+      const sub = document.getElementById("subtitulo-header");
+      const ico = document.getElementById("marca-icono");
+      const sideTit = document.getElementById("sidenav-titulo-negocio");
+      if (h1) h1.textContent = CONFIG.negocioNombre;
+      if (sub) sub.textContent = CONFIG.negocioSubtitulo;
+      if (ico) ico.textContent = CONFIG.negocioIcono;
+      if (sideTit) sideTit.textContent = CONFIG.negocioNombre;
+    }
+
+    function abrirModalLegal(seccion) {
+      const modal = document.getElementById("modal-legal");
+      const titulo = document.getElementById("modal-legal-titulo");
+      const cuerpo = document.getElementById("modal-legal-cuerpo");
+      if (!modal || !titulo || !cuerpo) return;
+
+      const neg = escapeHtml(CONFIG.negocioNombre);
+      const prov = escapeHtml(CONFIG.proveedorNombre);
+      const mail = escapeHtml(CONFIG.contactoPrivacidad);
+      const fec = escapeHtml(CONFIG.fechaActualizacionLegal);
+
+      if (seccion === "terminos") {
+        titulo.textContent = "Términos y Condiciones de Uso";
+        cuerpo.innerHTML =
+          "<p><strong>Última actualización:</strong> " + fec + "</p>" +
+          "<h3>1. Objeto del servicio</h3>" +
+          "<p>Esta aplicación web es una herramienta comercial operada para <strong>" + neg + "</strong> (tecnología provista por <strong>" + prov + "</strong>) destinada exclusivamente a la captura, consulta y administración de pedidos autorizados.</p>" +
+          "<h3>2. Cuentas y acceso</h3>" +
+          "<p>El acceso requiere credenciales asignadas por la administración. El usuario se compromete a resguardar su contraseña y a no compartir su sesión en dispositivos públicos sin cerrarla al finalizar.</p>" +
+          "<h3>3. Precios y disponibilidad</h3>" +
+          "<p>Los precios y existencias mostrados corresponden a la lista vigente asignada al cliente. La confirmación definitiva y el cálculo final de importes se validan en el servidor al registrar el pedido.</p>" +
+          "<h3>4. Uso permitido</h3>" +
+          "<p>Queda prohibido intentar alterar precios, realizar peticiones automatizadas abusivas o acceder a cuentas de terceros.</p>";
+      } else {
+        titulo.textContent = "Aviso de Privacidad Integral";
+        cuerpo.innerHTML =
+          "<p><strong>Última actualización:</strong> " + fec + "</p>" +
+          "<h3>1. Responsable de los datos</h3>" +
+          "<p><strong>" + neg + "</strong>, con soporte tecnológico de <strong>" + prov + "</strong>, es responsable del tratamiento legítimo de los datos personales recabados a través de esta plataforma, conforme a la Ley Federal de Protección de Datos Personales en Posesión de los Particulares (LFPDPPP).</p>" +
+          "<h3>2. Datos personales que se recaban</h3>" +
+          "<ul>" +
+            "<li>Identificador de cliente, nombre o razón social comercial y usuario de acceso.</li>" +
+            "<li>Historial de pedidos, productos solicitados, fechas de entrega, importes y notas operativas.</li>" +
+          "</ul>" +
+          "<h3>3. Finalidades del tratamiento</h3>" +
+          "<p>Los datos se utilizan únicamente para: (a) autenticar tu cuenta, (b) procesar y surtir tus pedidos, (c) emitir comprobantes/tickets y (d) mantener tu historial de compras.</p>" +
+          "<h3>4. Almacenamiento local en tu navegador (localStorage)</h3>" +
+          "<p>Para mejorar tu experiencia y permitir trabajo sin conexión, esta aplicación guarda localmente en tu dispositivo: un <strong>token temporal de sesión</strong> (nunca tu contraseña), tu preferencia de tema oscuro/claro, el borrador de tu carrito actual y una copia local de tu historial reciente. Puedes borrar estos datos en cualquier momento cerrando sesión o limpiando los datos del navegador.</p>" +
+          "<h3>5. Derechos ARCO y contacto</h3>" +
+          "<p>Para solicitar acceso, rectificación, cancelación u oposición respecto a tus datos personales, comunícate directamente con la administración de <strong>" + neg + "</strong> o escribe a <strong>" + mail + "</strong>.</p>";
+      }
+
+      modal.classList.add("abierto");
+    }
+
+    function aceptarYCerrarModalLegal() {
+      const chk = document.getElementById("check-acepto-legal");
+      if (chk) chk.checked = true;
+      try {
+        localStorage.setItem(CLAVE_CONSENTIMIENTO_LEGAL, "1");
+      } catch (e) {}
+      cerrarModalLegalForzado();
+    }
+
+    function cerrarModalLegalForzado() {
+      const modal = document.getElementById("modal-legal");
+      if (modal) modal.classList.remove("abierto");
+    }
+
+    function cerrarModalLegal(e) {
+      if (e.target && e.target.id === "modal-legal") {
+        cerrarModalLegalForzado();
+      }
+    }
 
     function normalizarTextoBusqueda(txt) {
       return String(txt || "")
@@ -2111,6 +2294,27 @@
           imagen: normalizarUrlImagen(item && item.imagen)
         });
       });
+    }
+
+    /* SANITIZACIÓN DE DATOS SENSIBLES ANTES DE PERSISTIR EN EL NAVEGADOR */
+    function sanearAdminDataParaStorage(adminData) {
+      if (!adminData || typeof adminData !== "object") return null;
+      const copia = Object.assign({}, adminData);
+      if (Array.isArray(copia.todosClientes)) {
+        copia.todosClientes = copia.todosClientes.map(function(c) {
+          const limpio = Object.assign({}, c);
+          delete limpio.password;
+          return limpio;
+        });
+      }
+      if (Array.isArray(copia.clientesLista)) {
+        copia.clientesLista = copia.clientesLista.map(function(c) {
+          const limpio = Object.assign({}, c);
+          delete limpio.password;
+          return limpio;
+        });
+      }
+      return copia;
     }
 
     function actualizarEstadoVisualRail() {
@@ -2228,9 +2432,10 @@
       input.type = input.type === "password" ? "text" : "password";
     }
 
+    /* ESTADO EN MEMORIA: NUNCA GUARDA CONTRASEÑAS EN STORAGE */
     let estado = {
       usuario: "",
-      password: "",
+      token: "",
       esAdmin: false,
       adminData: null,
       pedidosCliente: [],
@@ -2241,6 +2446,24 @@
       cantidades: {},
       notas: ""
     };
+
+    /* CONSTRUYE PAYLOAD DE AUTENTICACIÓN SIN EXPONER PASSWORD EN STORAGE */
+    function authPayload(extra) {
+      const base = {
+        usuario: estado.usuario || "",
+        token: estado.token || ""
+      };
+      return Object.assign(base, extra || {});
+    }
+
+    function manejarRespuestaAuth(res) {
+      if (res && res.sesionExpirada) {
+        mostrarToast("Tu sesión expiró por seguridad. Inicia sesión de nuevo.", "err", 4500);
+        cerrarSesion();
+        return false;
+      }
+      return true;
+    }
 
     function dosDigitos(num) {
       return num < 10 ? "0" + num : String(num);
@@ -2386,7 +2609,7 @@
       guardarBorrador();
     }
 
-    /* COLA LOCAL DE PEDIDOS PENDIENTES DE SINCRONIZAR */
+    /* COLA LOCAL DE PEDIDOS PENDIENTES DE SINCRONIZAR (SIN GUARDAR PASSWORDS) */
     function obtenerColaPendiente() {
       try {
         const raw = localStorage.getItem(CLAVE_COLA_PENDIENTE);
@@ -2406,7 +2629,13 @@
 
     function encolarPedidoPendiente(itemCola) {
       const cola = obtenerColaPendiente();
-      cola.push(itemCola);
+      const limpio = Object.assign({}, itemCola);
+      if (limpio.payload) {
+        limpio.payload = Object.assign({}, limpio.payload);
+        delete limpio.payload.password;
+        delete limpio.payload.token;
+      }
+      cola.push(limpio);
       guardarColaPendiente(cola);
     }
 
@@ -2439,7 +2668,12 @@
       for (let i = 0; i < cola.length; i++) {
         const entry = cola[i];
         try {
-          const res = await llamarBackend(entry.payload);
+          const payloadConAuth = authPayload(entry.payload);
+          const res = await llamarBackend(payloadConAuth);
+          if (!manejarRespuestaAuth(res)) {
+            restantes.push(entry);
+            continue;
+          }
           if (res && res.ok) {
             enviados++;
             const ahora = new Date();
@@ -2550,6 +2784,11 @@
     /* CIERRE DE MODALES Y MENÚ CON ESCAPE */
     document.addEventListener("keydown", function(e) {
       if (e.key !== "Escape") return;
+      const modalLegal = document.getElementById("modal-legal");
+      if (modalLegal && modalLegal.classList.contains("abierto")) {
+        cerrarModalLegalForzado();
+        return;
+      }
       const modalTicket = document.getElementById("modal-ticket");
       if (modalTicket && modalTicket.classList.contains("abierto")) {
         cerrarModalTicketForzado();
@@ -2571,8 +2810,16 @@
     });
 
     window.addEventListener("DOMContentLoaded", function() {
+      aplicarConfiguracionMarca();
+
       const temaGuardado = localStorage.getItem("panaderia_tema");
       aplicarTema(temaGuardado === "oscuro");
+
+      try {
+        const legalAceptado = localStorage.getItem(CLAVE_CONSENTIMIENTO_LEGAL) === "1";
+        const chkLegal = document.getElementById("check-acepto-legal");
+        if (chkLegal && legalAceptado) chkLegal.checked = true;
+      } catch (e) {}
 
       cargarPreferenciasTicket();
       const selOri = document.getElementById("orientacion-ticket");
@@ -2580,18 +2827,23 @@
       cambiarOrientacionImpresion();
 
       document.getElementById("fecha-entrega").value = fechaHoyISO();
-      const sesionGuardada = localStorage.getItem("panaderia_sesion_activa");
+      const sesionGuardada = localStorage.getItem(CLAVE_SESION);
       if (sesionGuardada) {
         try {
           const s = JSON.parse(sesionGuardada);
-          if (s.usuario && s.password && s.cliente && Array.isArray(s.catalogo)) {
+          /* LIMPIEZA AUTOMÁTICA DE SESIONES LEGACY CON PASSWORD GUARDADO */
+          if (s && s.password) {
+            localStorage.removeItem(CLAVE_SESION);
+            return;
+          }
+          if (s && s.usuario && s.token && s.cliente && Array.isArray(s.catalogo)) {
             const catBase = sanearCatalogo(Array.isArray(s.catalogoBase) ? s.catalogoBase : s.catalogo);
             const catActual = sanearCatalogo(s.catalogo);
             estado = {
               usuario: s.usuario,
-              password: s.password,
+              token: s.token,
               esAdmin: Boolean(s.esAdmin),
-              adminData: s.adminData || null,
+              adminData: sanearAdminDataParaStorage(s.adminData),
               pedidosCliente: Array.isArray(s.pedidosCliente) ? s.pedidosCliente : [],
               cliente: s.cliente,
               clientePedido: s.clientePedido || s.cliente,
@@ -2603,22 +2855,24 @@
             activarVistaPedido();
             sincronizarSilencioso();
           }
-        } catch (err) {}
+        } catch (err) {
+          localStorage.removeItem(CLAVE_SESION);
+        }
       }
     });
 
     async function sincronizarSilencioso() {
-      if (!estado.usuario || !estado.password) return;
+      if (!estado.usuario || !estado.token) return;
       try {
-        const res = await llamarBackend({
-          action: "login",
-          usuario: estado.usuario,
-          password: estado.password
-        });
+        const res = await llamarBackend(authPayload({
+          action: "syncSession"
+        }));
+        if (!manejarRespuestaAuth(res)) return;
         if (!res.ok) return;
+        if (res.token) estado.token = res.token;
         estado.cliente = res.cliente || estado.cliente;
         estado.esAdmin = Boolean(res.esAdmin);
-        estado.adminData = res.adminData || estado.adminData;
+        estado.adminData = sanearAdminDataParaStorage(res.adminData || estado.adminData);
         if (Array.isArray(res.pedidosCliente)) {
           estado.pedidosCliente = res.pedidosCliente;
           if (estado.cliente && estado.cliente.id) {
@@ -2650,6 +2904,7 @@
       return "panaderia_borrador_" + (idCliente || "invitado");
     }
 
+    /* PERSISTENCIA SEGURA: JAMÁS ESCRIBE CONTRASEÑAS EN LOCALSTORAGE */
     function guardarBorrador() {
       estado.notas = document.getElementById("notas-pedido").value || "";
       const objActivo = estado.clientePedido || estado.cliente;
@@ -2659,7 +2914,22 @@
           notas: estado.notas
         }));
       }
-      localStorage.setItem("panaderia_sesion_activa", JSON.stringify(estado));
+      if (estado.usuario && estado.token && estado.cliente) {
+        const sesionSegura = {
+          usuario: estado.usuario,
+          token: estado.token,
+          esAdmin: Boolean(estado.esAdmin),
+          adminData: sanearAdminDataParaStorage(estado.adminData),
+          pedidosCliente: estado.pedidosCliente || [],
+          cliente: estado.cliente,
+          clientePedido: estado.clientePedido || estado.cliente,
+          catalogoBase: estado.catalogoBase || [],
+          catalogo: estado.catalogo || [],
+          cantidades: estado.cantidades || {},
+          notas: estado.notas || ""
+        };
+        localStorage.setItem(CLAVE_SESION, JSON.stringify(sesionSegura));
+      }
     }
 
     function cargarBorrador(idCliente) {
@@ -2699,7 +2969,7 @@
     function vaciarCarritoConConfirmacion() {
       const items = partidasActivas();
       if (items.length === 0) return;
-      if (!confirm("¿Vaciar los panes seleccionados del carrito?")) return;
+      if (!confirm("¿Vaciar los productos seleccionados del carrito?")) return;
       estado.cantidades = {};
       guardarBorrador();
       renderCatalogo();
@@ -2710,7 +2980,7 @@
     function moneda(n) {
       const partes = Number(n || 0).toFixed(2).split(".");
       const entera = partes[0].replace(/\B(?=(\d{3})+(?!\d))/g, ",");
-      return "$" + entera + "." + partes[1] + " MXN";
+      return "$" + entera + "." + partes[1] + " " + CONFIG.monedaCodigo;
     }
 
     function escapeHtml(str) {
@@ -2751,7 +3021,7 @@
       if (!imgEl || !imgEl.parentNode) return;
       const div = document.createElement("div");
       div.className = "amazon-rail-no-thumb";
-      div.textContent = "🍞";
+      div.textContent = CONFIG.negocioIcono;
       imgEl.parentNode.replaceChild(div, imgEl);
     }
 
@@ -2771,11 +3041,11 @@
         try {
           return JSON.parse(texto);
         } catch (err) {
-          throw new Error("El servidor no devolvió JSON válido. Revisa que en Apps Script el acceso sea Cualquier usuario.");
+          throw new Error("El servidor no devolvió JSON válido. Revisa la configuración de Apps Script.");
         }
       } catch (err) {
         if (err.name === "AbortError") {
-          throw new Error("La conexión con Google Sheets tardó demasiado. Intenta de nuevo.");
+          throw new Error("La conexión con el servidor tardó demasiado. Intenta de nuevo.");
         }
         throw err;
       } finally {
@@ -2788,8 +3058,20 @@
       const errBox = document.getElementById("login-error");
       errBox.style.display = "none";
 
+      const chkLegal = document.getElementById("check-acepto-legal");
+      if (!chkLegal || !chkLegal.checked) {
+        errBox.textContent = "Debes aceptar los Términos de Uso y el Aviso de Privacidad para continuar.";
+        errBox.style.display = "block";
+        return;
+      }
+
+      try {
+        localStorage.setItem(CLAVE_CONSENTIMIENTO_LEGAL, "1");
+      } catch (err) {}
+
       const usuario = document.getElementById("login-usuario").value.trim();
-      const password = document.getElementById("login-password").value;
+      const passwordInput = document.getElementById("login-password");
+      const password = passwordInput.value;
       const btn = document.getElementById("btn-login");
       btn.disabled = true;
       btn.textContent = "Entrando...";
@@ -2801,6 +3083,9 @@
           errBox.style.display = "block";
           return;
         }
+        /* LIMPIAR INPUT DE CONTRASEÑA DEL DOM INMEDIATAMENTE */
+        passwordInput.value = "";
+
         const borrador = cargarBorrador(res.cliente.id);
         const catBase = sanearCatalogo(res.catalogo || []);
         let pedCli = [];
@@ -2815,9 +3100,9 @@
 
         estado = {
           usuario: usuario,
-          password: password,
+          token: res.token || ("legacy_" + Date.now()),
           esAdmin: Boolean(res.esAdmin),
-          adminData: res.adminData || null,
+          adminData: sanearAdminDataParaStorage(res.adminData),
           pedidosCliente: pedCli,
           cliente: res.cliente,
           clientePedido: res.cliente,
@@ -2939,7 +3224,7 @@
 
     function mostrarVistaPedido() {
       pedidoInspeccionado = null;
-      document.getElementById("subtitulo-header").textContent = "Solicitud de pan";
+      document.getElementById("subtitulo-header").textContent = CONFIG.negocioSubtitulo;
       document.getElementById("btn-dashboard").textContent = "📊 Dashboard";
       document.getElementById("btn-mis-pedidos").textContent = "📜 Mis Pedidos";
       document.getElementById("vista-dashboard").classList.add("oculto");
@@ -2999,15 +3284,15 @@
     }
 
     async function refrescarMisPedidos(silencioso) {
-      if (!estado.usuario || !estado.password) return;
+      if (!estado.usuario || !estado.token) return;
       try {
-        const res = await llamarBackend({
-          action: "login",
-          usuario: estado.usuario,
-          password: estado.password
-        });
+        const res = await llamarBackend(authPayload({
+          action: "syncSession"
+        }));
+        if (!manejarRespuestaAuth(res)) return;
         if (res.ok) {
-          if (res.adminData) estado.adminData = res.adminData;
+          if (res.token) estado.token = res.token;
+          if (res.adminData) estado.adminData = sanearAdminDataParaStorage(res.adminData);
           if (Array.isArray(res.pedidosCliente)) {
             estado.pedidosCliente = res.pedidosCliente;
             if (estado.cliente && estado.cliente.id) {
@@ -3100,8 +3385,8 @@
 
       if (cargadas === 0) {
         const msgVacio = agotados.length > 0
-          ? "Los panes de ese pedido están agotados actualmente: " + agotados.join(", ") + "."
-          : "No se encontraron panes activos de ese pedido en el catálogo.";
+          ? "Los productos de ese pedido están agotados actualmente: " + agotados.join(", ") + "."
+          : "No se encontraron productos activos de ese pedido en el catálogo.";
         if (desdeAdmin) mostrarAlertaAdmin(msgVacio, "err");
         else mostrarAlertaClienteHist(msgVacio, "err");
         return;
@@ -3200,7 +3485,7 @@
             const precio = Number(it.precio || it.precioUnitario || 0);
             return {
               codigo: it.codigo || "",
-              nombre: it.nombre || it.pan || "Pan",
+              nombre: it.nombre || it.pan || "Producto",
               imagen: "",
               precio: precio,
               qty: qty,
@@ -3273,13 +3558,13 @@
     async function refrescarDashboard(silencioso) {
       if (!estado.esAdmin) return;
       try {
-        const res = await llamarBackend({
-          action: "login",
-          usuario: estado.usuario,
-          password: estado.password
-        });
+        const res = await llamarBackend(authPayload({
+          action: "syncSession"
+        }));
+        if (!manejarRespuestaAuth(res)) return;
         if (res.ok && res.adminData) {
-          estado.adminData = res.adminData;
+          if (res.token) estado.token = res.token;
+          estado.adminData = sanearAdminDataParaStorage(res.adminData);
           estado.catalogoBase = sanearCatalogo(res.catalogo || estado.catalogoBase);
           const activoId = (estado.clientePedido && estado.clientePedido.id) || estado.cliente.id;
           estado.catalogo = obtenerCatalogoDeCliente(activoId);
@@ -3359,7 +3644,7 @@
         return;
       }
 
-      const encabezados = ["Folio", "Registro", "Entrega", "Cliente", "Piezas", "Total MXN", "Estatus", "Nota", "Detalle"];
+      const encabezados = ["Folio", "Registro", "Entrega", "Cliente", "Piezas", "Total " + CONFIG.monedaCodigo, "Estatus", "Nota", "Detalle"];
       const filas = [encabezados.map(escaparCsvCelda).join(",")];
 
       lista.forEach(function(p) {
@@ -3391,7 +3676,7 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = "pedidos_panaderia_" + fechaHoyISO() + ".csv";
+      a.download = "pedidos_" + fechaHoyISO() + ".csv";
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
@@ -3503,13 +3788,12 @@
     async function cambiarEstatusPedidoAdmin(folio, nuevoEstatus) {
       if (!estado.esAdmin || !folio) return;
       try {
-        const res = await llamarBackend({
+        const res = await llamarBackend(authPayload({
           action: "updateOrderStatus",
-          usuario: estado.usuario,
-          password: estado.password,
           folio: folio,
           estatus: nuevoEstatus
-        });
+        }));
+        if (!manejarRespuestaAuth(res)) return;
         if (!res.ok) {
           mostrarAlertaAdmin(res.error || "No se pudo actualizar el estatus.", "err");
           return;
@@ -3541,12 +3825,11 @@
       if (!estado.esAdmin || !folio) return;
       if (!confirm("¿Eliminar el pedido " + folio + " del historial?")) return;
       try {
-        const res = await llamarBackend({
+        const res = await llamarBackend(authPayload({
           action: "deleteOrder",
-          usuario: estado.usuario,
-          password: estado.password,
           folio: folio
-        });
+        }));
+        if (!manejarRespuestaAuth(res)) return;
         if (!res.ok) {
           mostrarAlertaAdmin(res.error || "No se pudo eliminar el pedido.", "err");
           return;
@@ -3569,7 +3852,7 @@
             const precio = Number(it.precio || it.precioUnitario || 0);
             return {
               codigo: it.codigo || "",
-              nombre: it.nombre || it.pan || "Pan",
+              nombre: it.nombre || it.pan || "Producto",
               imagen: "",
               precio: precio,
               qty: qty,
@@ -3679,7 +3962,7 @@
       });
 
       if (filtrados.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="8" style="text-align:center; color:var(--muted); padding:14px;">Sin panes en el catálogo.</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="8" style="text-align:center; color:var(--muted); padding:14px;">Sin productos en el catálogo.</td></tr>';
         return;
       }
 
@@ -3719,20 +4002,19 @@
       }
 
       try {
-        const res = await llamarBackend({
+        const res = await llamarBackend(authPayload({
           action: "setClientPrice",
-          usuario: estado.usuario,
-          password: estado.password,
           clienteId: clienteId,
           codigo: codigo,
           precio: precio
-        });
+        }));
+        if (!manejarRespuestaAuth(res)) return;
         if (!res.ok) {
           mostrarAlertaAdmin(res.error || "No se pudo guardar el precio del cliente.", "err");
           return;
         }
         await refrescarDashboard(true);
-        mostrarAlertaAdmin("Precio de " + codigo + " para " + clienteId + " guardado en $" + precio.toFixed(2) + " MXN.", "ok");
+        mostrarAlertaAdmin("Precio de " + codigo + " para " + clienteId + " guardado en $" + precio.toFixed(2) + " " + CONFIG.monedaCodigo + ".", "ok");
       } catch (err) {
         mostrarAlertaAdmin(err.message || "Error al guardar precio por cliente.", "err");
       }
@@ -3747,22 +4029,21 @@
       }
 
       try {
-        const res = await llamarBackend({
+        const res = await llamarBackend(authPayload({
           action: "updateCatalogItem",
-          usuario: estado.usuario,
-          password: estado.password,
           codigo: codigo,
           precio: nuevoPrecio,
           disponibilidad: nuevaDisp
-        });
+        }));
+        if (!manejarRespuestaAuth(res)) return;
         if (!res.ok) {
-          mostrarAlertaAdmin(res.error || "No se pudo actualizar el pan.", "err");
+          mostrarAlertaAdmin(res.error || "No se pudo actualizar el producto.", "err");
           return;
         }
         await refrescarDashboard(true);
-        mostrarAlertaAdmin("Pan " + codigo + " actualizado ($" + nuevoPrecio.toFixed(2) + " MXN).", "ok");
+        mostrarAlertaAdmin("Producto " + codigo + " actualizado ($" + nuevoPrecio.toFixed(2) + " " + CONFIG.monedaCodigo + ").", "ok");
       } catch (err) {
-        mostrarAlertaAdmin(err.message || "Error al guardar el pan.", "err");
+        mostrarAlertaAdmin(err.message || "Error al guardar el producto.", "err");
       }
     }
 
@@ -3773,22 +4054,21 @@
       const precio = parseFloat(document.getElementById("nuevo-pan-precio").value);
 
       if (!codigo || !nombre || isNaN(precio) || precio < 0) {
-        mostrarAlertaAdmin("Completa código, nombre y precio del pan nuevo.", "err");
+        mostrarAlertaAdmin("Completa código, nombre y precio del producto nuevo.", "err");
         return;
       }
 
       try {
-        const res = await llamarBackend({
+        const res = await llamarBackend(authPayload({
           action: "addCatalogItem",
-          usuario: estado.usuario,
-          password: estado.password,
           codigo: codigo,
           nombre: nombre,
           categoria: categoria,
           precio: precio
-        });
+        }));
+        if (!manejarRespuestaAuth(res)) return;
         if (!res.ok) {
-          mostrarAlertaAdmin(res.error || "No se pudo agregar el pan.", "err");
+          mostrarAlertaAdmin(res.error || "No se pudo agregar el producto.", "err");
           return;
         }
         document.getElementById("nuevo-pan-codigo").value = "";
@@ -3797,9 +4077,9 @@
         document.getElementById("nuevo-pan-precio").value = "";
         await refrescarDashboard(true);
         poblarCategorias();
-        mostrarAlertaAdmin("Pan " + nombre + " agregado al catálogo.", "ok");
+        mostrarAlertaAdmin("Producto " + nombre + " agregado al catálogo.", "ok");
       } catch (err) {
-        mostrarAlertaAdmin(err.message || "Error al agregar el pan.", "err");
+        mostrarAlertaAdmin(err.message || "Error al agregar el producto.", "err");
       }
     }
 
@@ -3809,25 +4089,24 @@
       const precio = parseFloat(document.getElementById("precio-cli-valor").value);
 
       if (!clienteId || !codigo || isNaN(precio) || precio < 0) {
-        mostrarAlertaAdmin("Selecciona cliente, pan y precio especial válido.", "err");
+        mostrarAlertaAdmin("Selecciona cliente, producto y precio especial válido.", "err");
         return;
       }
 
       try {
-        const res = await llamarBackend({
+        const res = await llamarBackend(authPayload({
           action: "setClientPrice",
-          usuario: estado.usuario,
-          password: estado.password,
           clienteId: clienteId,
           codigo: codigo,
           precio: precio
-        });
+        }));
+        if (!manejarRespuestaAuth(res)) return;
         if (!res.ok) {
           mostrarAlertaAdmin(res.error || "No se pudo guardar el precio del cliente.", "err");
           return;
         }
         await refrescarDashboard(true);
-        mostrarAlertaAdmin("Precio de " + codigo + " para " + clienteId + " guardado en $" + precio.toFixed(2) + " MXN.", "ok");
+        mostrarAlertaAdmin("Precio de " + codigo + " para " + clienteId + " guardado en $" + precio.toFixed(2) + " " + CONFIG.monedaCodigo + ".", "ok");
       } catch (err) {
         mostrarAlertaAdmin(err.message || "Error al guardar precio por cliente.", "err");
       }
@@ -3874,7 +4153,7 @@
           '<td><strong>' + idSafe + '</strong></td>' +
           '<td>' + escapeHtml(c.nombre || "") + '</td>' +
           '<td>' + escapeHtml(c.usuario || "—") + '</td>' +
-          '<td><input type="text" id="cli-pass-' + idx + '" class="input-pass-cli" value="' + escapeHtml(c.password || "") + '" placeholder="Nueva contraseña" /></td>' +
+          '<td><input type="password" id="cli-pass-' + idx + '" class="input-pass-cli" value="" placeholder="Dejar igual o nueva" autocomplete="new-password" /></td>' +
           '<td>' +
             '<select id="cli-activo-' + idx + '" class="select-estatus">' +
               '<option value="Sí"' + (activoVal === "Sí" ? ' selected' : '') + '>Sí</option>' +
@@ -3891,27 +4170,23 @@
 
     async function guardarClienteAdmin(clienteId, idx) {
       if (!estado.esAdmin || !clienteId) return;
-      const nuevaPass = (document.getElementById("cli-pass-" + idx).value || "").trim();
+      const inpPass = document.getElementById("cli-pass-" + idx);
+      const nuevaPass = (inpPass ? inpPass.value : "").trim();
       const nuevoActivo = document.getElementById("cli-activo-" + idx).value;
 
-      if (!nuevaPass) {
-        mostrarAlertaAdmin("La contraseña no puede quedar vacía.", "err");
-        return;
-      }
-
       try {
-        const res = await llamarBackend({
+        const res = await llamarBackend(authPayload({
           action: "updateClient",
-          usuario: estado.usuario,
-          password: estado.password,
           clienteId: clienteId,
           nuevaPassword: nuevaPass,
           activo: nuevoActivo
-        });
+        }));
+        if (!manejarRespuestaAuth(res)) return;
         if (!res.ok) {
           mostrarAlertaAdmin(res.error || "No se pudo actualizar el cliente.", "err");
           return;
         }
+        if (inpPass) inpPass.value = "";
         await refrescarDashboard(true);
         mostrarAlertaAdmin("Cliente " + clienteId + " actualizado (Activo: " + nuevoActivo + ").", "ok");
       } catch (err) {
@@ -3931,15 +4206,14 @@
       }
 
       try {
-        const res = await llamarBackend({
+        const res = await llamarBackend(authPayload({
           action: "addClient",
-          usuario: estado.usuario,
-          password: estado.password,
           id: id,
           nombre: nombre,
           nuevoUsuario: usuario,
           nuevaPassword: password
-        });
+        }));
+        if (!manejarRespuestaAuth(res)) return;
         if (!res.ok) {
           mostrarAlertaAdmin(res.error || "No se pudo agregar el cliente.", "err");
           return;
@@ -3965,7 +4239,7 @@
       document.getElementById("nombre-cliente-header").textContent = estado.cliente.nombre;
       document.getElementById("notas-pedido").value = estado.notas || "";
       actualizarContadorNota();
-      document.getElementById("subtitulo-header").textContent = "Solicitud de pan";
+      document.getElementById("subtitulo-header").textContent = CONFIG.negocioSubtitulo;
       document.getElementById("btn-dashboard").textContent = "📊 Dashboard";
       document.getElementById("btn-mis-pedidos").textContent = "📜 Mis Pedidos";
 
@@ -3996,12 +4270,15 @@
 
     function cerrarSesion() {
       ocultarToast();
+      if (estado.usuario && estado.token) {
+        llamarBackend(authPayload({ action: "logout" })).catch(function() {});
+      }
       guardarBorrador();
-      localStorage.removeItem("panaderia_sesion_activa");
-      estado = { usuario: "", password: "", esAdmin: false, adminData: null, pedidosCliente: [], cliente: null, clientePedido: null, catalogoBase: [], catalogo: [], cantidades: {}, notas: "" };
+      localStorage.removeItem(CLAVE_SESION);
+      estado = { usuario: "", token: "", esAdmin: false, adminData: null, pedidosCliente: [], cliente: null, clientePedido: null, catalogoBase: [], catalogo: [], cantidades: {}, notas: "" };
       soloConCantidad = false;
       document.body.classList.remove("con-rail-carrito", "rail-oculto", "sin-rail");
-      document.getElementById("subtitulo-header").textContent = "Solicitud de pan";
+      document.getElementById("subtitulo-header").textContent = CONFIG.negocioSubtitulo;
       document.getElementById("btn-dashboard").classList.add("oculto");
       document.getElementById("sesion-controles").classList.add("oculto");
       document.getElementById("vista-dashboard").classList.add("oculto");
@@ -4046,7 +4323,7 @@
       document.getElementById("modal-img-src").src = imgUrl;
       document.getElementById("modal-img-src").alt = prod.nombre;
       document.getElementById("modal-img-titulo").textContent = prod.codigo + " · " + prod.nombre;
-      document.getElementById("modal-img-precio").textContent = "Precio: $" + Number(prod.precio).toFixed(2) + " MXN";
+      document.getElementById("modal-img-precio").textContent = "Precio: $" + Number(prod.precio).toFixed(2) + " " + CONFIG.monedaCodigo;
       document.getElementById("modal-img").classList.add("abierto");
     }
 
@@ -4091,8 +4368,8 @@
 
       if (lista.length === 0) {
         const msgVacio = soloConCantidad
-          ? "Aún no tienes panes agregados con cantidad mayor a 0."
-          : "No se encontraron panes con ese filtro.";
+          ? "Aún no tienes productos agregados con cantidad mayor a 0."
+          : "No se encontraron productos con ese filtro.";
         grid.innerHTML = '<p style="color:var(--muted); font-size:0.9rem;">' + msgVacio + '</p>';
         return;
       }
@@ -4221,7 +4498,7 @@
         railPiezas.textContent = piezas + (piezas === 1 ? " pieza" : " piezas");
 
         if (items.length === 0) {
-          railLista.innerHTML = '<div class="amazon-rail-vacio">Tu pedido está vacío.<br/>Agrega panes del catálogo.</div>';
+          railLista.innerHTML = '<div class="amazon-rail-vacio">Tu pedido está vacío.<br/>Agrega productos del catálogo.</div>';
         } else {
           railLista.innerHTML = items.map(function(it) {
             const codSafe = escapeHtml(it.codigo);
@@ -4229,7 +4506,7 @@
             const imgUrl = normalizarUrlImagen(it.imagen);
             const thumbHtml = imgUrl
               ? '<img class="amazon-rail-thumb" src="' + escapeHtml(imgUrl) + '" alt="' + nomSafe + '" onclick="verImagen(\'' + codSafe + '\')" onerror="fallbackImagenRail(this)" />'
-              : '<div class="amazon-rail-no-thumb">🍞</div>';
+              : '<div class="amazon-rail-no-thumb">' + CONFIG.negocioIcono + '</div>';
             const iconoMenos = it.qty === 1 ? "🗑" : "−";
 
             return '<div class="amazon-rail-item">' +
@@ -4350,7 +4627,7 @@
         return '<div class="suma-vertical">' +
           '<div class="suma-total-fila">' +
             '<span class="suma-total-label">TOTAL (0 pzs)</span>' +
-            '<span class="suma-total-monto">$0.00 MXN</span>' +
+            '<span class="suma-total-monto">$0.00 ' + escapeHtml(CONFIG.monedaCodigo) + '</span>' +
           '</div>' +
         '</div>';
       }
@@ -4369,7 +4646,7 @@
         '<div class="suma-raya"></div>' +
         '<div class="suma-total-fila">' +
           '<span class="suma-total-label">TOTAL (' + totalPzs + ' pzs)</span>' +
-          '<span class="suma-total-monto">$' + totalMto.toFixed(2) + ' MXN</span>' +
+          '<span class="suma-total-monto">$' + totalMto.toFixed(2) + ' ' + escapeHtml(CONFIG.monedaCodigo) + '</span>' +
         '</div>' +
       '</div>';
     }
@@ -4524,7 +4801,7 @@
 
       return '<div class="hoja-precios' + claseDensidad + '">' +
         '<div class="hoja-encabezado-centrado">' +
-          '<div class="hoja-titulo">PANADERÍA "LA TRADICIONAL"</div>' +
+          '<div class="hoja-titulo">' + escapeHtml(CONFIG.negocioNombre.toUpperCase()) + '</div>' +
           '<div class="hoja-meta-linea">' +
             '<span>Cliente: ' + escapeHtml(cliActual ? cliActual.nombre : "") + '</span>' +
             '<span>Fecha: ' + fechaHoy + '</span>' +
@@ -4560,7 +4837,7 @@
       const columnas = agruparColumnasPorPrecio(items, direccion);
 
       const lineas = [
-        'PANADERÍA "LA TRADICIONAL"',
+        CONFIG.negocioNombre.toUpperCase(),
         "Cliente: " + (cliActual ? cliActual.nombre : ""),
         "Fecha: " + fechaHoy + " | Folio: " + (ultimoFolioTicket || "VISTA PREVIA"),
         "----------------------------------------"
@@ -4579,7 +4856,7 @@
 
       lineas.push("----------------------------------------");
       lineas.push("Total piezas: " + totalPzs);
-      lineas.push("TOTAL: $" + totalMto.toFixed(2) + " MXN");
+      lineas.push("TOTAL: $" + totalMto.toFixed(2) + " " + CONFIG.monedaCodigo);
       if (nota) {
         lineas.push("Nota: " + nota);
       }
@@ -4758,7 +5035,7 @@
     async function enviarPedidoWhatsApp() {
       const items = partidasActivas();
       if (items.length === 0) {
-        mostrarAlerta("Agrega al menos una pieza de pan antes de enviar el pedido.", "err");
+        mostrarAlerta("Agrega al menos una pieza antes de enviar el pedido.", "err");
         return;
       }
 
@@ -4770,18 +5047,17 @@
       btn.disabled = true;
       btn.textContent = "Enviando...";
 
-      const payloadPedido = {
+      const payloadPedido = authPayload({
         action: "submitOrder",
-        usuario: estado.usuario,
-        password: estado.password,
         clienteDestinoId: estado.esAdmin ? cliDestinoObj.id : "",
         fechaEntrega: fechaEntrega,
         notas: notas,
         items: items.map(function(x) { return { codigo: x.codigo, qty: x.qty }; })
-      };
+      });
 
       try {
         const res = await llamarBackend(payloadPedido);
+        if (!manejarRespuestaAuth(res)) return;
 
         if (!res.ok) {
           mostrarAlerta(res.error || "No se pudo guardar el pedido.", "err");
@@ -4821,12 +5097,12 @@
         document.getElementById("ticket-simple").innerHTML = htmlTicket;
 
         const lineas = [
-          '*PEDIDO - PANADERÍA "LA TRADICIONAL"*',
+          "*PEDIDO - " + CONFIG.negocioNombre.toUpperCase() + "*",
           "Folio: *" + res.folio + "*",
           "Cliente: " + nombreClienteFinal,
           "Fecha: " + fechaEntrega,
           "Total piezas: *" + totalPiezasFinal + "*",
-          "Total: *$" + totalMontoFinal.toFixed(2) + " MXN*"
+          "Total: *$" + totalMontoFinal.toFixed(2) + " " + CONFIG.monedaCodigo + "*"
         ];
         if (notas) lineas.push("Nota: " + notas);
         if (res.pdfUrl) {
