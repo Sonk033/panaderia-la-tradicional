@@ -7,34 +7,10 @@
   <link rel="manifest" href="manifest.json" />
   <meta name="theme-color" content="#8c4f27" />
   <style>
-   :root {
-      --cafe: #d9822b;
-      --cafe-oscuro: #141210;
-      --dorado: #f59e0b;
-      --crema: #0d0c0b;
-      --crema-suave: #241d17;
-      --superficie: #171513;
-      --superficie-hover: #201c19;
-      --campo-deshab: #1d1916;
-      --borde: #2e2822;
-      --divisor-suave: #241f1b;
-      --texto: #f7f2ec;
-      --muted: #b5a596;
-      --verde: #10b981;
-      --verde-oscuro: #059669;
-      --rojo: #f87171;
-      --sombra-card: rgba(0, 0, 0, 0.45);
-      --sombra-fija: rgba(0, 0, 0, 0.65);
-      --activo-bg: #221a12;
-      --activo-sombra: rgba(245, 158, 11, 0.22);
-      --rail-pc: 248px;
-      --rail-movil: 76px;
-    }
-
-    body.modo-claro {
+    :root {
       --cafe: #8c4f27;
       --cafe-oscuro: #5d3216;
-      --dorado: #eab308;
+      --dorado: #f5b942;
       --crema: #fbf6f1;
       --crema-suave: #fceae2;
       --superficie: #ffffff;
@@ -44,39 +20,39 @@
       --divisor-suave: #f0dfd5;
       --texto: #2b1a10;
       --muted: #6f5546;
-      --verde: #16a34a;
-      --verde-oscuro: #15803d;
+      --verde: #1ea653;
+      --verde-oscuro: #157a3c;
       --rojo: #b42318;
       --sombra-card: rgba(93, 50, 22, 0.06);
       --sombra-fija: rgba(93, 50, 22, 0.14);
       --activo-bg: #fffaf4;
       --activo-sombra: rgba(140, 79, 39, 0.16);
+      --rail-pc: 144px;
+      --rail-movil: 76px;
     }
 
     body.modo-oscuro {
-      --cafe: #d9822b;
-      --cafe-oscuro: #141210;
-      --dorado: #f59e0b;
-      --crema: #0d0c0b;
-      --crema-suave: #241d17;
-      --superficie: #171513;
-      --superficie-hover: #201c19;
-      --campo-deshab: #1d1916;
-      --borde: #2e2822;
-      --divisor-suave: #241f1b;
-      --texto: #f7f2ec;
-      --muted: #b5a596;
-      --verde: #10b981;
-      --verde-oscuro: #059669;
-      --rojo: #f87171;
-      --sombra-card: rgba(0, 0, 0, 0.45);
-      --sombra-fija: rgba(0, 0, 0, 0.65);
-      --activo-bg: #221a12;
-      --activo-sombra: rgba(245, 158, 11, 0.22);
+      --cafe: #b86b35;
+      --cafe-oscuro: #26140a;
+      --dorado: #eab340;
+      --crema: #15110f;
+      --crema-suave: #2c1e16;
+      --superficie: #201916;
+      --superficie-hover: #28201c;
+      --campo-deshab: #27201c;
+      --borde: #3e3028;
+      --divisor-suave: #2f251f;
+      --texto: #f5ebe4;
+      --muted: #b8a396;
+      --verde: #22b45b;
+      --verde-oscuro: #178742;
+      --rojo: #f06d62;
+      --sombra-card: rgba(0, 0, 0, 0.35);
+      --sombra-fija: rgba(0, 0, 0, 0.5);
+      --activo-bg: #2a1e17;
+      --activo-sombra: rgba(234, 179, 64, 0.18);
     }
 
-    * {
-    }
     * {
       box-sizing: border-box;
       margin: 0;
@@ -828,37 +804,23 @@
       flex-direction: column;
     }
     .amazon-rail-item {
-      padding: 8px 10px;
+      padding: 10px 4px;
       border-bottom: 1px solid var(--divisor-suave);
-      display: grid;
-      grid-template-columns: 44px minmax(0, 1fr) auto;
+      display: flex;
+      flex-direction: column;
       align-items: center;
-      text-align: left;
-      gap: 8px;
-      border-radius: 9px;
-    }
-    .amazon-rail-item-meta {
-      min-width: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-    }
-    .amazon-rail-item-acciones {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      gap: 4px;
-      flex-shrink: 0;
+      text-align: center;
+      gap: 5px;
     }
     .amazon-rail-item:last-child { border-bottom: none; }
     .amazon-rail-thumb {
-      width: 44px; height: 44px; border-radius: 8px; object-fit: cover;
-      border: 1px solid var(--borde); background: var(--crema); cursor: pointer; flex-shrink: 0;
+      width: 62px; height: 62px; border-radius: 8px; object-fit: cover;
+      border: 1px solid var(--borde); background: var(--crema); cursor: pointer;
     }
     .amazon-rail-no-thumb {
-      width: 44px; height: 44px; border-radius: 8px;
+      width: 62px; height: 62px; border-radius: 8px;
       border: 1px dashed var(--borde); background: var(--crema);
-      display: grid; place-items: center; font-size: 1.1rem; flex-shrink: 0;
+      display: grid; place-items: center; font-size: 1.25rem;
     }
     .amazon-rail-nombre {
       font-size: 0.72rem; font-weight: 700; color: var(--texto); line-height: 1.15;
@@ -867,9 +829,8 @@
     .amazon-rail-precio { font-size: 0.84rem; font-weight: 800; color: var(--texto); font-variant-numeric: tabular-nums; }
     .amazon-pill {
       display: inline-flex; align-items: center; justify-content: space-between;
-      width: 82px; border: 1.5px solid var(--dorado); background: var(--crema);
-      border-radius: 999px; padding: 1px 4px;
-    }
+      width: 100%; max-width: 104px; border: 2px solid var(--dorado); background: var(--superficie);
+      border-radius: 999px; padding: 2px 5px; margin-top: 2px;
     }
     .amazon-pill-btn {
       background: transparent; border: none; color: var(--texto); font-weight: 900; font-size: 0.88rem;
@@ -2561,19 +2522,17 @@
       }
     }
 
-   function aplicarTema(oscuro) {
-      const esOscuro = Boolean(oscuro);
-      document.body.classList.toggle("modo-oscuro", esOscuro);
-      document.body.classList.toggle("modo-claro", !esOscuro);
+    function aplicarTema(oscuro) {
+      document.body.classList.toggle("modo-oscuro", Boolean(oscuro));
       const btn = document.getElementById("btn-tema");
       if (btn) {
-        btn.textContent = esOscuro ? "☀️ Claro" : "🌙 Oscuro";
+        btn.textContent = oscuro ? "☀️ Claro" : "🌙 Oscuro";
       }
       const btnSideTema = document.getElementById("sidenav-btn-tema");
       if (btnSideTema) {
-        btnSideTema.textContent = esOscuro ? "☀️ Cambiar a modo claro" : "🌙 Cambiar a modo oscuro";
+        btnSideTema.textContent = oscuro ? "☀️ Cambiar a modo claro" : "🌙 Cambiar a modo oscuro";
       }
-      localStorage.setItem("panaderia_tema", esOscuro ? "oscuro" : "claro");
+      localStorage.setItem("panaderia_tema", oscuro ? "oscuro" : "claro");
     }
 
     function alternarTema() {
@@ -3036,7 +2995,7 @@
       aplicarConfiguracionMarca();
 
       const temaGuardado = localStorage.getItem("panaderia_tema");
-      aplicarTema(temaGuardado !== "claro");
+      aplicarTema(temaGuardado === "oscuro");
 
       try {
         const legalAceptado = localStorage.getItem(CLAVE_CONSENTIMIENTO_LEGAL) === "1";
@@ -4775,18 +4734,14 @@
               : '<div class="amazon-rail-no-thumb">' + CONFIG.negocioIcono + '</div>';
             const iconoMenos = it.qty === 1 ? "🗑" : "−";
 
-           return '<div class="amazon-rail-item">' +
+            return '<div class="amazon-rail-item">' +
               thumbHtml +
-              '<div class="amazon-rail-item-meta">' +
-                '<div class="amazon-rail-nombre" title="' + nomSafe + '">' + nomSafe + '</div>' +
-                '<div class="amazon-rail-precio">$' + it.subtotal.toFixed(2) + '</div>' +
-              '</div>' +
-              '<div class="amazon-rail-item-acciones">' +
-                '<div class="amazon-pill">' +
-                  '<button type="button" class="amazon-pill-btn" onclick="setCantidad(\'' + codSafe + '\', ' + (it.qty - 1) + ')" title="Quitar uno">' + iconoMenos + '</button>' +
-                  '<span class="amazon-pill-qty">' + it.qty + '</span>' +
-                  '<button type="button" class="amazon-pill-btn" onclick="setCantidad(\'' + codSafe + '\', ' + (it.qty + 1) + ')" title="Agregar uno">+</button>' +
-                '</div>' +
+              '<div class="amazon-rail-nombre" title="' + nomSafe + '">' + nomSafe + '</div>' +
+              '<div class="amazon-rail-precio">$' + it.subtotal.toFixed(2) + '</div>' +
+              '<div class="amazon-pill">' +
+                '<button type="button" class="amazon-pill-btn" onclick="setCantidad(\'' + codSafe + '\', ' + (it.qty - 1) + ')" title="Quitar uno">' + iconoMenos + '</button>' +
+                '<span class="amazon-pill-qty">' + it.qty + '</span>' +
+                '<button type="button" class="amazon-pill-btn" onclick="setCantidad(\'' + codSafe + '\', ' + (it.qty + 1) + ')" title="Agregar uno">+</button>' +
               '</div>' +
             '</div>';
           }).join("");
